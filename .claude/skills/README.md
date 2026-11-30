@@ -172,5 +172,7 @@ A further set covers nine free repos from a video pitched as making Claude "feel
 
 A ranked list from skillleaderboard.com ("Top 10 Fastest Growing Claude Skills", Sept 2026) is the next set. `skill-leaderboard-top10` is the router; it points to `ponytail-minimal-code`, `mattpocock-skills-selection`, `adhd-response-style`, `cloudflare-security-audit`, `superpowers-workflow`, `diagram-design-skill`, `humanizer-prose-editing`, `graphify-knowledge-graph` and `impeccable-frontend-audit`, plus the existing `agent-skills-engineering-lifecycle`, and says which packs not to combine. Every repo was read; none was installed or run.
 
+`point-cloud-editorial-site` is a reusable website look: a dark, editorial one-pager whose hero is a flickering point cloud that turns from one object into another on scroll, with a tested template (one CONFIG block, eight shape types) and a headless check script.
+
 These describe third-party tools that change; re-read the repo README before relying on a version, flag or
 requirement stated here.
