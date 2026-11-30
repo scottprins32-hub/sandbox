@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bullpen TV</title>
+<style>
+:root{--bg:#07080a;--ink:#efe9dc;--muted:#a59e90;--accent:#e0793f;--live:#e5484d;--panel:rgba(14,15,17,.86);--line:rgba(239,233,220,.16);--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#07080a}}
+:root[data-theme="light"]{--bg:#07080a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.45 var(--sans);overflow:hidden}
+canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none}
+.hud{position:fixed;pointer-events:none;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;font-size:12px;color:var(--muted)}
+.tl{top:20px;left:20px}.tr{top:20px;right:20px;max-width:300px;text-transform:none;font-family:var(--sans);letter-spacing:0;font-size:13px;line-height:1.5;text-align:right}
+.bar{left:20px;right:20px;bottom:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.onair{display:flex;align-items:center;gap:8px;color:var(--ink)}.onair i{width:8px;height:8px;border-radius:50%;background:var(--live);box-shadow:0 0 10px var(--live)}
+.title{margin:10px 0 0;font:700 clamp(26px,4.4vw,46px)/.95 var(--mono);letter-spacing:.02em;color:var(--ink)}
+.sub{margin:8px 0 0;font:13px/1.4 var(--sans);letter-spacing:0;text-transform:none;color:var(--muted);max-width:280px}
+#now{color:var(--ink)}
+.panel{position:fixed;left:20px;bottom:56px;width:min(380px,calc(100vw - 40px));background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;backdrop-filter:blur(8px);transform:translateY(12px);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility 0s .25s}
+.panel.open{opacity:1;transform:none;visibility:visible;transition:opacity .25s,transform .25s}
+.panel .ch{font:12px var(--mono);letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
+.panel h2{margin:6px 0 6px;font:700 22px/1.15 var(--sans)}
+.panel p{margin:0 0 10px;color:#d6cfc0;font-size:14px}
+.tag{display:inline-block;font:11px var(--mono);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:3px 9px;margin-right:6px}
+.panel code{font:12px var(--mono);color:var(--muted)}
+.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+button{font:13px var(--sans);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;padding:9px 13px;min-height:40px;cursor:pointer}
+button.primary{background:var(--ink);color:#111;border-color:var(--ink)}
+button:focus-visible,canvas:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#fallback{display:none;padding:20px;overflow:auto;height:100%}
+#fallback .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+#fallback video{width:100%;border-radius:8px;background:#000}
+.drop{position:fixed;inset:12px;border:2px dashed var(--accent);border-radius:18px;display:none;align-items:center;justify-content:center;font:14px var(--mono);color:var(--accent);background:rgba(7,8,10,.55);pointer-events:none}
+.drop.show{display:flex}
+@media (max-width:640px){.tr{display:none}.bar span:nth-child(3){display:none}.panel{bottom:48px}}
+</style>
+</head>
+<body>
+<canvas id="gl" tabindex="0" aria-label="Bullpen TV: a wall of television sets. Use the arrow keys to pick a channel, Enter to step in, Escape to go back."></canvas>
+
+<div class="hud tl">
+  <div class="onair"><i></i>Live from the bullpen</div>
+  <h1 class="title">BULLPEN<br>TV</h1>
+  <p class="sub">Every way we read a pitch, on its own set.</p>
+</div>
+<div class="hud tr">Point at a set to watch it. Click to step in. Drop your own bullpen clip on an open channel: it plays in your browser only and is never uploaded.</div>
+<div class="hud bar"><span id="now">Ch -- · pick a channel</span><span id="clock">Inn 1 · 0 out</span><span>All footage synthetic or sample data</span><span>Esc · back</span></div>
+
+<section class="panel" id="panel" aria-live="polite" aria-label="Channel details">
+  <div class="ch" id="pCh"></div>
+  <h2 id="pTitle"></h2>
+  <p id="pBody"></p>
+  <div id="pTags"></div>
+  <p style="margin-top:10px"><code id="pSrc"></code></p>
+  <div class="row"><button id="pick" class="primary" hidden>Choose a clip</button><button id="back">Back to the wall</button></div>
+</section>
+
+<nav class="sr" aria-label="Channels"><ul id="list"></ul></nav>
+<input id="file" type="file" accept="video/*" hidden>
+<div class="drop" id="drop">Drop to tune it in on an open channel · stays in this browser</div>
+<div id="fallback"><h1 class="title">BULLPEN TV</h1><p class="sub">3D is not available here, so the channels are listed instead.</p><div class="grid" id="fgrid"></div></div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+
+const CH=[
+ {n:1,title:'Pitch Lab',clip:'clips/pitch-lab.mp4',body:'A pitcher rebuilt from one side camera: joints, angles and their timing through the delivery.',src:'examples/pitch-lab',tags:['synthetic']},
+ {n:2,title:'Pitch Score',clip:'clips/pitch-score.mp4',body:'Film a bullpen, watch it rebuilt in 3D, read five measures against a range.',src:'examples/pitch-score',tags:['synthetic']},
+ {n:3,title:'Attractors in 3D',clip:'clips/attractors-3d.mp4',body:'The delivery read through the nine programme attractors: wave, slack, lock, head, hinge, close, socket, pop, sagittal.',src:'examples/pitch-score-3d',tags:['synthetic','estimated']},
+ {n:4,title:'Attractor Score',clip:'clips/attractor-score.mp4',body:'Each attractor scored against a start range, then one total. No total when fewer than five could be scored.',src:'examples/pitch-score-3d',tags:['synthetic','not validated']},
+ {n:5,title:'Pitch Breakdown',clip:'clips/breakdown.mp4',body:'Velocity, spin and break for one pitch, with its location in the zone.',src:'raea-render-engine/examples',tags:['sample data','fictional pitcher']},
+ {n:6,title:'Gear Room',clip:'clips/kit.mp4',body:'Tee, pitching machine and bat, modelled as short programs and rendered.',src:'sand3d-modeling/examples',tags:['3D model']},
+ {n:7,open:true},{n:8,open:true},{n:9,open:true},{n:10,open:true}];
+const OPEN_BODY='An open channel. Drop a bullpen clip on it, or choose one. It plays here only: nothing is uploaded, and it is gone when you close the page.';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+
+// ---------- accessible list + fallback ----------
+CH.forEach((c,i)=>{const li=document.createElement('li'),b=document.createElement('button');b.textContent='Channel '+pad(c.n)+': '+(c.open?'open channel':c.title);b.addEventListener('click',()=>tune(i));li.appendChild(b);$('list').appendChild(li);});
+function fallback(){$('gl').style.display='none';document.querySelectorAll('.hud,.panel').forEach(e=>e.style.display='none');document.body.style.overflow='auto';$('fallback').style.display='block';
+ CH.filter(c=>!c.open).forEach(c=>{const f=document.createElement('figure');f.style.margin=0;const v=document.createElement('video');v.src=c.clip;v.muted=true;v.loop=true;v.playsInline=true;v.controls=true;const cap=document.createElement('figcaption');cap.textContent='Ch '+pad(c.n)+' · '+c.title+' · '+c.tags.join(', ');f.append(v,cap);$('fgrid').appendChild(f);});}
+
+let renderer;try{renderer=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true,powerPreference:'high-performance'});}catch(e){fallback();throw e;}
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x07080a);scene.fog=new THREE.Fog(0x07080a,9,22);
+const camera=new THREE.PerspectiveCamera(36,innerWidth/innerHeight,.1,60);
+
+// ---------- seeded randomness (layout looks the same on every visit) ----------
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
+
+// ---------- room ----------
+const wall=new THREE.Mesh(new THREE.PlaneGeometry(40,20),new THREE.MeshStandardMaterial({color:0x111214,roughness:.95}));wall.position.set(0,5,-1.2);wall.receiveShadow=true;scene.add(wall);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,30),new THREE.MeshStandardMaterial({color:0x0c0d0f,roughness:.32,metalness:.4}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+// a strip of infield dirt and a chalk line in front of the wall
+const dirt=new THREE.Mesh(new THREE.PlaneGeometry(14,3.2),new THREE.MeshStandardMaterial({color:0x3a2418,roughness:.9}));dirt.rotation.x=-Math.PI/2;dirt.position.set(0,.002,.6);dirt.receiveShadow=true;scene.add(dirt);
+const chalk=new THREE.Mesh(new THREE.PlaneGeometry(14,.05),new THREE.MeshBasicMaterial({color:0xe8e2d4}));chalk.rotation.x=-Math.PI/2;chalk.position.set(0,.004,2.15);scene.add(chalk);
+scene.add(new THREE.HemisphereLight(0x8899aa,0x1a1410,.35));
+const key=new THREE.SpotLight(0xffe2b8,60,30,Math.PI/5,.6,1.6);key.position.set(-4,9,6);key.target.position.set(0,2,0);key.castShadow=true;key.shadow.mapSize.set(1024,1024);scene.add(key,key.target);
+const rim=new THREE.SpotLight(0x9cc4ff,25,30,Math.PI/6,.7,1.8);rim.position.set(6,7,3);rim.target.position.set(0,2.5,-1);scene.add(rim,rim.target);
+
+// ---------- CRT screen shader ----------
+const crtVert=`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
+const crtFrag=`uniform sampler2D map;uniform float power,time,noise,hover;varying vec2 vUv;
+float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+void main(){vec2 uv=vUv*2.-1.;uv*=1.+.06*dot(uv,uv);vec2 tuv=uv*.5+.5;
+ if(tuv.x<0.||tuv.x>1.||tuv.y<0.||tuv.y>1.){gl_FragColor=vec4(0,0,0,1);return;}
+ float sh=.0025*(1.+hover);vec3 c=vec3(texture2D(map,tuv+vec2(sh,0)).r,texture2D(map,tuv).g,texture2D(map,tuv-vec2(sh,0)).b);
+ float n=h(tuv*vec2(320.,240.)+floor(time*24.));c=mix(c,vec3(n),noise);
+ c*=.9+.1*sin(tuv.y*3.14159*240.);c*=1.-.3*dot(uv,uv);c*=power;c+=vec3(.01,.012,.016)*power;
+ gl_FragColor=vec4(c*.98,1.);}`;
+
+// ---------- canvas textures: open-channel card and channel plates ----------
+function openCard(n){const c=document.createElement('canvas');c.width=480;c.height=360;const x=c.getContext('2d');
+ const bars=['#c8c8c8','#c8c800','#00c8c8','#00c800','#c800c8','#c80000','#0000c8'];bars.forEach((b,i)=>{x.fillStyle=b;x.fillRect(i*480/7,0,480/7+1,240);});
+ x.fillStyle='#0b0b0d';x.fillRect(0,240,480,120);x.fillStyle='#efe9dc';x.font='700 30px ui-monospace,Menlo,monospace';x.textAlign='center';x.fillText('CH '+pad(n)+' · OPEN',240,292);
+ x.font='18px ui-monospace,Menlo,monospace';x.fillStyle='#e0793f';x.fillText('DROP YOUR BULLPEN CLIP',240,328);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
+function plate(n){const c=document.createElement('canvas');c.width=128;c.height=48;const x=c.getContext('2d');x.fillStyle='#1a1a1c';x.fillRect(0,0,128,48);x.fillStyle='#e0793f';x.font='700 26px ui-monospace,Menlo,monospace';x.textAlign='center';x.textBaseline='middle';x.fillText(pad(n),64,25);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
+
+// ---------- TV sets ----------
+const FINISH={cream:{color:0xd8ccb2,roughness:.45,clearcoat:.6},walnut:{color:0x5b3a22,roughness:.5,clearcoat:.9},black:{color:0x17171a,roughness:.35,clearcoat:.8},silver:{color:0x9aa1a8,roughness:.3,metalness:.6,clearcoat:.4}};
+const finishes=['walnut','cream','black','silver'];
+const sets=[],screens=[];
+function makeVideo(src,type){const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.preload='auto';v.setAttribute('playsinline','');
+ if(type==='blob'){v.src=src;}else{[[src,'video/mp4'],[src.replace(/\.mp4$/,'.webm'),'video/webm']].forEach(([u,t])=>{const so=document.createElement('source');so.src=u;so.type=t;v.appendChild(so);});}
+ v.play().catch(()=>{});return v;}
+function buildSet(c,i,w){const h=w*.8,d=w*.62,g=new THREE.Group();const fin=finishes[(c.n*3)%4];
+ const body=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,4,w*.06),new THREE.MeshPhysicalMaterial(FINISH[fin]));body.castShadow=body.receiveShadow=true;g.add(body);
+ const bez=new THREE.Mesh(new RoundedBoxGeometry(w*.74,h*.82,.04,3,.03),new THREE.MeshStandardMaterial({color:0x0b0b0c,roughness:.6}));bez.position.set(-w*.08,0,d/2+.005);g.add(bez);
+ const sw=w*.66,sh=sw*.75,geo=new THREE.PlaneGeometry(sw,sh,24,18),p=geo.attributes.position;
+ for(let k=0;k<p.count;k++){const u=p.getX(k)/(sw/2),v=p.getY(k)/(sh/2);p.setZ(k,.05*(1-.5*(u*u+v*v)));}geo.computeVertexNormals();
+ let tex,video=null;if(c.open){tex=openCard(c.n);}else{video=makeVideo(c.clip);tex=new THREE.VideoTexture(video);tex.colorSpace=THREE.SRGBColorSpace;}
+ const mat=new THREE.ShaderMaterial({uniforms:{map:{value:tex},power:{value:.5},time:{value:0},noise:{value:c.open?.08:0},hover:{value:0}},vertexShader:crtVert,fragmentShader:crtFrag,toneMapped:false});
+ const scr=new THREE.Mesh(geo,mat);scr.position.set(-w*.08,0,d/2+.03);scr.userData.i=i;g.add(scr);screens.push(scr);
+ const glass=new THREE.Mesh(geo,new THREE.MeshPhysicalMaterial({color:0xffffff,transmission:0,transparent:true,opacity:.08,roughness:.05,clearcoat:1}));glass.position.copy(scr.position);glass.position.z+=.004;g.add(glass);
+ const kmat=new THREE.MeshStandardMaterial({color:0x2a2a2c,roughness:.4,metalness:.5});
+ [.22,-.02].forEach(y=>{const k=new THREE.Mesh(new THREE.CylinderGeometry(w*.045,w*.045,.05,24),kmat);k.rotation.x=Math.PI/2;k.position.set(w*.38,y*h,d/2+.02);g.add(k);});
+ const pl=new THREE.Mesh(new THREE.PlaneGeometry(w*.12,w*.045),new THREE.MeshBasicMaterial({map:plate(c.n)}));pl.position.set(w*.38,-h*.3,d/2+.006);g.add(pl);
+ for(let k=0;k<5;k++){const s=new THREE.Mesh(new THREE.BoxGeometry(w*.12,.006,.01),kmat);s.position.set(w*.38,-h*.12-k*h*.03,d/2+.004);g.add(s);}
+ const led=new THREE.Mesh(new THREE.SphereGeometry(.018,10,8),new THREE.MeshBasicMaterial({color:c.open?0x553322:0xff3b30}));led.position.set(w*.38,-h*.4,d/2+.01);g.add(led);
+ return {g,mat,video,c,w,h,d,led,screenZ:d/2+.03,screenX:-w*.08};}
+
+// home-plate silhouette: flat top, tapering to a point
+const rows=[[0,1,2,3],[4,5,6],[7,8],[9]],W=1.25,gap=.1;let y=4.55;
+rows.forEach((r,ri)=>{let x=-(r.length*W+(r.length-1)*gap)/2+W/2;let rowH=0;
+ r.forEach(i=>{const w=W*(.92+rnd()*.12),s=buildSet(CH[i],i,w);s.g.position.set(x,y,(rnd()-.5)*.12);s.g.rotation.set(0,(rnd()-.5)*.08,(rnd()-.5)*.03);scene.add(s.g);sets[i]=s;rowH=Math.max(rowH,w*.8);
+  const br=new THREE.Mesh(new THREE.BoxGeometry(.06,.06,1.1),new THREE.MeshStandardMaterial({color:0x222,metalness:.7,roughness:.4}));br.position.set(x,y,-.7);scene.add(br);x+=W+gap;});
+ y-=W*.8+gap;});
+
+// ---------- post ----------
+const composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scene,camera));
+const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.5,.45,.82);composer.addPass(bloom);composer.addPass(new OutputPass());
+
+// ---------- camera ----------
+const HOME={pos:new THREE.Vector3(0,2.9,9.2),look:new THREE.Vector3(0,2.7,0)};
+const cam={pos:HOME.pos.clone(),look:HOME.look.clone(),tPos:HOME.pos.clone(),tLook:HOME.look.clone()};
+function fitHome(){const a=innerWidth/innerHeight,sx=a>1.3?-1.1:0,t=Math.tan(THREE.MathUtils.degToRad(camera.fov/2)),halfW=3.3,halfH=a<1?3.6:3.1;
+ const z=Math.max(halfH/t,halfW/(t*a))+(a<1?.6:.9);HOME.pos.set(sx,a<1?2.6:3.0,z);HOME.look.set(sx,a<1?2.6:2.85,0);scene.fog.near=z+1;scene.fog.far=z+14;if(focus<0){cam.tPos.copy(HOME.pos);cam.tLook.copy(HOME.look);if(reduce){cam.pos.copy(cam.tPos);cam.look.copy(cam.tLook);}}}
+
+// ---------- interaction ----------
+let hover=-1,focus=-1,sel=0,kbd=false;const ray=new THREE.Raycaster(),ptr=new THREE.Vector2(9,9);let px=0,py=0;
+function label(i){const c=CH[i];return 'Ch '+pad(c.n)+' · '+(c.open?(c.custom?'your clip':'open channel'):c.title);}
+function setNow(){const i=focus>=0?focus:hover>=0?hover:-1;$('now').textContent=i<0?'Ch -- · pick a channel':label(i);}
+function tune(i){focus=i;sel=i;const s=sets[i],wp=new THREE.Vector3(s.screenX,0,s.screenZ);s.g.localToWorld(wp);
+ const fill=innerWidth/innerHeight<1?.3:.45,dist=s.w*.66*.75/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2)))/fill,ox=innerWidth>700?-s.w*.55:0,oy=innerWidth>700?0:-s.w*.25;cam.tPos.set(wp.x+ox,wp.y+oy,wp.z+dist);cam.tLook.set(wp.x+ox,wp.y+oy,wp.z);
+ if(reduce){cam.pos.copy(cam.tPos);cam.look.copy(cam.tLook);}
+ const c=CH[i];$('pCh').textContent='Channel '+pad(c.n)+(c.open&&!c.custom?' · open':'');$('pTitle').textContent=c.open?(c.custom?'Your clip':'Open channel'):c.title;
+ $('pBody').textContent=c.open?(c.custom?'Playing from your device only. Not uploaded, not saved; it is gone when you close the page.':OPEN_BODY):c.body;
+ $('pTags').replaceChildren(...(c.open?['local only']:c.tags).map(t=>{const s=document.createElement('span');s.className='tag';s.textContent=t;return s;}));
+ $('pSrc').textContent=c.open?'':'source: .claude/skills/'+(c.src.startsWith('examples')?'motion-and-3d-toolkit/':'')+c.src;$('pick').hidden=!c.open;
+ $('panel').classList.add('open');setNow();s.video&&s.video.play().catch(()=>{});}
+function back(){focus=-1;cam.tPos.copy(HOME.pos);cam.tLook.copy(HOME.look);if(reduce){cam.pos.copy(cam.tPos);cam.look.copy(cam.tLook);}$('panel').classList.remove('open');setNow();$('gl').focus();}
+$('back').addEventListener('click',back);
+addEventListener('pointermove',e=>{kbd=false;ptr.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);px=ptr.x;py=ptr.y;});
+$('gl').addEventListener('click',()=>{if(hover>=0)tune(hover);else if(focus>=0)back();});
+addEventListener('keydown',e=>{if(e.key.startsWith('Arrow'))kbd=true;if(e.key==='Escape'&&focus>=0){back();return;}if(document.activeElement&&document.activeElement.tagName==='BUTTON'&&e.key==='Enter')return;
+if(['ArrowRight','ArrowDown'].includes(e.key)){sel=(sel+1)%10;e.preventDefault();if(focus>=0)tune(sel);else{hover=sel;setNow();}}
+ if(['ArrowLeft','ArrowUp'].includes(e.key)){sel=(sel+9)%10;e.preventDefault();if(focus>=0)tune(sel);else{hover=sel;setNow();}}
+ if(e.key==='Enter'&&focus<0&&document.activeElement===$('gl')){tune(sel);}});
+
+// ---------- your own clip, local only ----------
+function assign(file,target){if(!file||!file.type.startsWith('video/'))return;let i=target;if(i==null||!CH[i].open)i=CH.findIndex(c=>c.open&&!c.custom);if(i<0)i=CH.findIndex(c=>c.open);if(i<0)return;
+ const s=sets[i],c=CH[i];if(s.video){s.video.pause();if(s.video.src.startsWith('blob:'))URL.revokeObjectURL(s.video.src);}const v=makeVideo(URL.createObjectURL(file),'blob');const t=new THREE.VideoTexture(v);t.colorSpace=THREE.SRGBColorSpace;
+ s.video=v;s.mat.uniforms.map.value=t;s.mat.uniforms.noise.value=0;s.led.material.color.set(0xff3b30);c.custom=true;tune(i);}
+$('pick').addEventListener('click',()=>$('file').click());$('file').addEventListener('change',e=>{assign(e.target.files[0],focus);e.target.value='';});
+addEventListener('dragover',e=>{e.preventDefault();$('drop').classList.add('show');});addEventListener('dragleave',e=>{if(e.target===document.documentElement||e.relatedTarget===null)$('drop').classList.remove('show');});
+addEventListener('drop',e=>{e.preventDefault();$('drop').classList.remove('show');assign(e.dataTransfer.files[0],hover>=0?hover:focus>=0?focus:null);});
+
+// ---------- loop ----------
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);fitHome();});
+fitHome();camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+const clock=new THREE.Clock();let outs=0,lastOut=0;
+function frame(){const t=clock.getElapsedTime();const dt=Math.min(.1,t-(frame.last||t));frame.last=t;
+ if(focus<0){ray.setFromCamera(ptr,camera);const hit=ray.intersectObjects(screens)[0];const h=kbd?sel:hit?hit.object.userData.i:-1;if(h!==hover){hover=h;if(h>=0)sel=h;setNow();$('gl').style.cursor=h>=0?'pointer':'default';}}
+ sets.forEach((s,i)=>{const on=focus>=0?(i===focus?1:.18):(hover<0?.62:i===hover?1:.32);const u=s.mat.uniforms;u.power.value+=(on-u.power.value)*(reduce?1:1-Math.exp(-dt*7));u.hover.value+=((i===hover||i===focus?1:0)-u.hover.value)*(1-Math.exp(-dt*8));u.time.value=reduce?0:t;
+  if(s.video){if(on>.3&&s.video.paused)s.video.play().catch(()=>{});}});
+ const k=reduce?1:1-Math.exp(-dt*4.5);cam.pos.lerp(cam.tPos,k);cam.look.lerp(cam.tLook,k);
+ const par=focus<0&&!reduce?.25:0;camera.position.set(cam.pos.x+px*par,cam.pos.y+py*par*.6,cam.pos.z);camera.lookAt(cam.look);
+ if(t-lastOut>9){lastOut=t;outs=(outs+1)%3;$('clock').textContent='Inn '+(1+Math.floor(t/27)%9)+' · '+outs+' out';}
+ composer.render();requestAnimationFrame(frame);}
+window.__bullpen={tune,back,sets,CH,screenXY:i=>{const s=sets[i],v=new THREE.Vector3(s.screenX,0,s.screenZ);s.g.localToWorld(v);v.project(camera);return [(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight];},get hover(){return hover},get focus(){return focus}};
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
