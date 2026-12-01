@@ -178,5 +178,7 @@ A ranked list from skillleaderboard.com ("Top 10 Fastest Growing Claude Skills",
 
 `ui-component-sources` says where to get a ready-made UI piece (Uiverse for HTML/CSS, Watermelon UI for React and Tailwind, 60fps for studying real app interactions) and the checks a borrowed component must pass before it ships, including 60fps's no-scraping, no-training terms.
 
+`golden-palettes` holds the five default palettes (Apple Modern, Vibrant Sunset, Ocean Breeze, Earthy Minimal, Midnight Neon) as tested semantic tokens for light and dark, with a contrast script for any palette and a preview page. `color-and-theming` points to it as the starting point.
+
 These describe third-party tools that change; re-read the repo README before relying on a version, flag or
 requirement stated here.

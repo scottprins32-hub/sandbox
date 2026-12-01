@@ -1,0 +1,16 @@
+{
+  "source": "Carousel 'Most Expensive Colour Pallet in Figma (2026)' by @figma.tutors (figma.expert), read 2026-12-01. Hex values and role names as printed on the slides; tags and descriptions paraphrased.",
+  "palettes": [
+    {"key": "apple-modern", "name": "Apple Modern", "mood": ["clean", "premium", "timeless"],
+     "colors": [{"hex": "#F5F5F7", "role": "background"}, {"hex": "#1D1D1F", "role": "primary"}, {"hex": "#AAAAAA", "role": "secondary"}, {"hex": "#007AFF", "role": "accent"}],
+     "note": "Roles not printed on the slide; assigned here from the slide order and Apple's own use (light grey page, near-black text, iOS system blue accent)."},
+    {"key": "vibrant-sunset", "name": "Vibrant Sunset", "mood": ["bold", "playful", "modern", "versatile"],
+     "colors": [{"hex": "#4D3A4D", "role": "primary"}, {"hex": "#BE5CA9", "role": "secondary"}, {"hex": "#D59CC5", "role": "tertiary"}, {"hex": "#EADADA", "role": "background"}]},
+    {"key": "ocean-breeze", "name": "Ocean Breeze", "mood": ["calm", "fresh", "modern", "versatile"],
+     "colors": [{"hex": "#0B3D91", "role": "primary"}, {"hex": "#3BA7F2", "role": "secondary"}, {"hex": "#7FE7D6", "role": "tertiary"}, {"hex": "#E8F6FF", "role": "background"}]},
+    {"key": "earthy-minimal", "name": "Earthy Minimal", "mood": ["warm", "natural", "elegant", "versatile"],
+     "colors": [{"hex": "#2E3A2F", "role": "primary"}, {"hex": "#6B7F5B", "role": "secondary"}, {"hex": "#D9C9B2", "role": "tertiary"}, {"hex": "#C96F4F", "role": "accent"}, {"hex": "#F8F6EE", "role": "background"}]},
+    {"key": "midnight-neon", "name": "Midnight Neon", "mood": ["bold", "modern", "futuristic", "versatile"],
+     "colors": [{"hex": "#0F172A", "role": "primary"}, {"hex": "#7C3AED", "role": "secondary"}, {"hex": "#22D3EE", "role": "accent"}, {"hex": "#A78BFA", "role": "tertiary"}, {"hex": "#EDE9FE", "role": "background"}]}
+  ]
+}

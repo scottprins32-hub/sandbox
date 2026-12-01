@@ -1,6 +1,6 @@
 # Web Design System for Claude
 
-The same 29 merged web and UI design skills as the ChatGPT pack, set up for Claude.ai: a Project, a Skill, or both.
+The same 30 merged web and UI design skills as the ChatGPT pack, set up for Claude.ai: a Project, a Skill, or both.
 
 ## What is in this folder
 

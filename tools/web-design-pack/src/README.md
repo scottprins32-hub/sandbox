@@ -1,6 +1,6 @@
 # Web Design System: one skill for ChatGPT
 
-Twenty-nine web and UI design skills merged into one pack: the behavioural UX set, the craft set (typography, spacing, colour and 60/30/10, depth, states, print), the review loop, two site templates (point-cloud editorial site, five portfolio hero patterns) and guidance on component libraries and design tools.
+Thirty web and UI design skills merged into one pack: the behavioural UX set, the craft set (typography, spacing, colour and 60/30/10, depth, states, print), the review loop, two site templates (point-cloud editorial site, five portfolio hero patterns) and guidance on component libraries and design tools.
 
 ## What is in the zip
 

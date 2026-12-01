@@ -14,7 +14,7 @@ GROUPS = [
     ("07-ethics-and-law.md", "Ethical persuasion and the law", ["ethical-persuasion-audit"]),
     ("08-decision-screens.md", "Decision screens: pricing, paywalls, checkout", ["decision-screen-design"]),
     ("09-ui-craft-and-states.md", "UI craft router, tokens and component states", ["ui-craft", "ui-signifiers-and-states"]),
-    ("10-color.md", "Colour, theming and the 60/30/10 proportion", ["color-and-theming", "color-proportion-60-30-10"]),
+    ("10-color.md", "Colour: golden palettes, theming and the 60/30/10 proportion", ["golden-palettes", "color-and-theming", "color-proportion-60-30-10"]),
     ("11-typography.md", "Typography system", ["typography-system"]),
     ("12-spacing-and-layout.md", "Spacing and layout", ["spacing-and-layout"]),
     ("13-depth-and-overlays.md", "Depth, elevation and overlays", ["depth-and-overlays"]),
@@ -68,10 +68,13 @@ for fname, title, skills in GROUPS:
 # scripts and templates
 SCRIPTS = {"check_site.cjs": "point-cloud-editorial-site/scripts/check_site.cjs", "check_hero.cjs": "portfolio-hero-patterns/scripts/check_hero.cjs",
            "shoot.mjs": "web-design-review-loop/scripts/shoot.mjs", "measure_proportions.py": "color-proportion-60-30-10/scripts/measure_proportions.py",
-           "glb_inspect.py": "gltf-web-asset-pipeline/scripts/glb_inspect.py"}
+           "glb_inspect.py": "gltf-web-asset-pipeline/scripts/glb_inspect.py", "palette_check.py": "golden-palettes/scripts/palette_check.py"}
 for dst, src in SCRIPTS.items(): shutil.copy(os.path.join(SK, src), os.path.join(pack, "scripts", dst))
 shutil.copytree(os.path.join(SK, "point-cloud-editorial-site/template"), os.path.join(pack, "templates/point-cloud"))
 shutil.copytree(os.path.join(SK, "portfolio-hero-patterns/templates"), os.path.join(pack, "templates/hero-patterns"))
+os.makedirs(os.path.join(pack, "templates/golden-palettes"))
+for f in ["palettes.json", "preview.html", "report.md"]: shutil.copy(os.path.join(SK, "golden-palettes", f), os.path.join(pack, "templates/golden-palettes", f))
+shutil.copytree(os.path.join(SK, "golden-palettes/tokens"), os.path.join(pack, "templates/golden-palettes/tokens"))
 
 # Custom GPT knowledge set: 17 references + one templates file + one scripts file + SKILL.md = 20 files
 kn = os.path.join(OUT, "gpt-knowledge"); os.makedirs(kn)
@@ -82,7 +85,7 @@ def bundle(folder, name, title):
     for root, _, files in sorted(os.walk(folder)):
         for f in sorted(files):
             p = os.path.join(root, f); rel = os.path.relpath(p, pack); ext = os.path.splitext(f)[1][1:]
-            lang = {"cjs": "javascript", "mjs": "javascript", "py": "python", "html": "html"}.get(ext, "")
+            lang = {"cjs": "javascript", "mjs": "javascript", "py": "python", "html": "html", "css": "css", "json": "json", "md": "markdown"}.get(ext, "")
             parts.append(f"\n## {rel}\n\n````{lang}\n" + open(p, encoding="utf8").read().rstrip() + "\n````\n")
     open(os.path.join(kn, name), "w", encoding="utf8").write("".join(parts))
 bundle(os.path.join(pack, "templates"), "18-templates-code.md", "Templates (HTML)")

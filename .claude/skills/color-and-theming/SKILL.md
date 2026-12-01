@@ -5,6 +5,8 @@ description: Settles the actual colour values — brand hue to full 50–950 ram
 
 # Colour and theming
 
+> **Starting palette.** When the brand does not dictate colours, start from one of the five tested palettes in `golden-palettes` (Apple Modern, Vibrant Sunset, Ocean Breeze, Earthy Minimal, Midnight Neon). Each ships as semantic tokens for light and dark with every text pair checked; its `palette_check.py` does the same for any brand palette.
+
 This skill settles what the colours actually are: which eleven steps a hue gets, which step is legal as body
 text, which is legal only as a fill, what the dark theme's card background is in hex, and what every token is
 called so a component never has to know. Without it you get the standard decay — a brand blue used for text

@@ -5,7 +5,7 @@ description: One combined web and UI design skill - behavioural UX (attention, f
 
 # Web design system
 
-Twenty-nine design skills merged into one. This file routes; the `references/` files hold the detail and the actual values. When a reference mentions another skill by its old name (for example `typography-system`), look it up in the map at the bottom and open that file.
+Thirty design skills merged into one. This file routes; the `references/` files hold the detail and the actual values. When a reference mentions another skill by its old name (for example `typography-system`), look it up in the map at the bottom and open that file.
 
 ## How to work
 
@@ -57,6 +57,7 @@ These come from the craft files. The reference files are authoritative; if a num
   - respect `prefers-reduced-motion` and `prefers-color-scheme`, and size text in rem;
   - reflow at 320 px, and no fixed-height text boxes.
 - **Colour.**
+  - Start from a golden palette (file 10, `templates/golden-palettes/tokens/`) unless the brand dictates colours: Apple Modern (clean, premium), Vibrant Sunset (playful), Ocean Breeze (calm), Earthy Minimal (warm, natural), Midnight Neon (futuristic, dark-first). Use their tested tokens, not the raw swatches; several swatches fail as text.
   - Generate ramps in OKLCH, and make contrast a generation constraint.
   - Dark mode is a re-derived palette, not an inversion.
   - Proportion: roughly 60% dominant neutral, 30% secondary, 10% accent. It bends for dense apps and dark mode.
@@ -76,7 +77,7 @@ These come from the craft files. The reference files are authoritative; if a num
 
 - `templates/point-cloud/index.html`: a dark, editorial one-pager whose hero is a flickering point cloud that turns from one object into another on scroll. Edit one `CONFIG` block. Shapes: sphere, ball, ring, block, text, image, skeleton, GLB.
 - `templates/hero-patterns/`: five portfolio first screens (proof-first dashboard, cinematic identity, outcome-led authority, statement-led authority, minimal proof strip) plus a gallery. Every hero must answer *who, what, proof, why scroll* on the first screen.
-- `scripts/`: Node and Python checks (`check_site.cjs`, `check_hero.cjs`, `shoot.mjs`, `measure_proportions.py`, `glb_inspect.py`). They need Node with Playwright, or Python with Pillow. If you cannot run them, give the user the command and read their output.
+- `scripts/`: Node and Python checks (`check_site.cjs`, `check_hero.cjs`, `shoot.mjs`, `measure_proportions.py`, `glb_inspect.py`, `palette_check.py`). They need Node with Playwright, or Python with Pillow. If you cannot run them, give the user the command and read their output.
 
 ## Working rules
 
@@ -98,7 +99,7 @@ These come from the craft files. The reference files are authoritative; if a num
 | ethical-persuasion-audit | 07-ethics-and-law.md |
 | decision-screen-design | 08-decision-screens.md |
 | ui-craft, ui-signifiers-and-states | 09-ui-craft-and-states.md |
-| color-and-theming, color-proportion-60-30-10 | 10-color.md |
+| golden-palettes, color-and-theming, color-proportion-60-30-10 | 10-color.md |
 | typography-system | 11-typography.md |
 | spacing-and-layout | 12-spacing-and-layout.md |
 | depth-and-overlays | 13-depth-and-overlays.md |
