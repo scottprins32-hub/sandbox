@@ -1,6 +1,6 @@
 ---
 name: point-cloud-editorial-site
-description: Builds a dark, editorial one-page website whose hero is a flickering point-cloud object that turns into a second object as you scroll (a block into a name, a ball into a person, a logo into a product), with thin lines to live readouts, large serif type and monospace labels, from a tested template with one CONFIG block and a shape library (sphere, ball with seams, ring, rounded block, text, image silhouette, skeleton from joints, GLB model). Use this whenever the user wants a portfolio, studio, agency, product or personal site that feels premium, "Awwwards-like", dark and minimal, a 3D or particle hero, a scroll-driven morph, an "Umbra Studio" or Framer-template look without Framer, or asks for a site in the style of an earlier one built with this skill - even if they never say "point cloud". Main caveat - it is one look, not a design system; the hero needs WebGL and a GPU, and the copy, contact details and images in the template are placeholders until replaced.
+description: Builds a dark, editorial one-page website whose hero is a flickering point-cloud object that turns into a second object as you scroll (a block into a name, a ball into a person, a logo into a product), with thin lines to live readouts, large serif type and monospace labels, from a tested template with one CONFIG block and a shape library (sphere, ball with seams, ring, rounded block, text, image silhouette, skeleton from joints, GLB model). Use this whenever the user wants a studio, agency, brand, product or personal site that feels premium, "Awwwards-like", dark and minimal, a 3D or particle hero, a scroll-driven morph, an "Umbra Studio" or Framer-template look without Framer, or asks for a site in the style of an earlier one built with this skill - even if they never say "point cloud". Main caveat - it is one look, not a design system; the hero needs WebGL and a GPU, and the copy, contact details and images in the template are placeholders until replaced.
 ---
 
 # Point-cloud editorial site
@@ -28,7 +28,7 @@ A first site built this way (a baseball with 108 stitches that becomes a synthet
      Every shape is centred and scaled to the same height (`scale`, default 1.25) so A and B line up.
    - `notes.from` / `notes.to`: up to eight readouts per object. Anchor with `uv: [u, v]` on the shape's bounding box (best for text and images), `joint` (skeleton), `point: 0..1` (a point of the cloud; it moves with the object) or `at: [x, y, z]`. `label: 'xyz'` prints live coordinates; `value` is the accent line. Readouts beyond the third are hidden on phones.
    - `state`: the small kicker and line top-left for each object. `list`: the six-item grid. `points`, `size`, `flicker`, `spin`.
-3. Replace the copy, navigation, sections, `<title>`, description, contact address and the placeholder project image. Keep one italic word per headline; it is part of the look.
+3. Replace the copy, navigation, sections, `<title>`, description, contact address and the placeholder project image. The hero has one slot each for name, role, proof and the scroll cue, marked `data-hero`; fill the proof line with something true (clients, numbers, awards), because the object alone does not say what you have done. Keep one italic word per headline; it is part of the look.
 4. Change the tokens in `:root` only if the brand needs it: keep the ground below about 6 % lightness, the ink warm and off-white, and one accent.
 5. Check it (below), then look at the screenshots yourself.
 
@@ -38,7 +38,7 @@ A first site built this way (a baseball with 108 stitches that becomes a synthet
 node scripts/check_site.cjs SITE_ROOT index.html ./shots
 ```
 
-It needs no web server: Playwright answers requests from the folder. It fails on console errors, images that did not load, horizontal overflow at 390 px, or a morph that does not run from 0 to 1 over the hero, and writes screenshots of the hero at three scroll points, every section, and two phone views. Tested here on the template (block to text), a ball-to-skeleton site, and variants for ball to ring, sphere to skeleton, and image to GLB.
+It needs no web server: Playwright answers requests from the folder. Also run `node ../portfolio-hero-patterns/scripts/check_hero.cjs SITE_ROOT index.html` to check that name, role, proof and the scroll cue are readable on the first screen (it made the hero proof and cue 13 px instead of 11). It fails on console errors, images that did not load, horizontal overflow at 390 px, or a morph that does not run from 0 to 1 over the hero, and writes screenshots of the hero at three scroll points, every section, and two phone views. Tested here on the template (block to text), a ball-to-skeleton site, and variants for ball to ring, sphere to skeleton, and image to GLB.
 
 ## Design rules that keep the look
 

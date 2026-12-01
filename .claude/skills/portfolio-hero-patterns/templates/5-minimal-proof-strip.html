@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full Name · Product Design Generalist</title>
+<style>
+/* Pattern 5 · Minimal proof strip: one sentence that says who, what and the result, a portrait, and a strip of logos and
+   numbers along the bottom of the first screen. Quiet, fast to read, hard to misunderstand. */
+:root{--bg:#e9e8e4;--ink:#161616;--muted:#6a6862;--line:#d3d1cb;--accent:#161616;--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141414;--ink:#efede8;--muted:#a09c94;--line:#2a2a28;--accent:#efede8}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans)}
+nav{display:flex;justify-content:space-between;padding:16px 28px;font-size:13px;border-bottom:1px solid var(--line)}nav a{color:inherit;text-decoration:none;margin-left:18px}
+.hero{min-height:calc(100vh - 52px);max-height:900px;display:grid;grid-template-rows:1fr auto;padding:0 28px}
+.main{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px}
+h1{margin:0 0 18px;font:500 clamp(28px,3.4vw,48px)/1.12 var(--sans);letter-spacing:-.02em;max-width:18ch}
+h1 span{color:var(--muted)}
+.btn{display:inline-block;padding:11px 16px;border:1px solid var(--accent);color:var(--ink);text-decoration:none;font-size:14px;border-radius:6px;min-height:44px}
+.portrait{aspect-ratio:4/5;max-height:60vh;justify-self:end;width:100%;max-width:420px;border-radius:8px;background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(127,127,127,.12) 10px 20px);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px}
+.strip{display:grid;grid-template-columns:repeat(4,1fr) repeat(3,auto);gap:20px;align-items:center;border-top:1px solid var(--line);padding:18px 0 22px;font-size:13px;color:var(--muted)}
+.strip b{display:block;color:var(--ink);font:600 20px/1 var(--sans)}
+section.work{padding:90px 28px;max-width:1100px;margin:0 auto}section.work h2{font:600 32px/1.1 var(--sans);margin:0 0 12px}
+@media (max-width:760px){.main{grid-template-columns:1fr;padding-top:24px}.portrait{justify-self:start;max-height:240px;max-width:200px;order:-1}.strip{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<nav><strong>Full Name</strong><div><a href="#work">Work</a><a href="#about">About</a><a href="mailto:you@example.com">Contact</a></div></nav>
+<main>
+<section class="hero" aria-label="Introduction">
+  <div class="main">
+    <div>
+      <h1 data-hero="name">Full Name, <span data-hero="role">product design generalist who builds products from zero to launch.</span></h1>
+      <a class="btn" href="#work" data-hero="next">See three launches</a>
+    </div>
+    <div class="portrait" role="img" aria-label="Portrait: replace with a photo">portrait</div>
+  </div>
+  <div class="strip" data-hero="proof" aria-label="Proof"><span>Company</span><span>Company</span><span>Company</span><span>Company</span><span><b>12</b>launches</span><span><b>3</b>exits</span><span><b>9 yrs</b>experience</span></div>
+</section>
+<section class="work" id="work"><h2>Selected launches</h2><p>What existed before, what shipped, and what it changed.</p></section>
+</main>
+</body>
+</html>

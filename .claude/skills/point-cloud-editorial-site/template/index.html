@@ -31,7 +31,7 @@ nav{justify-self:end;display:flex;gap:22px}nav a{text-decoration:none}nav a:hove
 .headline{position:absolute;left:24px;right:24px;bottom:28px;display:flex;justify-content:space-between;align-items:end;gap:24px}
 .headline h1{margin:0;font:400 clamp(40px,8.4vw,132px)/.9 var(--serif);letter-spacing:-.01em;text-transform:uppercase;max-width:15ch}
 .headline h1 em{font-style:italic;text-transform:none}
-.headline .side{max-width:300px;text-align:right}.headline .side p{margin:0 0 10px;color:var(--soft);font-size:14px}
+.headline .side{max-width:300px;text-align:right}.headline .side p{margin:0 0 10px;color:var(--soft);font-size:14px}.headline .side p.proof{color:var(--ink);font-size:13px}.headline .side .mono{font-size:13px;letter-spacing:.05em}
 .state{position:absolute;top:96px;left:24px}.state .mono{display:block;margin-bottom:6px}.state strong{font:400 22px/1.2 var(--serif)}
 @media (max-width:760px){.headline{flex-direction:column;align-items:start}.headline .side{text-align:left}#ann .opt{display:none}}
 .fallback{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,#2a2824 0,var(--bg) 38%);display:none}
@@ -61,7 +61,7 @@ a:focus-visible{outline:1px solid var(--accent);outline-offset:3px}
 <body>
 <header>
   <span class="mono meta" id="hud">Index 001 · live</span>
-  <a class="brand" href="#hero"><b>Studio Name</b><span class="mono">One-line positioning</span></a>
+  <a class="brand" href="#hero"><b data-hero="name">Studio Name</b><span class="mono">One-line positioning</span></a>
   <nav class="mono" aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#list">Services</a><a class="keep" href="#contact">Contact</a></nav>
 </header>
 
@@ -74,7 +74,7 @@ a:focus-visible{outline:1px solid var(--accent);outline-offset:3px}
     <div class="state"><span class="mono" id="stateK"></span><strong id="stateV"></strong></div>
     <div class="headline">
       <h1>A headline in <em>two</em> lines.</h1>
-      <div class="side"><p>Two sentences on what you make and for whom. Keep it concrete.</p><span class="mono">Scroll · the object changes</span></div>
+      <div class="side"><p data-hero="role">Two sentences on what you make and for whom. Keep it concrete.</p><p class="proof mono" data-hero="proof">Proof · clients, numbers or awards</p><span class="mono" data-hero="next">Scroll · the object changes</span></div>
     </div>
   </div>
 </section>

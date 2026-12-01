@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Last · Brand Designer</title>
+<style>
+/* Pattern 4 · Statement-led authority: the name itself is the layout, set huge, with a photo or reel between first and
+   last name. Confidence through scale; the role and one proof line sit small but clear. */
+:root{--bg:#f3d9c4;--ink:#1a120c;--muted:#6e5544;--accent:#ff5a1f;--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c130d;--ink:#f6e7da;--muted:#c3a58f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans)}
+nav{display:flex;justify-content:space-between;padding:18px 28px;font-size:13px}nav a{color:inherit;text-decoration:none;margin-left:18px}
+.hero{min-height:calc(100vh - 56px);max-height:960px;display:flex;flex-direction:column;justify-content:center;padding:0 28px;gap:22px}
+.top{display:flex;justify-content:space-between;align-items:end;gap:20px;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.top .role{max-width:300px;line-height:1.35}.top .proof{max-width:300px;text-align:right;color:var(--muted)}
+h1{margin:0;display:flex;align-items:center;justify-content:space-between;gap:2vw;font:900 clamp(48px,11.5vw,190px)/.85 var(--sans);letter-spacing:-.05em;text-transform:uppercase}
+.media{flex:1;align-self:stretch;min-width:80px;max-width:340px;border-radius:14px;background:linear-gradient(135deg,#d98a5b,#7a3d1f);display:flex;align-items:center;justify-content:center;color:#ffe9da;font:500 12px var(--sans);letter-spacing:.04em;text-transform:none}
+.bottom{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}.bottom a{color:var(--ink)}
+section.work{padding:90px 28px;max-width:1100px;margin:0 auto}section.work h2{font:800 32px/1.1 var(--sans);margin:0 0 12px}
+@media (max-width:760px){h1{flex-wrap:wrap}.media{order:3;flex-basis:100%;max-width:none;height:150px}.top{flex-direction:column;align-items:start}.top .proof{text-align:left}}
+</style>
+</head>
+<body>
+<nav><strong>FL</strong><div><a href="#work">Work</a><a href="mailto:you@example.com">Contact</a></div></nav>
+<main>
+<section class="hero" aria-label="Introduction">
+  <div class="top"><span class="role" data-hero="role">Brand and web designer · identities for food and hospitality</span><span class="proof" data-hero="proof">40+ brands launched · clients in 9 countries</span></div>
+  <h1 data-hero="name"><span>First</span><span class="media" role="img" aria-label="Portrait or showreel: replace">portrait / reel</span><span>Last</span></h1>
+  <div class="bottom"><span>Based in City · available from Month</span><a href="#work" data-hero="next">Selected work ↓</a></div>
+</section>
+<section class="work" id="work"><h2>Selected work</h2><p>Each brand with the brief, the system and what it did for the business.</p></section>
+</main>
+</body>
+</html>

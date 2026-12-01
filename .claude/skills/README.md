@@ -174,5 +174,7 @@ A ranked list from skillleaderboard.com ("Top 10 Fastest Growing Claude Skills",
 
 `point-cloud-editorial-site` is a reusable website look: a dark, editorial one-pager whose hero is a flickering point cloud that turns from one object into another on scroll, with a tested template (one CONFIG block, eight shape types) and a headless check script.
 
+`portfolio-hero-patterns` holds five first-screen layouts for portfolios and personal sites (proof-first dashboard, cinematic identity, outcome-led authority, statement-led authority, minimal proof strip) as templates with a gallery, plus a check that the first screen answers who, what, proof and why-scroll on desktop and phone. Pattern 2 in 3D is `point-cloud-editorial-site`, which now carries the same markers.
+
 These describe third-party tools that change; re-read the repo README before relying on a version, flag or
 requirement stated here.

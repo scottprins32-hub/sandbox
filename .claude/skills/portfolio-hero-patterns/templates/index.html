@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero Patterns</title>
+<style>
+:root{--bg:#f2f1ee;--ink:#151515;--muted:#6b6862;--line:#d8d5ce;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121212;--ink:#efede8;--muted:#a19d95;--line:#2c2b29}}
+:root[data-theme="dark"]{--bg:#121212;--ink:#efede8;--muted:#a19d95;--line:#2c2b29}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);padding:28px 16px 60px}
+h1{font:700 28px/1.1 var(--sans);margin:0 0 6px;max-width:1200px;margin-inline:auto}p.lead{color:var(--muted);max-width:1200px;margin:0 auto 26px}
+.grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px}
+figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.frame{position:relative;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line)}
+iframe{position:absolute;top:0;left:0;width:1440px;height:900px;border:0;transform-origin:0 0;pointer-events:none}
+figcaption{padding:12px 14px}figcaption b{display:block}figcaption span{color:var(--muted);font-size:13px}figcaption a{color:var(--ink);font-size:13px}
+</style>
+</head>
+<body>
+<h1>Five portfolio hero patterns</h1>
+<p class="lead">Each answers the same four questions on the first screen: who, what, proof, why scroll. Open one to see it full size.</p>
+<div class="grid" id="g"></div>
+<script>
+const P=[['1-proof-first-dashboard','Proof-first dashboard','Intro inside a bento of evidence. Safest for hiring managers.'],
+['2-cinematic-identity','Cinematic identity','Big greeting, one object, little text. For brands and creatives.'],
+['3-outcome-led-authority','Outcome-led authority','Full name, role as an outcome, a fan of result cards.'],
+['4-statement-led-authority','Statement-led authority','The name is the layout, media between first and last name.'],
+['5-minimal-proof-strip','Minimal proof strip','One sentence, a portrait, a strip of logos and numbers.']];
+const g=document.getElementById('g');
+P.forEach(([f,t,d])=>{const fig=document.createElement('figure');fig.innerHTML='<div class="frame"><iframe loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div><figcaption><b></b><span></span><br><a></a></figcaption>';
+ const ifr=fig.querySelector('iframe');ifr.src=f+'.html';fig.querySelector('b').textContent=t;fig.querySelector('span').textContent=d;const a=fig.querySelector('a');a.href=f+'.html';a.textContent='Open '+f+'.html';g.appendChild(fig);});
+function fit(){document.querySelectorAll('.frame').forEach(fr=>{fr.querySelector('iframe').style.transform='scale('+(fr.clientWidth/1440)+')';});}
+addEventListener('resize',fit);fit();
+</script>
+</body>
+</html>
