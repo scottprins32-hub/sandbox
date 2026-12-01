@@ -1,11 +1,15 @@
 ---
 name: ui-component-sources
-description: Decides where to get a ready-made UI piece and how to bring it in safely - Uiverse (MIT, community HTML/CSS buttons, loaders, toggles, cards), Watermelon UI (MIT React 19 + Tailwind 4 + Motion components, blocks and dashboards via the shadcn registry, with a free MCP server) and 60fps (a library of recorded iOS app interactions to study, free to browse, paid PRO and MCP, with terms that forbid scraping and model training) - plus the checks every borrowed component must pass (licence, accessibility, reduced motion, tokens, scoped CSS). Use this whenever the user wants a button, loader, toggle, card, animated component, page block or dashboard instead of building one, asks for "nice UI components", "a cool loader", "an interaction like app X", shadcn or Tailwind components, or names Uiverse, Watermelon UI or 60fps - even if they never name a library. Main caveat - community components often fail keyboard and screen-reader use and ignore reduced motion, and 60fps content may be studied and recreated but never scraped, mirrored or used to train models.
+description: Decides where to get a ready-made UI piece and how to bring it in safely - free MIT sources (Uiverse HTML/CSS snippets; Watermelon UI, Animata and Audiocn React components via copy-paste or the shadcn registry), paid licensed libraries (Snapblocks scroll and cinematic React components, Scroll Shaders WebGL backgrounds, Scrolltide site prompts and templates) and 60fps, a library of recorded iOS interactions to study only - plus the checks every borrowed component must pass (licence, accessibility, reduced motion, tokens, scoped CSS). Use this whenever the user wants a button, loader, toggle, card, animated or scroll-driven component, shader background, audio player or mixer UI, page block or dashboard instead of building one, asks for "nice UI components" or "references so my AI site doesn't look generic", or names any of these sources - even if they never name a library. Main caveat - the paid ones forbid redistribution and AI training and have no refunds, and 60fps may be studied but never scraped.
 ---
 
 # UI component sources
 
-Three sources from a reel by @louis_rlee (Nov 2026), checked here on 2026-12-01: both GitHub repositories were cloned and read, 60fps's pricing and terms pages were read. Nothing was installed or run, and no component was tested in a browser.
+Eight sources from two reels: @louis_rlee (Nov 2026: Uiverse, Watermelon UI, 60fps) and @techinsixty (Animata, Audiocn, Snapblocks, Scroll Shaders, Scrolltide). Checked here on 2026-12-01:
+- the four open-source repositories (Uiverse, Watermelon, Animata, Audiocn) were cloned and read;
+- the pricing, licence and terms pages of 60fps, Snapblocks, Scroll Shaders and Scrolltide were read.
+
+Nothing was installed or bought, and no component was tested in a browser.
 
 ## Pick by job
 
@@ -13,9 +17,17 @@ Three sources from a reel by @louis_rlee (Nov 2026), checked here on 2026-12-01:
 |---|---|---|---|
 | A single button, loader, toggle, checkbox, input, tooltip or card for a plain HTML/CSS page | **Uiverse** (uiverse.io) | HTML + CSS (some Tailwind) to copy | MIT; attribution optional, appreciated |
 | React components, animated pieces, page blocks or dashboards for a React + Tailwind project | **Watermelon UI** (ui.watermelon.sh) | shadcn registry items copied into your project | MIT; free |
+| Animated React pieces: backgrounds, bento grids, cards, heroes, text effects, skeletons | **Animata** (animata.design) | `.tsx` files to copy into a React + Tailwind project | MIT; free |
+| Audio UI: player, waveform, level meters, faders, knobs, a full mixer, sound pads | **Audiocn** (audiocn.dev) | shadcn registry (`@audiocn/...`), Base UI + Tailwind | MIT; free |
 | How a real app's interaction feels and moves (onboarding swipe, picker, toast, Liquid Glass) | **60fps** (60fps.design) | Screen recordings of iOS apps with motion breakdowns | Free to browse; PRO $15/month or $150/year per seat; MCP a separate plan |
+| Scroll-driven and cinematic React components (3D, cards, drag, hover) | **Snapblocks** (snapblocks.site) | A rebuild prompt for an AI agent; source and a Vite project for the 41 with a live demo | Paid: $79 per 3 months, $139/year, $249 lifetime; 3 free with an account |
+| A moving shader background or a shader-filled button or card | **Scroll Shaders** (scrollshaders.com) | One self-contained WebGL2 file (React or plain JS), or MP4 | Browse free; code paid: $29/month, $129/year, $239 lifetime |
+| A whole scroll-driven landing page or hero to start from | **Scrolltide** (scrolltide.co) | Prompts to paste into an AI tool, with source | Paid: $39/month, $144/year, $299 lifetime; some free templates |
 
-For the plain-HTML site templates in this library (`point-cloud-editorial-site`, `portfolio-hero-patterns`) Uiverse fits; Watermelon needs a React and Tailwind 4 build. 60fps is reference, never a source of code or assets.
+**Which to reach for:**
+- For the plain-HTML site templates in this library (`point-cloud-editorial-site`, `portfolio-hero-patterns`), Uiverse fits, and a Scroll Shaders background drops in as plain JS. Watermelon, Animata and Audiocn need a React and Tailwind build; Snapblocks is plain React 19 and CSS.
+- Free first: try the MIT sources before paying.
+- 60fps is reference, never a source of code or assets.
 
 ## Uiverse
 
@@ -46,6 +58,41 @@ For the plain-HTML site templates in this library (`point-cloud-editorial-site`,
   - The README says the hosted server counts calls in aggregate and keeps no IPs, session IDs, prompts or arguments. That was not verified.
 - **Their own skill:** the repo ships `skills/watermelon-ui/SKILL.md`. Its rule is the right one: search first, then adapt the piece to the project's existing design system instead of forcing Watermelon styling on it.
 
+## Animata
+
+- **What it is:** `codse/animata` (MIT, "Copyright (c) Animata"; last commit 2026-12-02). The site says 157+ components in 19 categories; the repo holds about 228 component files under `animata/`, in folders such as background, bento-grid, button, card, carousel, cursor, hero, list, scroll, skeleton, text and widget.
+- **Stack:** React, Tailwind CSS, some with Framer Motion. Works in Next.js, Vite, Remix and Astro islands.
+- **Install:** no package. Copy the component file from the site or the repo, plus any helper or dependency it names, and own it from there.
+- **Accessibility:** the site claims keyboard focus, labels and reduced-motion fallbacks are built in. Not verified here; run the checklist below anyway.
+
+## Audiocn
+
+- **What it is:** `audiocn/ui` (MIT, "Copyright (c) 2026 OrcDev"; last commit 2026-11-02). 26 components and 6 blocks: level meters, waveforms, spectrum, faders, knobs, pan, channel strip, mixer, audio player, track list, sound pads, plus Web Audio hooks (`useAudioPlayer`, `useMicrophone`, `useWebAudioMixer`).
+- **Stack:** Base UI, Tailwind, shadcn theme variables, so any shadcn theme restyles it. Meters paint on the animation frame without re-rendering React.
+- **Install:** add the registry to `components.json` (`"registries": { "@audiocn": "https://audiocn.dev/r/{name}.json" }`), then `npx shadcn@latest add @audiocn/audio-player`. Open the registry JSON first, as with Watermelon.
+- **Privacy:** components never open the microphone themselves; only the hooks you call do. Ask for the microphone only after a click, and say why.
+- **Use it for** a podcast or music player, a voice-note recorder, or any settings screen with volume or device selection. A plain `<audio controls>` is often enough for one track.
+
+## Paid libraries: Snapblocks, Scroll Shaders, Scrolltide
+
+All three are licences, not open source. They share the same shape of terms, read on 2026-12-01:
+
+- **Allowed:** unlimited personal and client projects; hand the finished site to the client; change everything. A site whose browser code shows the component is fine.
+- **Forbidden:** reselling, sharing or publishing the components, prompts or shaders themselves (as files, a kit, a template, a public repository or a library); claiming you made them; and, for Snapblocks and Scroll Shaders, training, fine-tuning or evaluating AI models on them. Scrolltide also forbids using its preview videos and screenshots to promote your own work.
+- **One licence per person:** each team member needs their own plan.
+- **No refunds:** all sales are final on all three. Watch the live demo on the item's page before paying.
+- **When a plan ends:** what you already shipped stays licensed (Snapblocks, Scroll Shaders); you cannot start new projects with the items.
+
+**Consequences for this library and for Claude:**
+- Never commit paid source or prompts to a public repository, and never put them into a skill, a knowledge pack or a template here. Reference the item by name and link instead.
+- Only use paid code the user has bought on their own account; never fetch it from somewhere else.
+- A monthly plan opens 10 new items a week (all three); decide what you need before subscribing.
+
+**Per library:**
+- **Snapblocks:** 136 components on 11 shelves (Cards 48, 3D 19, Buttons 18, Logos 14, Backgrounds 12, Text 10 and smaller ones). Plain React 19 and CSS, no other runtime dependency, prefixed class names, marked `"use client"`. The site says every component honours `prefers-reduced-motion` and lists its keyboard and screen-reader support per page. The rebuild prompt has the agent write a whole Vite project; read it before running it, like any script.
+- **Scroll Shaders:** 117 shaders on 11 shelves (mesh and grain gradients, dither, liquid metal, light and rays, fluted glass, halftone, waves, 3D, retro and ASCII, patterns), shader components, and 6K stills. Each shader is one WebGL2 file with no three.js; it pauses off-screen and in background tabs, caps the pixel ratio at 2, and shows a still frame under reduced motion (all per the site). Always give a solid background colour behind it, check text contrast over its brightest frame (`depth-and-overlays`), and run `site-launch-check` for page weight. The MP4 route is lighter on low-end phones.
+- **Scrolltide:** about 170 prompt templates (heroes, landing pages, portfolios, 3D sites) for Claude, Cursor and v0; output is usually Next.js with Tailwind, Framer Motion, GSAP, Lenis or three.js. The 3D collection, shaders, UI screens and its MCP are Yearly and Lifetime only. A prompt is a starting point: replace its copy, imagery and brand, then run `web-design-review-loop`. Its own terms forbid showing an unmodified template as your original design.
+
 ## 60fps
 
 - **What it is:** a curated library of real iOS app interactions, recorded from shipping apps, with motion breakdowns.
@@ -68,17 +115,19 @@ For the plain-HTML site templates in this library (`point-cloud-editorial-site`,
 
 ## Bringing any borrowed component in
 
-1. **Licence:** MIT for Uiverse and Watermelon. Keep the notice or a credit comment. 60fps gives no code licence; it is reference only.
+1. **Licence:** MIT for Uiverse, Watermelon, Animata and Audiocn: keep the notice or a credit comment. Snapblocks, Scroll Shaders and Scrolltide: a paid per-person licence, nothing redistributed. 60fps gives no code licence; it is reference only.
 2. **Semantics:** a real `button`, `a`, `input` or `label`; a name for every control; state exposed (`aria-pressed`, `aria-checked`, `aria-expanded`). See `ui-signifiers-and-states`.
 3. **Keyboard:** reachable with Tab, works with Enter or Space, with a visible `:focus-visible` style.
-4. **Motion:** a `prefers-reduced-motion` path. No infinite loops on things people read; loaders stop when the work is done.
-5. **Tokens:** replace hard-coded colours, radii and sizes with the project's tokens. Check contrast in light and dark (`color-and-theming`).
-6. **Scope:** prefix classes or use CSS Modules or `@scope`, and remove global selectors.
-7. **Fit:** one borrowed flourish per screen at most. Check it against the page's hierarchy (`attention-and-hierarchy`), and run `web-design-review-loop` after adding it.
+4. **Motion:** a `prefers-reduced-motion` path. No infinite loops on things people read; loaders stop when the work is done. Scroll-jacking (smooth-scroll libraries, pinned sections) must not break keyboard scrolling, anchor links or the browser's back button.
+5. **Weight:** WebGL backgrounds, 3D and smooth-scroll libraries cost battery and load time. Test on a mid-range phone, lazy-load below the fold, and keep one heavy effect per page.
+6. **Tokens:** replace hard-coded colours, radii and sizes with the project's tokens. Check contrast in light and dark (`color-and-theming`).
+7. **Scope:** prefix classes or use CSS Modules or `@scope`, and remove global selectors.
+8. **Fit:** one borrowed flourish per screen at most. Check it against the page's hierarchy (`attention-and-hierarchy`), and run `web-design-review-loop` after adding it.
 
 ## Not verified
 
 - Component quality in a browser.
 - The Watermelon MCP's analytics claim, and its registry contents at install time.
 - Uiverse elements newer than the 2024 archive.
-- 60fps content behind PRO.
+- 60fps, Snapblocks, Scroll Shaders and Scrolltide content behind their paywalls, and their accessibility and performance claims.
+- Animata's and Audiocn's components in a browser, and Audiocn's slug for each component (check the docs page).

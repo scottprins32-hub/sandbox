@@ -28,4 +28,4 @@ Thirty-one web and UI design skills merged into one pack: the behavioural UX set
 
 - The content is copied from the source skills on 2026-12-01; the source skills remain the master copy.
 - The templates hold placeholders: names, numbers, contact addresses, images. Replace them before publishing.
-- Third-party facts (licences, prices of 60fps, Watermelon and Uiverse) were checked on 2026-12-01 and change; check again before relying on them.
+- Third-party facts (licences and prices of Uiverse, Watermelon, Animata, Audiocn, 60fps, Snapblocks, Scroll Shaders and Scrolltide) were checked on 2026-12-01 and change; check again before relying on them.

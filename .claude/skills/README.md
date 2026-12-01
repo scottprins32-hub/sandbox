@@ -176,7 +176,10 @@ A ranked list from skillleaderboard.com ("Top 10 Fastest Growing Claude Skills",
 
 `portfolio-hero-patterns` holds five first-screen layouts for portfolios and personal sites (proof-first dashboard, cinematic identity, outcome-led authority, statement-led authority, minimal proof strip) as templates with a gallery, plus a check that the first screen answers who, what, proof and why-scroll on desktop and phone. Pattern 2 in 3D is `point-cloud-editorial-site`, which now carries the same markers.
 
-`ui-component-sources` says where to get a ready-made UI piece (Uiverse for HTML/CSS, Watermelon UI for React and Tailwind, 60fps for studying real app interactions) and the checks a borrowed component must pass before it ships, including 60fps's no-scraping, no-training terms.
+`ui-component-sources` says where to get a ready-made UI piece and the checks a borrowed component must pass before it ships:
+- free MIT sources: Uiverse for HTML/CSS; Watermelon UI, Animata and Audiocn (audio players, meters, mixers) for React and Tailwind;
+- paid licences: Snapblocks (scroll and cinematic React components), Scroll Shaders (WebGL backgrounds) and Scrolltide (site prompts), whose terms forbid redistribution and AI training and give no refunds;
+- 60fps for studying real app interactions, never scraping them.
 
 `golden-palettes` holds the five default palettes (Apple Modern, Vibrant Sunset, Ocean Breeze, Earthy Minimal, Midnight Neon) as tested semantic tokens for light and dark, with a contrast script for any palette and a preview page. `color-and-theming` points to it as the starting point.
 

@@ -36,5 +36,5 @@ You can use both: the Skill for everyday chats and a Project for one specific si
 
 - **Templates:** they hold placeholders (names, numbers, contact details, images); replace them before publishing.
 - **Scripts:** the Python checks can run in Claude's code execution. The Node checks (Playwright) need your own computer: Claude gives you the command.
-- **Third-party facts:** licences and prices (Uiverse, Watermelon UI, 60fps) were checked on 2026-12-01. Check them again before relying on them.
+- **Third-party facts:** licences and prices (Uiverse, Watermelon UI, Animata, Audiocn, 60fps, Snapblocks, Scroll Shaders, Scrolltide) were checked on 2026-12-01. Check them again before relying on them.
 - **Not tested:** uploading to Claude.ai was not done here. If a step or menu name has moved, follow what the app shows.

@@ -76,7 +76,7 @@ The reference files win if they differ.
   Every hero answers *who, what, proof, why scroll* on the first screen, marked with `data-hero`.
 - **Placeholders.** List every one for the user to replace. Never invent proof, metrics, testimonials, client names or contact details.
 - **Design systems.** Use and extend the project's existing design system rather than building a parallel scale.
-- **Borrowed components** must pass the adoption checklist in file 17. 60fps is reference only: never scrape or copy it.
+- **Borrowed components** must pass the adoption checklist in file 17. Paid libraries (Snapblocks, Scroll Shaders, Scrolltide) only with the user's own licence, never redistributed. 60fps is reference only: never scrape or copy it.
 - **Originality.** Do not recreate a specific existing site, brand or template one to one; make an original design in the same pattern.
 
 ## Checks
