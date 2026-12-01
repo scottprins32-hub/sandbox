@@ -176,5 +176,7 @@ A ranked list from skillleaderboard.com ("Top 10 Fastest Growing Claude Skills",
 
 `portfolio-hero-patterns` holds five first-screen layouts for portfolios and personal sites (proof-first dashboard, cinematic identity, outcome-led authority, statement-led authority, minimal proof strip) as templates with a gallery, plus a check that the first screen answers who, what, proof and why-scroll on desktop and phone. Pattern 2 in 3D is `point-cloud-editorial-site`, which now carries the same markers.
 
+`ui-component-sources` says where to get a ready-made UI piece (Uiverse for HTML/CSS, Watermelon UI for React and Tailwind, 60fps for studying real app interactions) and the checks a borrowed component must pass before it ships, including 60fps's no-scraping, no-training terms.
+
 These describe third-party tools that change; re-read the repo README before relying on a version, flag or
 requirement stated here.
