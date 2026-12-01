@@ -90,6 +90,19 @@ bundle(os.path.join(pack, "scripts"), "19-scripts-code.md", "Check scripts")
 shutil.copy(os.path.join(SRC, "GPT-INSTRUCTIONS.txt"), OUT)
 shutil.copy(os.path.join(SRC, "README.md"), OUT)
 
+# Claude Projects version: project instructions, a core knowledge set that fits in context, the full set, and the skill zip
+CORE = ["00-SKILL-router.md","02-attention-and-hierarchy.md","09-ui-craft-and-states.md","10-color.md","11-typography.md","12-spacing-and-layout.md",
+        "13-depth-and-overlays.md","15-review-and-audit.md","16-site-templates.md","17-components-systems-tools.md","18-templates-code.md"]
+cl = os.path.join(OUT, "claude-projects"); os.makedirs(os.path.join(cl, "project-knowledge-core")); os.makedirs(os.path.join(cl, "project-knowledge-full"))
+for f in os.listdir(kn):
+    shutil.copy(os.path.join(kn, f), os.path.join(cl, "project-knowledge-full"))
+    if f in CORE: shutil.copy(os.path.join(kn, f), os.path.join(cl, "project-knowledge-core"))
+shutil.copy(os.path.join(SRC, "CLAUDE-PROJECT-INSTRUCTIONS.md"), os.path.join(cl, "PROJECT-INSTRUCTIONS.md"))
+shutil.copy(os.path.join(SRC, "README-CLAUDE.md"), os.path.join(cl, "README.md"))
+core_chars = sum(os.path.getsize(os.path.join(cl, "project-knowledge-core", f)) for f in CORE)
+full_chars = sum(os.path.getsize(os.path.join(kn, f)) for f in os.listdir(kn))
+print(f"claude core set: {len(CORE)} files, ~{core_chars//4} tokens; full set ~{full_chars//4} tokens")
+
 # zips
 def zipdir(src, zpath, base):
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
@@ -97,10 +110,12 @@ def zipdir(src, zpath, base):
             for f in files:
                 p = os.path.join(root, f); z.write(p, os.path.relpath(p, base))
 zipdir(pack, os.path.join(OUT, "web-design-system-skill.zip"), OUT)
+shutil.copy(os.path.join(OUT, "web-design-system-skill.zip"), os.path.join(cl, "web-design-system-skill.zip"))
+zipdir(cl, os.path.join(OUT, "web-design-system-claude.zip"), OUT)
 with zipfile.ZipFile(os.path.join(OUT, "web-design-system-complete.zip"), "w", zipfile.ZIP_DEFLATED) as z:
     for root, _, files in os.walk(OUT):
         for f in files:
-            if f.endswith(".zip"): continue
+            if f.endswith(".zip") or "claude-projects" in root: continue
             p = os.path.join(root, f); z.write(p, os.path.relpath(p, OUT))
 for f, n in stats: print(f"{f:40s} {n:8d} chars")
 print("knowledge files:", len(os.listdir(kn)))
