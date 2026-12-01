@@ -1,19 +1,18 @@
 # Web Design System for Claude
 
-The same 30 merged web and UI design skills as the ChatGPT pack, set up for Claude.ai: a Project, a Skill, or both.
+The same 31 merged web and UI design skills as the ChatGPT pack, set up for Claude.ai: a Project, a Skill, or both.
 
 ## What is in this folder
 
 - `PROJECT-INSTRUCTIONS.md`: paste into the Project's instructions.
-- `project-knowledge-core/`: 11 files, about 140,000 tokens. They fit in Claude's context in full:
+- `project-knowledge-core/`: 10 files, about 145,000 tokens. They fit in Claude's context in full:
   - the router;
   - attention and hierarchy;
   - UI craft and states;
   - colour, typography, spacing and depth;
   - the review loop;
-  - the site templates, with their HTML;
-  - components and tools.
-- `project-knowledge-full/`: all 20 files, about 360,000 tokens. They add the behaviour files (UX psychology, friction and forms, lists, copy, onboarding and metrics, ethics and law, pricing screens), print, and the scripts.
+  - the site templates, with their HTML, the golden palettes' tokens and the launch-check example site.
+- `project-knowledge-full/`: all 20 files, about 380,000 tokens. They add components and tools, the behaviour files (UX psychology, friction and forms, lists, copy, onboarding and metrics, ethics and law, pricing screens), print, and the scripts.
 - `web-design-system-skill.zip`: the skill for Claude's Skills feature.
 
 ## Option A: a Project

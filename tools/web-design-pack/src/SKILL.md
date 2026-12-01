@@ -5,7 +5,7 @@ description: One combined web and UI design skill - behavioural UX (attention, f
 
 # Web design system
 
-Thirty design skills merged into one. This file routes; the `references/` files hold the detail and the actual values. When a reference mentions another skill by its old name (for example `typography-system`), look it up in the map at the bottom and open that file.
+Thirty-one design skills merged into one. This file routes; the `references/` files hold the detail and the actual values. When a reference mentions another skill by its old name (for example `typography-system`), look it up in the map at the bottom and open that file.
 
 ## How to work
 
@@ -15,8 +15,9 @@ Thirty design skills merged into one. This file routes; the `references/` files 
    - *Commitment* (the screen where someone pays, books or subscribes): file 08.
    - *Craft* (the actual px, ratios and states): files 09 to 14.
 3. **Build in this order:** typography, then spacing, then colour (then the 60/30/10 proportion), then depth, then states. Each stage depends on the one before.
-4. **Check with real renders, not opinions:** screenshots at phone and desktop width, a squint test, a machine audit and a fixed iteration budget (`15-review-and-audit.md`).
-5. **Ethics gate before shipping** anything with consent, pricing, trials, urgency, social proof, cancellation or notifications (`07-ethics-and-law.md`).
+4. **Before launch, run the launch check** (`scripts/launch_check.cjs`, file 15): 404, meta and OG tags, robots and sitemap, favicons, alt text, image weight, mobile overflow, form labels, broken links, tracking before consent; then its manual checklist (form delivery, states, real phones, legal text).
+5. **Check with real renders, not opinions:** screenshots at phone and desktop width, a squint test, a machine audit and a fixed iteration budget (`15-review-and-audit.md`).
+6. **Ethics gate before shipping** anything with consent, pricing, trials, urgency, social proof, cancellation or notifications (`07-ethics-and-law.md`).
 
 ## Symptom to file
 
@@ -35,6 +36,7 @@ Thirty design skills merged into one. This file routes; the `references/` files 
 | Paywall, pricing, plan picker, checkout summary | `08-decision-screens.md` |
 | Is this manipulative or illegal | `07-ethics-and-law.md` |
 | It gets printed or becomes a PDF | `14-print-and-physical.md` |
+| About to launch; is the site ready | `15-review-and-audit.md` (launch check) |
 | Build a site from a template; a portfolio hero | `16-site-templates.md` |
 | Borrow a component, use a design system or design tool | `17-components-systems-tools.md` |
 
@@ -77,7 +79,7 @@ These come from the craft files. The reference files are authoritative; if a num
 
 - `templates/point-cloud/index.html`: a dark, editorial one-pager whose hero is a flickering point cloud that turns from one object into another on scroll. Edit one `CONFIG` block. Shapes: sphere, ball, ring, block, text, image, skeleton, GLB.
 - `templates/hero-patterns/`: five portfolio first screens (proof-first dashboard, cinematic identity, outcome-led authority, statement-led authority, minimal proof strip) plus a gallery. Every hero must answer *who, what, proof, why scroll* on the first screen.
-- `scripts/`: Node and Python checks (`check_site.cjs`, `check_hero.cjs`, `shoot.mjs`, `measure_proportions.py`, `glb_inspect.py`, `palette_check.py`). They need Node with Playwright, or Python with Pillow. If you cannot run them, give the user the command and read their output.
+- `scripts/`: Node and Python checks (`check_site.cjs`, `check_hero.cjs`, `shoot.mjs`, `measure_proportions.py`, `glb_inspect.py`, `palette_check.py`, `launch_check.cjs`). They need Node with Playwright, or Python with Pillow. If you cannot run them, give the user the command and read their output.
 
 ## Working rules
 
@@ -104,7 +106,7 @@ These come from the craft files. The reference files are authoritative; if a num
 | spacing-and-layout | 12-spacing-and-layout.md |
 | depth-and-overlays | 13-depth-and-overlays.md |
 | print-and-physical-artefacts | 14-print-and-physical.md |
-| web-design-review-loop, impeccable-frontend-audit | 15-review-and-audit.md |
+| site-launch-check, web-design-review-loop, impeccable-frontend-audit | 15-review-and-audit.md |
 | point-cloud-editorial-site, portfolio-hero-patterns | 16-site-templates.md |
 | ui-component-sources, astryx-design-system, power-design-skill, diagram-design-skill, gltf-web-asset-pipeline | 17-components-systems-tools.md |
 

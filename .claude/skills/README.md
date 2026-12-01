@@ -180,5 +180,7 @@ A ranked list from skillleaderboard.com ("Top 10 Fastest Growing Claude Skills",
 
 `golden-palettes` holds the five default palettes (Apple Modern, Vibrant Sunset, Ocean Breeze, Earthy Minimal, Midnight Neon) as tested semantic tokens for light and dark, with a contrast script for any palette and a preview page. `color-and-theming` points to it as the starting point.
 
+`site-launch-check` crawls a site folder or live URL before launch and fails on what AI-built sites often lack (404, meta and OG tags, robots and sitemap, favicons, alt text, image weight, mobile overflow, form labels, broken links, tracking before consent), with a manual checklist for form delivery, states, real phones and legal text. Tested on a passing and a planted-faults example site.
+
 These describe third-party tools that change; re-read the repo README before relying on a version, flag or
 requirement stated here.

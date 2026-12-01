@@ -19,7 +19,7 @@ GROUPS = [
     ("12-spacing-and-layout.md", "Spacing and layout", ["spacing-and-layout"]),
     ("13-depth-and-overlays.md", "Depth, elevation and overlays", ["depth-and-overlays"]),
     ("14-print-and-physical.md", "Print and physical artefacts", ["print-and-physical-artefacts"]),
-    ("15-review-and-audit.md", "Design review loop and frontend audit", ["web-design-review-loop", "impeccable-frontend-audit"]),
+    ("15-review-and-audit.md", "Launch check, design review loop and frontend audit", ["site-launch-check", "web-design-review-loop", "impeccable-frontend-audit"]),
     ("16-site-templates.md", "Site templates: point-cloud editorial site and portfolio hero patterns", ["point-cloud-editorial-site", "portfolio-hero-patterns"]),
     ("17-components-systems-tools.md", "Component sources, design systems and design tools", ["ui-component-sources", "astryx-design-system", "power-design-skill", "diagram-design-skill", "gltf-web-asset-pipeline"]),
 ]
@@ -68,13 +68,14 @@ for fname, title, skills in GROUPS:
 # scripts and templates
 SCRIPTS = {"check_site.cjs": "point-cloud-editorial-site/scripts/check_site.cjs", "check_hero.cjs": "portfolio-hero-patterns/scripts/check_hero.cjs",
            "shoot.mjs": "web-design-review-loop/scripts/shoot.mjs", "measure_proportions.py": "color-proportion-60-30-10/scripts/measure_proportions.py",
-           "glb_inspect.py": "gltf-web-asset-pipeline/scripts/glb_inspect.py", "palette_check.py": "golden-palettes/scripts/palette_check.py"}
+           "glb_inspect.py": "gltf-web-asset-pipeline/scripts/glb_inspect.py", "palette_check.py": "golden-palettes/scripts/palette_check.py", "launch_check.cjs": "site-launch-check/scripts/launch_check.cjs"}
 for dst, src in SCRIPTS.items(): shutil.copy(os.path.join(SK, src), os.path.join(pack, "scripts", dst))
 shutil.copytree(os.path.join(SK, "point-cloud-editorial-site/template"), os.path.join(pack, "templates/point-cloud"))
 shutil.copytree(os.path.join(SK, "portfolio-hero-patterns/templates"), os.path.join(pack, "templates/hero-patterns"))
 os.makedirs(os.path.join(pack, "templates/golden-palettes"))
 for f in ["palettes.json", "preview.html", "report.md"]: shutil.copy(os.path.join(SK, "golden-palettes", f), os.path.join(pack, "templates/golden-palettes", f))
 shutil.copytree(os.path.join(SK, "golden-palettes/tokens"), os.path.join(pack, "templates/golden-palettes/tokens"))
+shutil.copytree(os.path.join(SK, "site-launch-check/examples/good-site"), os.path.join(pack, "templates/launch-example-site"))
 
 # Custom GPT knowledge set: 17 references + one templates file + one scripts file + SKILL.md = 20 files
 kn = os.path.join(OUT, "gpt-knowledge"); os.makedirs(kn)
@@ -85,6 +86,8 @@ def bundle(folder, name, title):
     for root, _, files in sorted(os.walk(folder)):
         for f in sorted(files):
             p = os.path.join(root, f); rel = os.path.relpath(p, pack); ext = os.path.splitext(f)[1][1:]
+            if f in ("preview.html", "report.md"): parts.append(f"\n## {rel}\n\n(in the skill zip only; the key numbers are in 10-color.md)\n"); continue
+            if ext.lower() in ("png", "jpg", "jpeg", "webp", "avif", "gif", "ico", "mp4", "webm", "glb", "woff2"): parts.append(f"\n## {rel}\n\n(binary file, in the skill zip only)\n"); continue
             lang = {"cjs": "javascript", "mjs": "javascript", "py": "python", "html": "html", "css": "css", "json": "json", "md": "markdown"}.get(ext, "")
             parts.append(f"\n## {rel}\n\n````{lang}\n" + open(p, encoding="utf8").read().rstrip() + "\n````\n")
     open(os.path.join(kn, name), "w", encoding="utf8").write("".join(parts))
@@ -95,7 +98,7 @@ shutil.copy(os.path.join(SRC, "README.md"), OUT)
 
 # Claude Projects version: project instructions, a core knowledge set that fits in context, the full set, and the skill zip
 CORE = ["00-SKILL-router.md","02-attention-and-hierarchy.md","09-ui-craft-and-states.md","10-color.md","11-typography.md","12-spacing-and-layout.md",
-        "13-depth-and-overlays.md","15-review-and-audit.md","16-site-templates.md","17-components-systems-tools.md","18-templates-code.md"]
+        "13-depth-and-overlays.md","15-review-and-audit.md","16-site-templates.md","18-templates-code.md"]
 cl = os.path.join(OUT, "claude-projects"); os.makedirs(os.path.join(cl, "project-knowledge-core")); os.makedirs(os.path.join(cl, "project-knowledge-full"))
 for f in os.listdir(kn):
     shutil.copy(os.path.join(kn, f), os.path.join(cl, "project-knowledge-full"))
