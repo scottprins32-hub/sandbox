@@ -9,7 +9,7 @@ You write a short Python program (`import sand3d as s3d`) that says how an objec
 
 ## Decide first
 
-1. **Is the object something you can describe by how it is made?** sand3d suits hard-surface things: brackets, furniture, appliances, tools, mechanisms, props. It has no sculpting, no constraint solver and no cloth (CONTRIBUTING). For organic shapes, characters or photoreal assets from a prompt, use a generative 3D model or an artist instead.
+1. **Is the object something you can describe by how it is made?** sand3d suits hard-surface things: brackets, furniture, appliances, tools, mechanisms, props. It has no sculpting, no constraint solver and no cloth (CONTRIBUTING). For organic shapes, characters or photoreal assets from a prompt, use a generative 3D model or an artist instead. For a single hard-surface part without Blender, or when STEP or 3MF output is needed, see `forma-3d-modeling`.
 2. **Do you need the result as source?** The point is an editable, parametric program with named parts and joints. If a one-off mesh is enough and nobody will change it, this is still fine, just less of an advantage.
 3. **Do you need exact CAD?** The output is a mesh, not B-rep: no STEP or IGES export. For toleranced manufacturing drawings use real CAD (CadQuery, Onshape). STL for 3D printing works.
 4. **Is very new software acceptable?** First public release was 1.6.1 on 2026-11-04; 1.6.3 followed two days later. Semantic versioning, and the stated rule is that "the vocabulary only grows" outside a major version. Pin the version.

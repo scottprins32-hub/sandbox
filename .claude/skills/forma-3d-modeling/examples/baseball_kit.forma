@@ -1,0 +1,22 @@
+# Baseball kit in Forma-Pipe (millimetres, Z up).
+# Written to Forma 0.4.5's documented language; NOT yet run. First run:
+#   forma eval --strict --critique --scene --unit mm --render kit.png --view iso examples/baseball_kit.forma
+units("mm")
+
+# --- Bat: a lathe profile (radius, height) from knob to barrel end, 840 mm (33 in) long ---
+bat = revolve([(0, 0), (23, 0), (24, 8), (14, 16), (12, 60), (13, 260), (18, 420),
+               (26, 560), (33, 680), (34, 820), (30, 836), (0, 840)], segs=48)
+  | rot(0, 90, 0)
+  | move(0, 120, 34)
+  | mat("ash", color=(0.80, 0.66, 0.46), roughness=0.55)
+
+# --- Ball: 73 mm diameter, with a raised seam ring as a simple stand-in for the stitching ---
+r = 36.5
+ball = sphere(r, at=(0, -60, r))
+  | add(torus(r, 1.2), at=(0, -60, r))
+  | mat("leather", color=(0.95, 0.94, 0.90), roughness=0.6)
+
+# --- Home plate: 17 x 17 in pentagon, 25 mm thick, beside the ball ---
+plate = extrude2d([(-216, 0), (216, 0), (216, 216), (0, 432), (-216, 216)], 0, 25)
+  | move(0, -560, 0)
+  | mat("rubber", color=(0.97, 0.97, 0.97), roughness=0.8)
