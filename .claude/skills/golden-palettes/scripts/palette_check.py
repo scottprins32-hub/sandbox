@@ -71,8 +71,11 @@ def build(p):
             base = min(cols, key=lum) if not dark else max(cols, key=lum)
             txt = shift_to(base, bg, 7, darker=not dark); derived.append(('text' + (' (dark)' if dark else ''), txt))
         t['text'] = txt
-        muted = [c for c in pool if c != txt and 4.5 <= contrast(c, bg) < contrast(txt, bg)]
-        if muted: t['text-muted'] = max(muted, key=lambda c: contrast(c, bg) * 0 + to_oklch(c)[1])
+        # muted text: the calmest palette colour that still reads (4.5:1). Never the accent: the most colourful colour is
+        # the brand's voice and belongs on the action only (one accent, one place).
+        loudest = max(pool, key=lambda c: to_oklch(c)[1]) if pool else None
+        muted = [c for c in pool if c not in (txt, loudest) and to_oklch(c)[1] <= 0.08 and 4.5 <= contrast(c, bg) < contrast(txt, bg)]
+        if muted: t['text-muted'] = min(muted, key=lambda c: to_oklch(c)[1])
         else:
             Lt = to_oklch(txt)[0]; mid = from_oklch((Lt + L) / 2, to_oklch(txt)[1] * 0.6, to_oklch(txt)[2])
             t['text-muted'] = mid if contrast(mid, bg) >= 4.5 else shift_to(mid, bg, 4.5, darker=not dark)

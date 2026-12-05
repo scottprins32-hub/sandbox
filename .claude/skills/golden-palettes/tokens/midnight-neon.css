@@ -3,7 +3,7 @@
   --color-bg: #EDE9FE; /* oklch(0.943 0.028 294.6) */
   --color-surface: #F7F5FF; /* oklch(0.975 0.013 295.3) */
   --color-text: #0F172A; /* oklch(0.208 0.040 265.8) */
-  --color-text-muted: #7C3AED; /* oklch(0.541 0.247 293.0) */
+  --color-text-muted: #646A78; /* oklch(0.524 0.023 267.1) */
   --color-action: #7C3AED; /* oklch(0.541 0.247 293.0) */
   --color-on-action: #FFFFFF; /* oklch(1.000 0.000 89.9) */
   --color-accent-text: #7C3AED; /* oklch(0.541 0.247 293.0) */
@@ -15,7 +15,7 @@
   --color-bg: #0F172A; /* oklch(0.208 0.040 265.8) */
   --color-surface: #1A2337; /* oklch(0.258 0.040 265.2) */
   --color-text: #EDE9FE; /* oklch(0.943 0.028 294.6) */
-  --color-text-muted: #A78BFA; /* oklch(0.709 0.159 293.5) */
+  --color-text-muted: #82808B; /* oklch(0.605 0.017 294.2) */
   --color-action: #7C3AED; /* oklch(0.541 0.247 293.0) */
   --color-on-action: #FFFFFF; /* oklch(1.000 0.000 89.9) */
   --color-accent-text: #A78BFA; /* oklch(0.709 0.159 293.5) */
@@ -27,7 +27,7 @@
   --color-bg: #0F172A; /* oklch(0.208 0.040 265.8) */
   --color-surface: #1A2337; /* oklch(0.258 0.040 265.2) */
   --color-text: #EDE9FE; /* oklch(0.943 0.028 294.6) */
-  --color-text-muted: #A78BFA; /* oklch(0.709 0.159 293.5) */
+  --color-text-muted: #82808B; /* oklch(0.605 0.017 294.2) */
   --color-action: #7C3AED; /* oklch(0.541 0.247 293.0) */
   --color-on-action: #FFFFFF; /* oklch(1.000 0.000 89.9) */
   --color-accent-text: #A78BFA; /* oklch(0.709 0.159 293.5) */

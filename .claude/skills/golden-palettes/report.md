@@ -1,6 +1,6 @@
 # Golden palettes: contrast report
 
-Source: Carousel 'Most Expensive Colour Pallet in Figma (2026)' by @figma.tutors (figma.expert), read 2026-12-01. Hex values and role names as printed on the slides; tags and descriptions paraphrased.
+Source: Carousel 'Most Expensive Colour Pallet in Figma (2026)' by @figma.tutors (figma.expert), read 2026-12-01. Hex values and role names as printed on the slides; tags and descriptions paraphrased. | One-accent trio: Reel by @lnunesdesigns, 'You don't need to keep adding colors, you just need one that makes the other work', read 2026-12-05. Names as on the reel's cards; three of its printed hex labels are wrong (copy-paste), so those values were measured from the video frames instead (+-2 per channel from compression).
 
 
 ## Apple Modern
@@ -75,13 +75,13 @@ Dark tokens:
 
 - text `#EADADA` on bg `#1D111D`: 13.51 (needs 4.5) pass
 - text `#EADADA` on surface `#291C29`: 12.02 (needs 4.5) pass
-- text-muted `#BE5CA9` on bg `#1D111D`: 4.60 (needs 4.5) pass
+- text-muted `#867E7E` on bg `#1D111D`: 4.61 (needs 4.5) pass
 - on-action `#1D111D` on action `#BE5CA9`: 4.60 (needs 4.5) pass
 - action `#BE5CA9` on bg `#1D111D`: 4.60 (needs 3) pass
 - accent-text `#BE5CA9` on bg `#1D111D`: 4.60 (needs 4.5) pass
 - border-strong `#6B5F6B` on bg `#1D111D`: 3.02 (needs 3) pass
 
-Derived (not in the original palette): text-muted `#685E68`, action `#B1539D from #BE5CA9`, bg (dark) `#1D111D`
+Derived (not in the original palette): text-muted `#685E68`, action `#B1539D from #BE5CA9`, bg (dark) `#1D111D`, text-muted (dark) `#867E7E`
 
 ## Ocean Breeze
 
@@ -115,13 +115,13 @@ Dark tokens:
 
 - text `#E8F6FF` on bg `#0E1624`: 16.44 (needs 4.5) pass
 - text `#E8F6FF` on surface `#192230`: 14.52 (needs 4.5) pass
-- text-muted `#3BA7F2` on bg `#0E1624`: 6.90 (needs 4.5) pass
+- text-muted `#798085` on bg `#0E1624`: 4.52 (needs 4.5) pass
 - on-action `#0E1624` on action `#5680C7`: 4.58 (needs 4.5) pass
 - action `#5680C7` on bg `#0E1624`: 4.58 (needs 3) pass
 - accent-text `#3BA7F2` on bg `#0E1624`: 6.90 (needs 4.5) pass
 - border-strong `#5B6471` on bg `#0E1624`: 3.03 (needs 3) pass
 
-Derived (not in the original palette): text-muted `#54709C`, bg (dark) `#0E1624`, action (dark) `#5680C7 from #0B3D91`
+Derived (not in the original palette): text-muted `#54709C`, bg (dark) `#0E1624`, text-muted (dark) `#798085`, action (dark) `#5680C7 from #0B3D91`
 
 ## Earthy Minimal
 
@@ -157,7 +157,7 @@ Dark tokens:
 
 - text `#F8F6EE` on bg `#0E190F`: 16.66 (needs 4.5) pass
 - text `#F8F6EE` on surface `#19251A`: 14.69 (needs 4.5) pass
-- text-muted `#C96F4F` on bg `#0E190F`: 5.04 (needs 4.5) pass
+- text-muted `#D9C9B2` on bg `#0E190F`: 11.12 (needs 4.5) pass
 - on-action `#0E190F` on action `#C96F4F`: 5.04 (needs 4.5) pass
 - action `#C96F4F` on bg `#0E190F`: 5.04 (needs 3) pass
 - accent-text `#C96F4F` on bg `#0E190F`: 5.04 (needs 4.5) pass
@@ -189,7 +189,7 @@ Light tokens:
 
 - text `#0F172A` on bg `#EDE9FE`: 15.04 (needs 4.5) pass
 - text `#0F172A` on surface `#F7F5FF`: 16.54 (needs 4.5) pass
-- text-muted `#7C3AED` on bg `#EDE9FE`: 4.80 (needs 4.5) pass
+- text-muted `#646A78` on bg `#EDE9FE`: 4.56 (needs 4.5) pass
 - on-action `#FFFFFF` on action `#7C3AED`: 5.70 (needs 4.5) pass
 - action `#7C3AED` on bg `#EDE9FE`: 4.80 (needs 3) pass
 - accent-text `#7C3AED` on bg `#EDE9FE`: 4.80 (needs 4.5) pass
@@ -199,8 +199,126 @@ Dark tokens:
 
 - text `#EDE9FE` on bg `#0F172A`: 15.04 (needs 4.5) pass
 - text `#EDE9FE` on surface `#1A2337`: 13.20 (needs 4.5) pass
-- text-muted `#A78BFA` on bg `#0F172A`: 6.56 (needs 4.5) pass
+- text-muted `#82808B` on bg `#0F172A`: 4.60 (needs 4.5) pass
 - on-action `#FFFFFF` on action `#7C3AED`: 5.70 (needs 4.5) pass
 - action `#7C3AED` on bg `#0F172A`: 3.13 (needs 3) pass
 - accent-text `#A78BFA` on bg `#0F172A`: 6.56 (needs 4.5) pass
 - border-strong `#5B6477` on bg `#0F172A`: 3.00 (needs 3) pass
+
+Derived (not in the original palette): text-muted `#646A78`, text-muted (dark) `#82808B`
+
+## Navy Pear
+
+| Colour | Role | OKLCH | on white | on black |
+|---|---|---|---|---|
+| `#FEFFFA` | background | oklch(0.998 0.007 115.7) | 1.00 | 20.90 |
+| `#092742` | primary | oklch(0.267 0.061 249.4) | 15.21 | 1.38 |
+| `#D4F604` | accent | oklch(0.916 0.216 119.4) | 1.24 | 16.98 |
+
+Pairs inside the palette (ratio; T = text 4.5, U = UI and large text 3):
+
+| | `#FEFFFA` | `#092742` | `#D4F604` |
+|---|---|---|---|
+| `#FEFFFA` | – | 15.14 T | 1.23 |
+| `#092742` | 15.14 T | – | 12.30 T |
+| `#D4F604` | 1.23 | 12.30 T | – |
+
+Light tokens:
+
+- text `#092742` on bg `#FEFFFA`: 15.14 (needs 4.5) pass
+- text `#092742` on surface `#FFFFFF`: 15.21 (needs 4.5) pass
+- text-muted `#667789` on bg `#FEFFFA`: 4.58 (needs 4.5) pass
+- on-action `#FFFFFF` on action `#6A7E00`: 4.57 (needs 4.5) pass
+- action `#6A7E00` on bg `#FEFFFA`: 4.55 (needs 3) pass
+- accent-text `#092742` on bg `#FEFFFA`: 15.14 (needs 4.5) pass
+- border-strong `#92938F` on bg `#FEFFFA`: 3.08 (needs 3) pass
+
+Dark tokens:
+
+- text `#FEFFFA` on bg `#0B1723`: 18.00 (needs 4.5) pass
+- text `#FEFFFA` on surface `#16232F`: 15.89 (needs 4.5) pass
+- text-muted `#80807D` on bg `#0B1723`: 4.57 (needs 4.5) pass
+- on-action `#0B1723` on action `#D4F604`: 14.63 (needs 4.5) pass
+- action `#D4F604` on bg `#0B1723`: 14.63 (needs 3) pass
+- accent-text `#D4F604` on bg `#0B1723`: 14.63 (needs 4.5) pass
+- border-strong `#596471` on bg `#0B1723`: 3.00 (needs 3) pass
+
+Derived (not in the original palette): text-muted `#667789`, action `#6A7E00 from #D4F604`, bg (dark) `#0B1723`, text-muted (dark) `#80807D`
+
+## Frost Gray
+
+| Colour | Role | OKLCH | on white | on black |
+|---|---|---|---|---|
+| `#FEFFFA` | background | oklch(0.998 0.007 115.7) | 1.00 | 20.90 |
+| `#3E4044` | primary | oklch(0.371 0.007 264.5) | 10.39 | 2.02 |
+| `#074963` | accent | oklch(0.381 0.074 231.7) | 9.80 | 2.14 |
+
+Pairs inside the palette (ratio; T = text 4.5, U = UI and large text 3):
+
+| | `#FEFFFA` | `#3E4044` | `#074963` |
+|---|---|---|---|
+| `#FEFFFA` | – | 10.34 T | 9.76 T |
+| `#3E4044` | 10.34 T | – | 1.06 |
+| `#074963` | 9.76 T | 1.06 | – |
+
+Light tokens:
+
+- text `#3E4044` on bg `#FEFFFA`: 10.34 (needs 4.5) pass
+- text `#3E4044` on surface `#FFFFFF`: 10.39 (needs 4.5) pass
+- text-muted `#747678` on bg `#FEFFFA`: 4.54 (needs 4.5) pass
+- on-action `#FFFFFF` on action `#074963`: 9.80 (needs 4.5) pass
+- action `#074963` on bg `#FEFFFA`: 9.76 (needs 3) pass
+- accent-text `#074963` on bg `#FEFFFA`: 9.76 (needs 4.5) pass
+- border-strong `#92938F` on bg `#FEFFFA`: 3.08 (needs 3) pass
+
+Dark tokens:
+
+- text `#FEFFFA` on bg `#141619`: 18.04 (needs 4.5) pass
+- text `#FEFFFA` on surface `#1F2225`: 15.91 (needs 4.5) pass
+- text-muted `#7F807D` on bg `#141619`: 4.56 (needs 4.5) pass
+- on-action `#141619` on action `#5A869D`: 4.60 (needs 4.5) pass
+- action `#5A869D` on bg `#141619`: 4.60 (needs 3) pass
+- accent-text `#5A869D` on bg `#141619`: 4.60 (needs 4.5) pass
+- border-strong `#616366` on bg `#141619`: 3.01 (needs 3) pass
+
+Derived (not in the original palette): text-muted `#747678`, bg (dark) `#141619`, text-muted (dark) `#7F807D`, action (dark) `#5A869D from #074963`, accent-text (dark) `#5A869D from #074963`
+
+## Galactic Magenta
+
+| Colour | Role | OKLCH | on white | on black |
+|---|---|---|---|---|
+| `#FEFFFA` | background | oklch(0.998 0.007 115.7) | 1.00 | 20.90 |
+| `#04183B` | primary | oklch(0.218 0.073 259.9) | 17.52 | 1.20 |
+| `#2C92E5` | secondary | oklch(0.643 0.154 248.1) | 3.31 | 6.35 |
+| `#ED1F9E` | accent | oklch(0.632 0.250 350.2) | 3.97 | 5.29 |
+
+Pairs inside the palette (ratio; T = text 4.5, U = UI and large text 3):
+
+| | `#FEFFFA` | `#04183B` | `#2C92E5` | `#ED1F9E` |
+|---|---|---|---|---|
+| `#FEFFFA` | – | 17.43 T | 3.29 U | 3.95 U |
+| `#04183B` | 17.43 T | – | 5.30 T | 4.41 U |
+| `#2C92E5` | 3.29 U | 5.30 T | – | 1.20 |
+| `#ED1F9E` | 3.95 U | 4.41 U | 1.20 | – |
+
+Light tokens:
+
+- text `#04183B` on bg `#FEFFFA`: 17.43 (needs 4.5) pass
+- text `#04183B` on surface `#FFFFFF`: 17.52 (needs 4.5) pass
+- text-muted `#687790` on bg `#FEFFFA`: 4.51 (needs 4.5) pass
+- on-action `#FFFFFF` on action `#DD1393`: 4.58 (needs 4.5) pass
+- action `#DD1393` on bg `#FEFFFA`: 4.55 (needs 3) pass
+- accent-text `#04183B` on bg `#FEFFFA`: 17.43 (needs 4.5) pass
+- border-strong `#92938F` on bg `#FEFFFA`: 3.08 (needs 3) pass
+
+Dark tokens:
+
+- text `#FEFFFA` on bg `#0E1624`: 18.03 (needs 4.5) pass
+- text `#FEFFFA` on surface `#192230`: 15.92 (needs 4.5) pass
+- text-muted `#80807D` on bg `#0E1624`: 4.57 (needs 4.5) pass
+- on-action `#0E1624` on action `#ED1F9E`: 4.57 (needs 4.5) pass
+- action `#ED1F9E` on bg `#0E1624`: 4.57 (needs 3) pass
+- accent-text `#ED1F9E` on bg `#0E1624`: 4.57 (needs 4.5) pass
+- border-strong `#5B6471` on bg `#0E1624`: 3.03 (needs 3) pass
+
+Derived (not in the original palette): text-muted `#687790`, action `#DD1393 from #ED1F9E`, bg (dark) `#0E1624`, text-muted (dark) `#80807D`

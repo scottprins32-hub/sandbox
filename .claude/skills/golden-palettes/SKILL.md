@@ -1,11 +1,11 @@
 ---
 name: golden-palettes
-description: The five golden-standard colour palettes for every new site or app - Apple Modern, Vibrant Sunset, Ocean Breeze, Earthy Minimal and Midnight Neon - each turned into tested semantic tokens (background, surface, text, muted text, action with its label colour, accent text, decoration, borders) for light and dark, where every text and UI pair is computed against WCAG, plus a script that does the same for any new palette and a preview page. Use this whenever a project needs colours and the brand does not dictate them, the user asks for "a nice palette", "premium colours", "which colours should I use", a mood (clean, playful, calm, natural, futuristic), or wants to check a palette's contrast - even if they never name a palette. Main caveat - several palette colours fail as text or as button colours as printed; use the generated tokens, not the raw swatches.
+description: The golden-standard colour palettes for every new site or app - five full palettes (Apple Modern, Vibrant Sunset, Ocean Breeze, Earthy Minimal, Midnight Neon) and three one-accent palettes (Navy Pear, Frost Gray, Galactic Magenta: two quiet colours plus one accent that makes them work) - each turned into tested semantic tokens (background, surface, text, muted text, action with its label colour, accent text, decoration, borders) for light and dark, where every text and UI pair is computed against WCAG, plus a script that does the same for any new palette and a preview page. Use this whenever a project needs colours and the brand does not dictate them, the user asks for "a nice palette", "premium colours", "which colours should I use", "one accent colour", a mood, or wants to check a palette's contrast - even if they never name a palette. Main caveat - several palette colours fail as text or as button colours as printed; use the generated tokens, not the raw swatches.
 ---
 
 # Golden palettes
 
-The default starting point for colour in this library. Source: a carousel by @figma.tutors (figma.expert), "Most Expensive Colour Pallet in Figma (2026)", read 2026-12-01. The hex values and roles are as printed on the slides. The "used by top companies" logos on those slides are marketing, not evidence: do not repeat them as fact.
+The default starting point for colour in this library. Five full palettes come from a carousel by @figma.tutors (figma.expert), "Most Expensive Colour Pallet in Figma (2026)", read 2026-12-01. The hex values and roles are as printed on the slides. The "used by top companies" logos on those slides are marketing, not evidence: do not repeat them as fact.
 
 ## The five
 
@@ -20,6 +20,33 @@ The default starting point for colour in this library. Source: a carousel by @fi
 Two observations from the hex values:
 - Apple Modern's swatches match Apple's own light grey, near-black and iOS system blue.
 - Midnight Neon's five colours are Tailwind CSS default palette values: slate-900, violet-600, cyan-400, violet-400 and violet-100.
+
+## The one-accent trio
+
+From a reel by @lnunesdesigns (read 2026-12-05): "You don't need to keep adding colours, you just need one that makes the other work." Each set is two quiet colours and one accent, shown on a sports or coaching website. The accent goes on one thing per screen, such as the key word in the headline or the main button, and nowhere else. That is the 10% in 60/30/10, taken literally.
+
+| Palette | Mood | Swatches | Mode | Good for |
+|---|---|---|---|---|
+| **Navy Pear** | Sporty, confident | #092742 · #FEFFFA · **#D4F604** | Dark-first | Sports, training, performance brands |
+| **Frost Gray** | Minimal, cool, technical | #FEFFFA · #3E4044 · **#074963** | Light-first | Apps, data products, quiet premium |
+| **Galactic Magenta** | Electric, memorable | #04183B · #2C92E5 · **#ED1F9E** | Dark-first | Coaching, events, anything that must stand out |
+
+**The reel's own labels are partly wrong.** Three of its printed hex codes are copy-paste errors:
+- Neon Pear's card says #D23A00, which is orange;
+- Cool Gray's card says #092742, which is the navy;
+- Freezing Blue's card says #D23A00.
+
+The values above were measured from the video frames, plus or minus 2 per channel from compression. The correct printed ones (#092742, #FEFFFA, #04183B, #2C92E5, #ED1F9E) match the measurements.
+
+**The reel gives no light colour for Galactic Magenta,** so Ghost White #FEFFFA from the other two sets is added as its light background.
+
+What the check does with them:
+- **Navy Pear:**
+  - The lime is 1.2:1 on white, so on light it is decoration only and the action becomes olive #6A7E00. That loses the look: use this palette dark.
+  - On dark the lime is the action, with a dark label.
+  - The reel's own navy #092742 also works as the dark page (white text about 15:1, lime about 12:1); the generated dark set uses a deeper #0B1723.
+- **Frost Gray:** works as printed on light (petrol #074963 as action and accent text). On dark the action lightens to #5A869D.
+- **Galactic Magenta:** light action #DD1393, a hair darker; on dark the original #ED1F9E carries the action. True Blue #2C92E5 is for imagery and large shapes, not text on light.
 
 ## Use the tokens, not the swatches
 
@@ -44,7 +71,9 @@ Every pair is checked by `scripts/palette_check.py`:
 - text, muted text, label and accent text at 4.5:1;
 - action and strong border against the background at 3:1.
 
-All 70 checked pairs pass; `report.md` has the full matrix.
+All checked pairs pass for all eight palettes; `report.md` has the full matrix.
+
+**One accent, one place:** the script never uses the palette's loudest colour, or any colour with OKLCH chroma above 0.08, for muted text. If no calm palette colour reads at 4.5:1, it derives a neutral between text and background. Before this rule, the accent leaked into secondary text in several dark sets (lime in Navy Pear, magenta in Galactic Magenta, cyan in Midnight Neon).
 
 What the check changed, because the printed swatches fail as-is:
 
@@ -71,7 +100,7 @@ What the check changed, because the printed swatches fail as-is:
    - 60% background and surface;
    - 30% text and the secondary colour in large areas;
    - 10% action and accent.
-5. Decide light, dark or both before building (`color-and-theming`). Midnight Neon is the natural dark-first choice; Apple Modern and Ocean Breeze light-first.
+5. Decide light, dark or both before building (`color-and-theming`). Midnight Neon, Navy Pear and Galactic Magenta are dark-first; Apple Modern, Ocean Breeze and Frost Gray light-first.
 6. Open `preview.html` to see the palette on real UI, and keep the contrast numbers in the design review.
 
 ## Any other palette
@@ -86,7 +115,7 @@ It writes the tokens, report and preview. It exits with code 1 if any pair fails
 
 ## Files
 
-- `palettes.json`: the five palettes as printed.
+- `palettes.json`: the eight palettes, with source notes; the one-accent trio's corrected values are explained per palette.
 - `scripts/palette_check.py`: contrast matrix, OKLCH, token derivation, preview; standard library only.
 - `tokens/*.css`: tokens per palette, light and dark.
 - `report.md`: all contrast numbers.

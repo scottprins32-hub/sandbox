@@ -1,16 +1,229 @@
 {
-  "source": "Carousel 'Most Expensive Colour Pallet in Figma (2026)' by @figma.tutors (figma.expert), read 2026-12-01. Hex values and role names as printed on the slides; tags and descriptions paraphrased.",
+  "source": "Carousel 'Most Expensive Colour Pallet in Figma (2026)' by @figma.tutors (figma.expert), read 2026-12-01. Hex values and role names as printed on the slides; tags and descriptions paraphrased. | One-accent trio: Reel by @lnunesdesigns, 'You don't need to keep adding colors, you just need one that makes the other work', read 2026-12-05. Names as on the reel's cards; three of its printed hex labels are wrong (copy-paste), so those values were measured from the video frames instead (+-2 per channel from compression).",
   "palettes": [
-    {"key": "apple-modern", "name": "Apple Modern", "mood": ["clean", "premium", "timeless"],
-     "colors": [{"hex": "#F5F5F7", "role": "background"}, {"hex": "#1D1D1F", "role": "primary"}, {"hex": "#AAAAAA", "role": "secondary"}, {"hex": "#007AFF", "role": "accent"}],
-     "note": "Roles not printed on the slide; assigned here from the slide order and Apple's own use (light grey page, near-black text, iOS system blue accent)."},
-    {"key": "vibrant-sunset", "name": "Vibrant Sunset", "mood": ["bold", "playful", "modern", "versatile"],
-     "colors": [{"hex": "#4D3A4D", "role": "primary"}, {"hex": "#BE5CA9", "role": "secondary"}, {"hex": "#D59CC5", "role": "tertiary"}, {"hex": "#EADADA", "role": "background"}]},
-    {"key": "ocean-breeze", "name": "Ocean Breeze", "mood": ["calm", "fresh", "modern", "versatile"],
-     "colors": [{"hex": "#0B3D91", "role": "primary"}, {"hex": "#3BA7F2", "role": "secondary"}, {"hex": "#7FE7D6", "role": "tertiary"}, {"hex": "#E8F6FF", "role": "background"}]},
-    {"key": "earthy-minimal", "name": "Earthy Minimal", "mood": ["warm", "natural", "elegant", "versatile"],
-     "colors": [{"hex": "#2E3A2F", "role": "primary"}, {"hex": "#6B7F5B", "role": "secondary"}, {"hex": "#D9C9B2", "role": "tertiary"}, {"hex": "#C96F4F", "role": "accent"}, {"hex": "#F8F6EE", "role": "background"}]},
-    {"key": "midnight-neon", "name": "Midnight Neon", "mood": ["bold", "modern", "futuristic", "versatile"],
-     "colors": [{"hex": "#0F172A", "role": "primary"}, {"hex": "#7C3AED", "role": "secondary"}, {"hex": "#22D3EE", "role": "accent"}, {"hex": "#A78BFA", "role": "tertiary"}, {"hex": "#EDE9FE", "role": "background"}]}
+    {
+      "key": "apple-modern",
+      "name": "Apple Modern",
+      "mood": [
+        "clean",
+        "premium",
+        "timeless"
+      ],
+      "colors": [
+        {
+          "hex": "#F5F5F7",
+          "role": "background"
+        },
+        {
+          "hex": "#1D1D1F",
+          "role": "primary"
+        },
+        {
+          "hex": "#AAAAAA",
+          "role": "secondary"
+        },
+        {
+          "hex": "#007AFF",
+          "role": "accent"
+        }
+      ],
+      "note": "Roles not printed on the slide; assigned here from the slide order and Apple's own use (light grey page, near-black text, iOS system blue accent)."
+    },
+    {
+      "key": "vibrant-sunset",
+      "name": "Vibrant Sunset",
+      "mood": [
+        "bold",
+        "playful",
+        "modern",
+        "versatile"
+      ],
+      "colors": [
+        {
+          "hex": "#4D3A4D",
+          "role": "primary"
+        },
+        {
+          "hex": "#BE5CA9",
+          "role": "secondary"
+        },
+        {
+          "hex": "#D59CC5",
+          "role": "tertiary"
+        },
+        {
+          "hex": "#EADADA",
+          "role": "background"
+        }
+      ]
+    },
+    {
+      "key": "ocean-breeze",
+      "name": "Ocean Breeze",
+      "mood": [
+        "calm",
+        "fresh",
+        "modern",
+        "versatile"
+      ],
+      "colors": [
+        {
+          "hex": "#0B3D91",
+          "role": "primary"
+        },
+        {
+          "hex": "#3BA7F2",
+          "role": "secondary"
+        },
+        {
+          "hex": "#7FE7D6",
+          "role": "tertiary"
+        },
+        {
+          "hex": "#E8F6FF",
+          "role": "background"
+        }
+      ]
+    },
+    {
+      "key": "earthy-minimal",
+      "name": "Earthy Minimal",
+      "mood": [
+        "warm",
+        "natural",
+        "elegant",
+        "versatile"
+      ],
+      "colors": [
+        {
+          "hex": "#2E3A2F",
+          "role": "primary"
+        },
+        {
+          "hex": "#6B7F5B",
+          "role": "secondary"
+        },
+        {
+          "hex": "#D9C9B2",
+          "role": "tertiary"
+        },
+        {
+          "hex": "#C96F4F",
+          "role": "accent"
+        },
+        {
+          "hex": "#F8F6EE",
+          "role": "background"
+        }
+      ]
+    },
+    {
+      "key": "midnight-neon",
+      "name": "Midnight Neon",
+      "mood": [
+        "bold",
+        "modern",
+        "futuristic",
+        "versatile"
+      ],
+      "colors": [
+        {
+          "hex": "#0F172A",
+          "role": "primary"
+        },
+        {
+          "hex": "#7C3AED",
+          "role": "secondary"
+        },
+        {
+          "hex": "#22D3EE",
+          "role": "accent"
+        },
+        {
+          "hex": "#A78BFA",
+          "role": "tertiary"
+        },
+        {
+          "hex": "#EDE9FE",
+          "role": "background"
+        }
+      ]
+    },
+    {
+      "key": "navy-pear",
+      "name": "Navy Pear",
+      "mood": [
+        "sporty",
+        "confident",
+        "high-energy"
+      ],
+      "note": "One-accent palette. Cyan Navy #092742 and Ghost White #FEFFFA as printed; Neon Pear measured as #D4F604 (card says #D23A00, which is orange). The reel's site is dark-first: navy page, lime only on the key word and the action.",
+      "colors": [
+        {
+          "hex": "#FEFFFA",
+          "role": "background"
+        },
+        {
+          "hex": "#092742",
+          "role": "primary"
+        },
+        {
+          "hex": "#D4F604",
+          "role": "accent"
+        }
+      ]
+    },
+    {
+      "key": "frost-gray",
+      "name": "Frost Gray",
+      "mood": [
+        "minimal",
+        "cool",
+        "technical"
+      ],
+      "note": "One-accent palette. Ghost White #FEFFFA as printed; Cool Gray measured #3E4044 (card says #092742) and Freezing Blue measured #074963 (card says #D23A00). Light-first: white page, gray text, one deep petrol accent.",
+      "colors": [
+        {
+          "hex": "#FEFFFA",
+          "role": "background"
+        },
+        {
+          "hex": "#3E4044",
+          "role": "primary"
+        },
+        {
+          "hex": "#074963",
+          "role": "accent"
+        }
+      ]
+    },
+    {
+      "key": "galactic-magenta",
+      "name": "Galactic Magenta",
+      "mood": [
+        "electric",
+        "bold",
+        "memorable"
+      ],
+      "note": "One-accent palette. Galactic Blue #04183B, True Blue #2C92E5 and Magenta Pink #ED1F9E as printed. The reel gives no light colour for this set; Ghost White #FEFFFA from the other two is added as the light background. Dark-first: deep blue page, blue imagery, magenta only on the action.",
+      "colors": [
+        {
+          "hex": "#FEFFFA",
+          "role": "background"
+        },
+        {
+          "hex": "#04183B",
+          "role": "primary"
+        },
+        {
+          "hex": "#2C92E5",
+          "role": "secondary"
+        },
+        {
+          "hex": "#ED1F9E",
+          "role": "accent"
+        }
+      ]
+    }
   ]
 }

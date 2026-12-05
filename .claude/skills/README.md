@@ -183,7 +183,7 @@ A ranked list from skillleaderboard.com ("Top 10 Fastest Growing Claude Skills",
 - paid licences: Snapblocks (scroll and cinematic React components), Scroll Shaders (WebGL backgrounds) and Scrolltide (site prompts), whose terms forbid redistribution and AI training and give no refunds;
 - 60fps for studying real app interactions, never scraping them.
 
-`golden-palettes` holds the five default palettes (Apple Modern, Vibrant Sunset, Ocean Breeze, Earthy Minimal, Midnight Neon) as tested semantic tokens for light and dark, with a contrast script for any palette and a preview page. `color-and-theming` points to it as the starting point.
+`golden-palettes` holds the default palettes, five full ones (Apple Modern, Vibrant Sunset, Ocean Breeze, Earthy Minimal, Midnight Neon) and three one-accent ones (Navy Pear, Frost Gray, Galactic Magenta), as tested semantic tokens for light and dark, with a contrast script for any palette and a preview page. `color-and-theming` points to it as the starting point.
 
 `site-launch-check` crawls a site folder or live URL before launch and fails on what AI-built sites often lack (404, meta and OG tags, robots and sitemap, favicons, alt text, image weight, mobile overflow, form labels, broken links, tracking before consent), with a manual checklist for form delivery, states, real phones and legal text. Tested on a passing and a planted-faults example site.
 
