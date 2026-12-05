@@ -1,13 +1,23 @@
 ---
 name: forma-3d-modeling
-description: Models 3D parts and props with Forma (leanhthang70/forma3D, npm forma-3d, GPL-3.0), a small pure-Rust headless modeling engine built for AI agents - a short pipe language (Forma-Pipe) with primitives, booleans, bevel, shell, patterns, gears, threads and text, strict watertight checks, a built-in PNG renderer and SVG drawings, and export to GLB, STEP, 3MF, STL and OBJ - used through its CLI, its 4-tool MCP server or WASM in JS. Use this whenever the user wants Claude to model a hard-surface 3D object, printable part, enclosure, bracket, product mock-up or prop as code, needs STEP or 3MF out, wants 3D modeling without installing Blender, or mentions Forma, forma-3d, Forma-Pipe or "the 1 MB Blender in Rust" - even if they never name it. Main caveat - it is days old and its speed and token numbers are the author's own; pin the version, and it does no animation, sculpting or rigging.
+description: Models 3D parts and props with Forma (wrong-nebula/forma, npm forma-3d, GPL-3.0), a small pure-Rust headless modeling engine built for AI agents - a short pipe language (Forma-Pipe) with primitives, booleans, bevel, shell, patterns, gears, threads and text, strict watertight checks, a built-in PNG renderer and SVG drawings, and export to GLB, STEP, 3MF, STL and OBJ - used through its CLI, its 4-tool MCP server or WASM in JS. Use this whenever the user wants Claude to model a hard-surface 3D object, printable part, enclosure, bracket, product mock-up or prop as code, needs STEP or 3MF out, wants 3D modeling without installing Blender, or mentions Forma, forma-3d, Forma-Pipe or "the 1 MB Blender in Rust" - even if they never name it. Main caveat - it is days old and its speed and token numbers are the author's own; pin the version, and it does no animation, sculpting or rigging.
 ---
 
 # Forma (3D modeling for agents, no Blender)
 
-From a reel by @rammcodes_ (Dec 2026: "a Blender alternative in Rust, 1.1 MB, 77x faster, 100x less RAM, 15.5x fewer tokens"). Read here on 2026-12-05: the repo at commit `afa9ca5` (version 0.4.5), its README, `SKILL.md`, `docs/reference/cli.md`, `docs/reference/apis.md`, the units guide and the first-part tutorial.
+From a reel by @rammcodes_ (Dec 2026: "a Blender alternative in Rust, 1.1 MB, 77x faster, 100x less RAM, 15.5x fewer tokens").
 
-**Not run here.** Installing the npm package was refused by this environment's safety check, so nothing below was executed. The example in `examples/` is written to the documented language and is unverified until someone runs it.
+**Sources, read on 2026-12-05:**
+- **Upstream:** `wrong-nebula/forma`, tag `v0.4.5` (commit `afa9ca5`). `leanhthang70/forma3D`, which search results surface first, is a copy of that tag.
+- **Docs:** the README, `SKILL.md`, `docs/reference/cli.md`, `docs/reference/apis.md`, the units guide and the first-part tutorial.
+
+**Tested here** with `forma-3d@0.4.5` from npm, installed with `--ignore-scripts`:
+- **The npm package matches upstream:** its JS files are byte-identical to the upstream tag `v0.4.5`, and its WASM module has zero imports.
+- **The example ran first time:** `examples/baseball_kit.forma` gave three watertight parts (`WT=ok NM=0`) in 71 ms of evaluation, 258 ms for the whole command with GLB, PNG and SVG export.
+- **The GLB is valid:** glTF 2, named nodes and materials, written in metres.
+- **Exit codes:** a boolean that leaves nothing exits 3 and rolls back; a syntax error exits 1.
+- **The MCP server:** answers over stdio with the 4 tools, whose schemas are about 690 tokens. An `eval` through it returned a watertight hollow cup.
+- **Memory:** peak RSS was 66 MB through Node, because the 6-14 MB claim is for the native binary. The native binary was not built here.
 
 ## Decide first
 
@@ -33,7 +43,7 @@ All benchmarks are the author's. The project was days old when read; expect brea
 
 ## Install
 
-- **npm (WASM, needs Node 18+):** `npm install forma-3d@0.4.5`, then `npx forma-3d eval part.forma`. Pin the version: `npx -y forma-3d` always fetches the newest release of a brand-new package.
+- **npm (WASM, needs Node 18+):** `npm install --ignore-scripts forma-3d@0.4.5`, then `npx forma-3d eval part.forma`. Pin the version: `npx -y forma-3d` always fetches the newest release of a brand-new package, and upstream ships several releases a day.
 - **Native:** clone the repo, read it, `cargo build --release` (about 1.7 MB binary `forma`).
 - **MCP for Claude Code**, pinned: `claude mcp add forma -- npx -y -p forma-3d@0.4.5 forma-3d-mcp`.
   - Tools: `eval`, `inspect`, `tx` (checkpoint, rollback, undo, reset) and `export`.
@@ -41,9 +51,9 @@ All benchmarks are the author's. The project was days old when read; expect brea
 - **Without MCP:** the CLI plus this skill is enough; `forma spec` prints the about-485-token language reference, and `forma spec --topic deform|curves|uv|remesh|scene` loads the rest.
 
 **Before installing on a machine with anything private on it:**
-- Check that the npm package's repository field points at `leanhthang70/forma3D`.
-- The package defines no install scripts in 0.4.5. Install with `--ignore-scripts` anyway.
-- `load("path")` reads mesh files from disk, and `.blend` export runs your local Blender (`BLENDER_BIN`).
+- **Provenance:** check that the npm package's repository field points at `wrong-nebula/forma`, and compare `bin/` with the matching upstream tag.
+- **Install scripts:** 0.4.5 defines none. Install with `--ignore-scripts` anyway.
+- **What touches your system:** the only code that starts a process is `bin/blend-bridge.mjs`, which runs your local Blender (`BLENDER_BIN`) for `.blend` export. `load("path")` reads mesh files from disk. No network calls were found in the CLI or MCP entry points.
 - **Licence:** GPL-3.0-or-later. Use is free; shipping it inside your own distributed product makes that product GPL too.
 
 ## Workflow
@@ -79,4 +89,5 @@ forma eval --strict --critique --scene --unit mm \
 
 ## Files
 
-- `examples/baseball_kit.forma`: a bat, a ball with raised seam and a home plate in millimetres. Written to the documented language, not yet run.
+- `examples/baseball_kit.forma`: a 840 mm bat (lathe profile), a 73 mm ball with a raised seam ring and a 17-inch home plate, in millimetres. Tested: all three parts watertight.
+- `examples/baseball_kit.png`: its built-in iso render.

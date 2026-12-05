@@ -160,7 +160,7 @@ Separately, `raea-render-engine` covers shinyobjectz/raea, a code-first renderer
 
 Also separate, `sand3d-modeling` covers Sandflow-ai/sand3d, a Python library over Blender's `bpy` for writing 3D objects as short programs with named parts and joints, exported to GLB, URDF, USD, OBJ or STL. It was installed and run for the skill, which ships a CPU-only preview renderer and a worked baseball example with renders.
 
-Next to it, `forma-3d-modeling` models hard-surface parts as code with Forma, a days-old ~1 MB Rust engine for agents (CLI, MCP, WASM), with watertight checks, a built-in preview and STEP, 3MF and GLB export; it says when to pick it over `sand3d-modeling`, and that its speed and token claims are the author's own.
+Next to it, `forma-3d-modeling` models hard-surface parts as code with Forma, a days-old ~1 MB Rust engine for agents (CLI, MCP, WASM; installed and tested), with watertight checks, a built-in preview and STEP, 3MF and GLB export; it says when to pick it over `sand3d-modeling`, and that its speed and token claims are the author's own.
 
 One more separate set covers free and self-hosted replacements for paid apps, from a reel listing nine. `self-hosted-app-alternatives` is the router; it points to `cal-diy-scheduling` (Calendly), `chatwoot-support-desk` (Intercom), `appflowy-workspace` (Notion), `cap-screen-recording` (Loom) and `openproject-project-management` (Asana). The other four are `openwhispr-dictation` (Wispr Flow), `open-generative-ai-studio` (Higgsfield), `openseo-self-hosted-seo` (Semrush) and `voicestudio-local-voice` (ElevenLabs). Each skill states what was read and what was not; none of the nine apps was installed or run.
 
