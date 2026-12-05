@@ -13,7 +13,7 @@ From a reel by @rammcodes_ (Dec 2026: "a Blender alternative in Rust, 1.1 MB, 77
 
 **Tested here** with `forma-3d@0.4.5` from npm, installed with `--ignore-scripts`:
 - **The npm package matches upstream:** its JS files are byte-identical to the upstream tag `v0.4.5`, and its WASM module has zero imports.
-- **The example ran first time:** `examples/baseball_kit.forma` gave three watertight parts (`WT=ok NM=0`) in 71 ms of evaluation, 258 ms for the whole command with GLB, PNG and SVG export.
+- **The example:** a first simple version ran first time (3 watertight parts, 71 ms). The current `examples/baseball_kit.forma` has 6 parts, including a ball with 108 generated stitches; it is all watertight (`WT=ok NM=0`) and evaluates in about 1.7 s, almost all of it the 108 stitch unions.
 - **The GLB is valid:** glTF 2, named nodes and materials, written in metres.
 - **Exit codes:** a boolean that leaves nothing exits 3 and rolls back; a syntax error exits 1.
 - **The MCP server:** answers over stdio with the 4 tools, whose schemas are about 690 tokens. An `eval` through it returned a watertight hollow cup.
@@ -86,8 +86,14 @@ forma eval --strict --critique --scene --unit mm \
 - **Holes in one call:** `cut(cyl(...), at=[...])`, not a chain of cuts.
 - **Selectors, not indices:** use the named edge and face selectors; never guess integer edge indices.
 - **GLB:** is written in metres and Y-up whatever the script's units. STL and OBJ carry no units; 3MF does.
+- **Repeated details with their own orientation** (stitches, rivets along a curve, knurling): compute them in a small script and write literal `tube()`/`cyl()` calls; the language has comprehensions but no per-item frames. See `examples/make_baseball_stitches.py`.
+- **`subsurf` shrinks curved solids** (a 36.5 mm sphere ends at about 36.06 mm after `subsurf(2)`). Enlarge first, or detail placed on the surface will float.
 
 ## Files
 
-- `examples/baseball_kit.forma`: a 840 mm bat (lathe profile), a 73 mm ball with a raised seam ring and a 17-inch home plate, in millimetres. Tested: all three parts watertight.
-- `examples/baseball_kit.png`: its built-in iso render.
+- `examples/baseball_kit.forma`: a scene in millimetres. Tested: 6 parts, all watertight.
+  - an 840 mm ash bat (lathe profile) with black grip tape;
+  - a 73 mm ball with the figure-eight seam and 108 red double stitches;
+  - a 17-inch home plate with a bevelled top edge.
+- `examples/make_baseball_stitches.py`: generates the ball, seam and stitches as Forma-Pipe (pass a centre to move the ball).
+- `examples/baseball_kit.png`, `examples/baseball_closeup.png`: Forma's own renders of the scene and the ball.
