@@ -61,7 +61,7 @@ These come from the craft files. The reference files are authoritative; if a num
   - respect `prefers-reduced-motion` and `prefers-color-scheme`, and size text in rem;
   - reflow at 320 px, and no fixed-height text boxes.
 - **Colour.**
-  - Start from a golden palette (file 10, `templates/golden-palettes/tokens/`) unless the brand dictates colours: Apple Modern (clean, premium), Vibrant Sunset (playful), Ocean Breeze (calm), Earthy Minimal (warm, natural), Midnight Neon (futuristic, dark-first); or a one-accent set (two quiet colours plus one accent): Navy Pear (sporty, dark), Frost Gray (minimal, light), Galactic Magenta (electric, dark). Use their tested tokens, not the raw swatches; several swatches fail as text.
+  - Start from a golden palette (file 10, `templates/golden-palettes/tokens/`) unless the brand dictates colours: Apple Modern (clean, premium), Vibrant Sunset (playful), Ocean Breeze (calm), Earthy Minimal (warm, natural), Midnight Neon (futuristic, dark-first); or a one-accent set (two quiet colours plus one accent): Navy Pear (sporty, dark), Frost Gray (minimal, light), Galactic Magenta (electric, dark); or Ember Dusk (warm plum to vermilion, dark-first). Use their tested tokens, not the raw swatches; several swatches fail as text.
   - Generate ramps in OKLCH, and make contrast a generation constraint.
   - Dark mode is a re-derived palette, not an inversion.
   - Proportion: roughly 60% dominant neutral, 30% secondary, 10% accent. It bends for dense apps and dark mode.

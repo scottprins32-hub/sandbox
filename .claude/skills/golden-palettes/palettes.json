@@ -1,5 +1,5 @@
 {
-  "source": "Carousel 'Most Expensive Colour Pallet in Figma (2026)' by @figma.tutors (figma.expert), read 2026-12-01. Hex values and role names as printed on the slides; tags and descriptions paraphrased. | One-accent trio: Reel by @lnunesdesigns, 'You don't need to keep adding colors, you just need one that makes the other work', read 2026-12-05. Names as on the reel's cards; three of its printed hex labels are wrong (copy-paste), so those values were measured from the video frames instead (+-2 per channel from compression).",
+  "source": "Carousel 'Most Expensive Colour Pallet in Figma (2026)' by @figma.tutors (figma.expert), read 2026-12-01. Hex values and role names as printed on the slides; tags and descriptions paraphrased. | One-accent trio: Reel by @lnunesdesigns, 'You don't need to keep adding colors, you just need one that makes the other work', read 2026-12-05. Names as on the reel's cards; three of its printed hex labels are wrong (copy-paste), so those values were measured from the video frames instead (+-2 per channel from compression). | Ember Dusk: reel by @marcelodesignxh, 'POV: You mastered color theory', read 2026-12-06; values measured from the cover image.",
   "palettes": [
     {
       "key": "apple-modern",
@@ -221,6 +221,46 @@
         },
         {
           "hex": "#ED1F9E",
+          "role": "accent"
+        }
+      ]
+    },
+    {
+      "key": "ember-dusk",
+      "name": "Ember Dusk",
+      "mood": [
+        "warm",
+        "dramatic",
+        "premium"
+      ],
+      "note": "Five swatches from a reel by @marcelodesignxh ('POV: You mastered color theory', read 2026-12-06), shown over a dark fintech hero (a credit card over a sunset sea). The name is this library's; the reel prints no names or hex codes. Swatch values measured from the reel's cover image (JPEG, about +-3 per channel). The reel gives no page colours, so two are measured from the hero itself: the near-black plum page #16061C and the off-white headline #EDEAEB, used here as the dark page and the light background. Dark-first: plum page, warm glow, vermilion only on the action.",
+      "colors": [
+        {
+          "hex": "#EDEAEB",
+          "role": "background"
+        },
+        {
+          "hex": "#16061C",
+          "role": "page (dark)"
+        },
+        {
+          "hex": "#5A1041",
+          "role": "primary"
+        },
+        {
+          "hex": "#B5305B",
+          "role": "secondary"
+        },
+        {
+          "hex": "#D9313C",
+          "role": "tertiary"
+        },
+        {
+          "hex": "#C37D3A",
+          "role": "warm highlight"
+        },
+        {
+          "hex": "#ED481E",
           "role": "accent"
         }
       ]

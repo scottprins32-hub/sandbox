@@ -1,6 +1,6 @@
 ---
 name: golden-palettes
-description: The golden-standard colour palettes for every new site or app - five full palettes (Apple Modern, Vibrant Sunset, Ocean Breeze, Earthy Minimal, Midnight Neon) and three one-accent palettes (Navy Pear, Frost Gray, Galactic Magenta: two quiet colours plus one accent that makes them work) - each turned into tested semantic tokens (background, surface, text, muted text, action with its label colour, accent text, decoration, borders) for light and dark, where every text and UI pair is computed against WCAG, plus a script that does the same for any new palette and a preview page. Use this whenever a project needs colours and the brand does not dictate them, the user asks for "a nice palette", "premium colours", "which colours should I use", "one accent colour", a mood, or wants to check a palette's contrast - even if they never name a palette. Main caveat - several palette colours fail as text or as button colours as printed; use the generated tokens, not the raw swatches.
+description: The golden-standard colour palettes for every new site or app - five full palettes (Apple Modern, Vibrant Sunset, Ocean Breeze, Earthy Minimal, Midnight Neon), three one-accent palettes (Navy Pear, Frost Gray, Galactic Magenta: two quiet colours plus one accent that makes them work) and one warm dark-first palette (Ember Dusk: plum, raspberry, crimson, ochre and vermilion over a near-black plum page) - each turned into tested semantic tokens (background, surface, text, muted text, action with its label colour, accent text, decoration, borders) for light and dark, where every text and UI pair is computed against WCAG, plus a script that does the same for any new palette and a preview page. Use this whenever a project needs colours and the brand does not dictate them, the user asks for "a nice palette", "premium colours", "which colours should I use", "one accent colour", a mood, or wants to check a palette's contrast - even if they never name a palette. Main caveat - several palette colours fail as text or as button colours as printed; use the generated tokens, not the raw swatches.
 ---
 
 # Golden palettes
@@ -48,6 +48,28 @@ What the check does with them:
 - **Frost Gray:** works as printed on light (petrol #074963 as action and accent text). On dark the action lightens to #5A869D.
 - **Galactic Magenta:** light action #DD1393, a hair darker; on dark the original #ED1F9E carries the action. True Blue #2C92E5 is for imagery and large shapes, not text on light.
 
+## Ember Dusk (warm, dark-first)
+
+From a reel by @marcelodesignxh, "POV: You mastered color theory" (read 2026-12-06). It shows five swatches over a dark fintech hero: a credit card in front of a sunset sea. The name is this library's own; the reel prints no names or hex codes.
+
+| Palette | Mood | Swatches | Mode | Good for |
+|---|---|---|---|---|
+| **Ember Dusk** | Warm, dramatic, premium | #5A1041 · #B5305B · #D9313C · #C37D3A · **#ED481E** | Dark-first | Fintech and cards, nightlife, music, premium consumer launches |
+
+- **Where the values come from:** only the reel's cover image could be read (the video needs a login), so the swatches were measured from that JPEG, about plus or minus 3 per channel.
+- **Page colours from the hero itself:** the reel gives none, so the near-black plum page #16061C and the off-white headline #EDEAEB were measured from the hero and added as the dark page and the light background.
+- **Why it looks expensive:** five hues all sit in one warm band, from plum to orange (OKLCH hue about 345° round to 62°). The page is almost black with a plum tint instead of neutral black. Only the glow and the card carry saturated colour, so the colour reads as light, not paint.
+- **What the check does with it:**
+  - Vermilion #ED481E is the action in both modes, with a dark #16061C label (5.2:1); white on it is only 3.8:1.
+  - On light, raspberry #B5305B is the accent text (5.0:1) and vermilion is not text.
+  - Ochre and crimson fail as text on light (2.8:1 and 3.9:1): use them for glows, gradients and imagery.
+  - Plum #5A1041 is a surface or gradient stop on dark, never text there (1.5:1).
+- **The 60/30/10 split as the hero uses it:**
+  - 60%: plum-black page;
+  - 30%: the plum-to-crimson glow and imagery;
+  - 10%: vermilion on the one call to action.
+  The headline stays off-white, not coloured.
+
 ## Use the tokens, not the swatches
 
 `tokens/<palette>.css` gives each palette semantic tokens for light, plus a dark set under `prefers-color-scheme` and `[data-theme="dark"]`:
@@ -71,7 +93,7 @@ Every pair is checked by `scripts/palette_check.py`:
 - text, muted text, label and accent text at 4.5:1;
 - action and strong border against the background at 3:1.
 
-All checked pairs pass for all eight palettes; `report.md` has the full matrix.
+All checked pairs pass for all nine palettes; `report.md` has the full matrix.
 
 **One accent, one place:** the script never uses the palette's loudest colour, or any colour with OKLCH chroma above 0.08, for muted text. If no calm palette colour reads at 4.5:1, it derives a neutral between text and background. Before this rule, the accent leaked into secondary text in several dark sets (lime in Navy Pear, magenta in Galactic Magenta, cyan in Midnight Neon).
 
@@ -100,7 +122,7 @@ What the check changed, because the printed swatches fail as-is:
    - 60% background and surface;
    - 30% text and the secondary colour in large areas;
    - 10% action and accent.
-5. Decide light, dark or both before building (`color-and-theming`). Midnight Neon, Navy Pear and Galactic Magenta are dark-first; Apple Modern, Ocean Breeze and Frost Gray light-first.
+5. Decide light, dark or both before building (`color-and-theming`). Midnight Neon, Navy Pear, Galactic Magenta and Ember Dusk are dark-first; Apple Modern, Ocean Breeze and Frost Gray light-first.
 6. Open `preview.html` to see the palette on real UI, and keep the contrast numbers in the design review.
 
 ## Any other palette
@@ -115,7 +137,7 @@ It writes the tokens, report and preview. It exits with code 1 if any pair fails
 
 ## Files
 
-- `palettes.json`: the eight palettes, with source notes; the one-accent trio's corrected values are explained per palette.
+- `palettes.json`: the nine palettes, with source notes; the one-accent trio's corrected values are explained per palette.
 - `scripts/palette_check.py`: contrast matrix, OKLCH, token derivation, preview; standard library only.
 - `tokens/*.css`: tokens per palette, light and dark.
 - `report.md`: all contrast numbers.
