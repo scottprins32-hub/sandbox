@@ -43,7 +43,7 @@ they cannot answer.
 |---|---|
 | **ui-craft** | Router, plus the design-token layer (primitive vs semantic) that makes the other five one system rather than five sets of preferences. Holds the density contract the five presets are named by, the field-and-outdoor modifier, and the degraded-case check. |
 | **typography-system** | Typefaces, the size scale with tracking and line-height per step, measure, tabular figures, webfont loading. Start here on a new project — most of a UI is text. |
-| **spacing-and-layout** | The spacing scale and why, space within a group vs between groups as numbers, grids and when they don't apply, container queries, reflow. |
+| **spacing-and-layout** | The spacing scale and why, space within a group vs between groups as numbers, grids and when they don't apply, container queries, reflow. Ground rule: pill buttons use the Ariakit method (`references/pill-buttons.md`). |
 | **color-and-theming** | Brand hue to 50–950 ramps in OKLCH, semantic tokens, contrast as a generation constraint, dark mode as re-derivation not inversion. |
 | **color-proportion-60-30-10** | How much of the screen each colour owns - dominant, secondary and accent as token roles, where the rule bends (dense apps, dark mode, status and data colour), and a Pillow script that measures the real proportions. Flags that the rule is a heuristic with no traced source. |
 | **depth-and-overlays** | Elevation scale, layered shadows, dark-mode depth via lightness, and text over imagery with guaranteed contrast. |

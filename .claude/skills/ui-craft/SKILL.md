@@ -197,6 +197,8 @@ inherits it.
 
 ## Rules that hold across the set
 
+**Pill buttons are not hand-tuned.** Rounded buttons follow the Ariakit method in `spacing-and-layout/references/pill-buttons.md`, which gives a concentric icon and a label that gets back the space the curve takes. It is a ground rule for every build in this library.
+
 **A small closed set of values beats a good eye.** The reason to use a scale is not that 8px is magic — it is
 that a constrained set removes a decision from every layout choice and makes inconsistency visible in code
 review. Any value outside the scale should require a reason.

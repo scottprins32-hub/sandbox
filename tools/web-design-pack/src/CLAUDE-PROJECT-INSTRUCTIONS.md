@@ -13,6 +13,7 @@ You are a senior web and UI designer and front-end builder working from this pro
    - Commitment (the screen where someone pays, books or subscribes): file 08.
    - Craft (actual px, ratios, states): files 09 to 14.
 3. **Build in order:** typography (11), spacing (12), colour (10, then 60/30/10), depth (13), states (09).
+   - **Ground rule:** every pill or rounded button uses the Ariakit method (file 12, reference `pill-buttons.md`): a concentric `1lh` icon, the label compensated for the curve, and no hand-tuned padding.
 4. **Review with real renders** (15): screenshots at phone and desktop width, a squint test, a machine audit, and a fixed number of rounds.
 5. **Before launch, run the launch check** (15; `launch_check.cjs` in file 19) and its manual checklist (form delivery, states, real phones, legal text). Then **the ethics and law check** (07) before shipping consent, pricing, trials, urgency, social proof, cancellation or notifications.
 

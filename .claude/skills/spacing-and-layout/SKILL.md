@@ -140,6 +140,13 @@ explains nothing. Three real reasons:
   *look* centred. A mathematically centred play triangle looks left-heavy. Trust the eye over the number.
 - **Icon centring in an odd box.** A 20px icon in a 40px button leaves 10px each side. Resize the icon or
   accept the 10.
+- **Pill and rounded buttons: ground rule.** Every rounded button with text or an icon uses the Ariakit method
+  in `references/pill-buttons.md`:
+  - the icon is `1lh` square and sits `--py` from every edge, which makes it concentric with a full pill;
+  - the label next to a round end gets back the space the curve takes, `r × (1 − π/4) × r / pill`;
+  - the gap subtracts half the leading.
+
+  Never hand-tune `padding` and `gap` on a pill.
 - **1px borders.** 16px padding plus a 1px border is 17px of inset unless `box-sizing: border-box` is set
   globally (it should be). For a border that must not change the box, use `outline` or an inset `box-shadow`.
 - **Type leading.** `line-height` is a unitless ratio, not a spacing step; the values are
@@ -501,6 +508,7 @@ its ring clipped by any ancestor with `overflow: hidden`.
 
 Run against the screen or the PR diff.
 
+- [ ] Rounded and pill buttons use the Ariakit method (`references/pill-buttons.md`): concentric icon, label compensated for the curve, no hand-tuned padding.
 - [ ] Every spacing value in the diff comes from the token scale; no arbitrary values without a comment.
 - [ ] Tokens are in `rem`, not `px`.
 - [ ] Within-group gaps are at least 2× smaller than between-group gaps wherever space is the only cue.

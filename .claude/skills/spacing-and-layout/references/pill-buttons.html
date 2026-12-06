@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pill buttons: naive vs optical</title>
+<style>
+  :root{--bg:#0f1115;--ink:#eef0f4;--btn:#23272f;--accent:#2a6f6f}
+  body{margin:0;padding:40px 24px;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  h2{font:600 13px/1 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#9aa3b2;margin:32px 0 12px}
+  .row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;background:var(--btn);color:var(--ink);font:500 18px/1.5 system-ui,sans-serif;cursor:pointer}
+  button:focus-visible{outline:2px solid #7fb3ff;outline-offset:2px}
+  .icon{display:inline-grid;place-items:center;border-radius:50%;background:var(--accent);flex:none}
+  .icon svg{width:62%;height:62%}
+
+  /* Naive: the usual pill, equal padding and an icon at the normal width of the glyph */
+  .naive{padding:.5em 1em;gap:.5em;border-radius:999px}
+  .naive .icon{width:1.25em;height:1.25em}
+
+  /* Ariakit method (from @ariakitjs): concentric icon, optically even label space */
+  .optical{
+    --py:.5em; --px:1em;
+    --pill:calc(var(--py) + .5lh);
+    --r:var(--pill);
+    padding:var(--py) var(--px);
+    gap:max(var(--py), var(--px) - (1lh - 1cap) / 2);
+    border-radius:var(--r);
+  }
+  .optical.r15{--r:15px}
+  .optical > :first-child{margin-inline-start:var(--edge)}
+  .optical > :last-child{margin-inline-end:var(--edge)}
+  .optical .icon{width:1lh;height:1lh;--edge:calc(var(--py) - var(--px))}
+  .optical .label{--edge:calc(var(--r) * (1 - pi / 4) * var(--r) / var(--pill))}
+</style>
+</head>
+<body>
+<h2>Naive pill</h2>
+<div class="row">
+  <button class="naive" id="n1"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-10"/></svg></span><span class="label">Approve</span></button>
+  <button class="naive" id="n2"><span class="label">Approve</span><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-10"/></svg></span></button>
+  <button class="naive" id="n3"><span class="label">Approve</span></button>
+</div>
+<h2>Ariakit method</h2>
+<div class="row">
+  <button class="optical" id="o1"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-10"/></svg></span><span class="label">Approve</span></button>
+  <button class="optical" id="o2"><span class="label">Approve</span><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-10"/></svg></span></button>
+  <button class="optical" id="o3"><span class="label">Approve</span></button>
+  <button class="optical r15" id="o4"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-10"/></svg></span><span class="label">Approve</span></button>
+</div>
+</body>
+</html>

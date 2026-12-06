@@ -15,6 +15,7 @@ Thirty-one design skills merged into one. This file routes; the `references/` fi
    - *Commitment* (the screen where someone pays, books or subscribes): file 08.
    - *Craft* (the actual px, ratios and states): files 09 to 14.
 3. **Build in this order:** typography, then spacing, then colour (then the 60/30/10 proportion), then depth, then states. Each stage depends on the one before.
+   - **Ground rule:** every pill or rounded button uses the Ariakit method (`12-spacing-and-layout.md`, reference `pill-buttons.md`): a concentric `1lh` icon, the label compensated for the curve, and no hand-tuned padding.
 4. **Before launch, run the launch check** (`scripts/launch_check.cjs`, file 15): 404, meta and OG tags, robots and sitemap, favicons, alt text, image weight, mobile overflow, form labels, broken links, tracking before consent; then its manual checklist (form delivery, states, real phones, legal text).
 5. **Check with real renders, not opinions:** screenshots at phone and desktop width, a squint test, a machine audit and a fixed iteration budget (`15-review-and-audit.md`).
 6. **Ethics gate before shipping** anything with consent, pricing, trials, urgency, social proof, cancellation or notifications (`07-ethics-and-law.md`).
