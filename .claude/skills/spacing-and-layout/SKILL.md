@@ -271,7 +271,7 @@ almost all layout (vocabulary from *Every Layout*, Heydon Pickering & Andy Bell)
 |---|---|---|
 | **Stack** | Vertical flow, one rhythm | `display: grid; gap: X` |
 | **Cluster** | A row that wraps gracefully — toolbars, tags, button groups | `display: flex; flex-wrap: wrap; gap: X` |
-| **Sidebar** | Fixed-ish side + fluid main, collapses on its own | `flex: 1 1 18rem` / `flex: 999 1 30rem` |
+| **Sidebar** | Fixed-ish side + fluid main, collapses on its own (which nav style: `ui-craft/references/side-navigation.md`) | `flex: 1 1 18rem` / `flex: 999 1 30rem` |
 | **Switcher** | N across above a threshold, stacked below — no query | `flex: 1 1 calc((40rem - 100%) * 999)` |
 | **Grid** | As many as fit, never below a minimum | `repeat(auto-fit, minmax(min(18rem,100%), 1fr))` |
 | **Center** | The page container | `max-inline-size: X; margin-inline: auto` |

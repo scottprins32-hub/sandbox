@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Side navigation: eight styles</title>
+<style>
+  :root{
+    --bg:#070d18;--page:#0d1626;--nav:#111d33;--raised:#16253f;--line:#1f2f4b;
+    --ink:#e8eef8;--muted:#9fb0c8;--accent:#7cb8ff;--sel:#1c3150;--hover:#172843;--focus:#9ccaff;
+    --w:232px;--rail:64px;
+    --ease-out:cubic-bezier(.2,.8,.2,1);--ease-in:cubic-bezier(.4,0,1,1);
+    --enter:.28s;--exit:.2s;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:32px 16px 48px;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  h1{font-size:28px;margin:0 0 4px;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:0 0 28px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:32px 24px;justify-items:center}
+  figure{margin:0;width:320px}
+  figcaption{margin-top:12px;color:var(--muted);font-size:14px}
+  figcaption b{color:var(--ink);font-weight:600}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  svg.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+  /* the phone-sized frame */
+  .frame{position:relative;width:320px;height:540px;overflow:hidden;border-radius:28px;background:var(--nav);border:1px solid var(--line);isolation:isolate}
+  .page{position:absolute;inset:0;z-index:1;background:var(--page);transform-origin:left center;
+        transition:transform var(--exit) var(--ease-in),border-radius var(--exit) var(--ease-in),box-shadow var(--exit)}
+  .content{height:100%;display:flex;flex-direction:column}
+  .bar{display:flex;align-items:center;gap:8px;height:60px;padding:0 8px;border-bottom:1px solid var(--line);flex:none}
+  .title{font-weight:600}
+  .sk{padding:16px;display:grid;gap:12px}
+  .sk i{display:block;border-radius:12px;background:var(--raised);height:14px}
+  .sk i.hero{height:120px;background:linear-gradient(135deg,#1f3a63,#1a2c4b)}
+  .sk i.s{width:60%}
+  .shade{position:absolute;inset:0;background:rgb(2 6 14/.55);opacity:0;pointer-events:none;transition:opacity var(--exit) var(--ease-in);border-radius:inherit}
+
+  /* controls */
+  button{font:inherit;color:inherit}
+  .iconbtn{all:unset;box-sizing:border-box;display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;cursor:pointer;color:var(--ink)}
+  .iconbtn:hover{background:var(--hover)}
+  :is(.iconbtn,.item,.sec,.grp):focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--focus)}
+
+  /* nav items (current page = tint + bar + weight, never colour alone) */
+  .nav{position:absolute;top:0;bottom:0;left:0;z-index:3;width:var(--w);background:var(--nav);display:flex;flex-direction:column;padding:8px 12px}
+  .navhead{display:flex;align-items:center;justify-content:space-between;height:44px;margin:0 0 8px;padding-left:12px;font-weight:700;letter-spacing:.01em}
+  .list{display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none}
+  .item{position:relative;display:flex;align-items:center;gap:12px;height:44px;padding:0 12px 0 14px;border-radius:12px;color:var(--muted);text-decoration:none;white-space:nowrap}
+  .item:hover{background:var(--hover);color:var(--ink)}
+  .item[aria-current="page"]{background:var(--sel);color:var(--ink);font-weight:600}
+  .item[aria-current="page"]::before{content:"";position:absolute;left:4px;top:12px;bottom:12px;width:3px;border-radius:2px;background:var(--accent)}
+
+  /* 1-3: modal drawers. Closed: off-screen AND visibility:hidden, so links are not tabbable. */
+  .modal .nav{transform:translateX(-100%);visibility:hidden;
+      transition:transform var(--exit) var(--ease-in),visibility 0s var(--exit)}
+  .modal.open .nav{transform:none;visibility:visible;transition:transform var(--enter) var(--ease-out),visibility 0s}
+  .modal.open .shade{opacity:1;pointer-events:auto;transition:opacity var(--enter) var(--ease-out)}
+
+  /* 1 overlay: the menu slides over the page */
+  [data-kind="overlay"].open .nav{box-shadow:12px 0 32px rgb(0 0 0/.45)}
+  /* 2 push: the page moves aside by the drawer's width */
+  [data-kind="push"] .nav{border-right:1px solid var(--line)}
+  [data-kind="push"].open .page{transform:translateX(var(--w));transition:transform var(--enter) var(--ease-out)}
+  [data-kind="push"] .shade{background:rgb(2 6 14/.3)}
+  /* 3 reveal: the menu waits behind; the page steps back */
+  [data-kind="reveal"]{--w:200px}
+  [data-kind="reveal"] .nav{z-index:0;transform:translateX(-24px);background:transparent}
+  [data-kind="reveal"].open .nav{transform:none}
+  [data-kind="reveal"].open .page{transform:translateX(calc(var(--w) + 8px)) scale(.84);border-radius:24px;
+      box-shadow:-16px 0 48px rgb(0 0 0/.5);transition:transform var(--enter) var(--ease-out),border-radius var(--enter),box-shadow var(--enter)}
+  [data-kind="reveal"] .shade{background:rgb(2 6 14/.2)}
+
+  /* 4 icon rail: always there, labels as tooltips (the label stays in the DOM, so it is the link's name) */
+  .rail .nav{width:var(--rail);padding:8px 10px;align-items:center;border-right:1px solid var(--line)}
+  .rail .page{left:var(--rail)}
+  .rail .item{width:44px;padding:0;justify-content:center}
+  .rail .item[aria-current="page"]::before{left:-8px}
+  [data-kind="rail"] .lbl{position:absolute;left:52px;top:50%;translate:0 -50%;padding:6px 10px;border-radius:8px;background:#22365a;color:var(--ink);
+      font-size:13px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .12s .25s;box-shadow:0 6px 16px rgb(0 0 0/.35)}
+  [data-kind="rail"] .item:is(:hover,:focus-visible) .lbl{opacity:1}
+  .brand{display:grid;place-items:center;width:44px;height:44px;margin-bottom:8px;border-radius:12px;background:var(--sel);color:var(--accent);font-weight:800}
+
+  /* 5 expanding rail: labels only when asked for; it overlays, the page never reflows */
+  [data-kind="expand"] .nav{align-items:stretch;overflow:hidden;transition:width var(--exit) var(--ease-in),box-shadow var(--exit)}
+  [data-kind="expand"] .item{width:auto;justify-content:flex-start;padding:0 12px}
+  [data-kind="expand"] .item[aria-current="page"]::before{left:4px}
+  [data-kind="expand"] .lbl{opacity:0;transition:opacity .1s}
+  [data-kind="expand"].open .nav{width:var(--w);box-shadow:12px 0 32px rgb(0 0 0/.45);transition:width var(--enter) var(--ease-out),box-shadow var(--enter)}
+  [data-kind="expand"].open .lbl{opacity:1;transition:opacity .18s .1s}
+  [data-kind="expand"] .navhead{padding:0;margin-bottom:8px}
+
+  /* 6 accordion: groups open in place; the group holding the current page starts open */
+  [data-kind="accordion"] .nav{width:208px;border-right:1px solid var(--line);overflow-y:auto}
+  [data-kind="accordion"] .page{left:208px}
+  .grp{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;width:100%;height:44px;padding:0 12px;border-radius:12px;cursor:pointer;
+       font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .grp:hover{background:var(--hover);color:var(--ink)}
+  .grp svg{width:16px;height:16px;transition:rotate .2s}
+  .grp[aria-expanded="true"] svg{rotate:90deg}
+  .grpbody{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows var(--exit) var(--ease-in),visibility 0s var(--exit)}
+  .grp[aria-expanded="true"]+.grpbody{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows var(--enter) var(--ease-out),visibility 0s}
+  .grpbody>ul{overflow:hidden;min-height:0}
+  [data-kind="accordion"] .grpbody .item{padding-left:20px}
+
+  /* 7 two-level: sections on the left, that section's pages beside */
+  [data-kind="twolevel"] .nav{width:236px;padding:0;flex-direction:row;border-right:1px solid var(--line)}
+  [data-kind="twolevel"] .page{left:236px}
+  .col1{width:64px;padding:8px 10px;display:flex;flex-direction:column;gap:4px;align-items:center;background:#0e192c;border-right:1px solid var(--line)}
+  .col2{flex:1;padding:8px;min-width:0}
+  .col2 h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0;height:44px;display:flex;align-items:center;padding-left:12px}
+  .sec{all:unset;box-sizing:border-box;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;color:var(--muted);cursor:pointer}
+  .sec:hover{background:var(--hover);color:var(--ink)}
+  .sec[aria-pressed="true"]{background:var(--sel);color:var(--accent)}
+
+  /* 8 floating panel: inset, rounded, light; inner radius = outer radius - padding (concentric corners) */
+  [data-kind="float"] .nav{--gap:12px;--R:22px;--pad:8px;top:var(--gap);bottom:var(--gap);left:var(--gap);width:216px;padding:var(--pad);border-radius:var(--R);
+      background:rgb(22 37 63/.92);border:1px solid #2a4068;box-shadow:0 1px 0 rgb(255 255 255/.06) inset,0 24px 48px rgb(0 0 0/.5);
+      backdrop-filter:blur(12px);transform-origin:top left;
+      opacity:0;transform:translateY(-6px) scale(.97);visibility:hidden;
+      transition:opacity var(--exit) var(--ease-in),transform var(--exit) var(--ease-in),visibility 0s var(--exit)}
+  [data-kind="float"].open .nav{opacity:1;transform:none;visibility:visible;transition:opacity var(--enter) var(--ease-out),transform var(--enter) var(--ease-out),visibility 0s}
+  [data-kind="float"] .item{border-radius:calc(var(--R) - var(--pad))}
+  [data-kind="float"] .navhead{padding-left:14px}
+  @media (forced-colors:active){.nav,.frame{border:1px solid CanvasText}}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important}
+  }
+</style>
+</head>
+<body>
+<h1>Side navigation</h1>
+<p class="sub">Eight ways to open a menu. Every one works by keyboard: Tab, Enter, Escape.</p>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13l3-8h12l3 8v6H3zM3 13h5l1 3h6l1-3h5"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20v-8M11 20V5M17 20v-5M3 20h18"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2c2.3.6 3.5 2.6 3.5 5.8"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></symbol>
+</svg>
+
+<div class="grid" id="grid"></div>
+
+<script>
+const ITEMS = [["home","Home"],["inbox","Inbox"],["folder","Projects"],["chart","Reports"],["users","Team"],["gear","Settings"]];
+const ic = (n) => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const item = ([i, name], cur) => `<li><a href="#" class="item"${cur ? ' aria-current="page"' : ""}>${i ? ic(i) : ""}<span class="lbl">${name}</span></a></li>`;
+const list = (items = ITEMS) => `<ul class="list">${items.map((x, k) => item(x, k === 0)).join("")}</ul>`;
+const page = (toggle) => `<div class="page"><div class="content"><header class="bar">${toggle || '<span style="width:8px"></span>'}<span class="title">Home</span></header>
+  <div class="sk"><i class="hero"></i><i></i><i class="s"></i><i></i><i class="s"></i></div></div><div class="shade" aria-hidden="true"></div></div>`;
+const toggle = (id) => `<button class="iconbtn toggle" aria-expanded="false" aria-controls="${id}" aria-label="Menu">${ic("menu")}</button>`;
+
+const DEMOS = [
+  ["overlay", "Overlay", "the menu slides over the page", "modal", (id) =>
+    `<nav class="nav" id="${id}" aria-label="Main"><div class="navhead">Studio<button class="iconbtn close" aria-label="Close menu">${ic("close")}</button></div>${list()}</nav>${page(toggle(id))}`],
+  ["push", "Push", "the page moves aside to make room", "modal", (id) =>
+    `<nav class="nav" id="${id}" aria-label="Main"><div class="navhead">Studio<button class="iconbtn close" aria-label="Close menu">${ic("close")}</button></div>${list()}</nav>${page(toggle(id))}`],
+  ["reveal", "Reveal", "the page steps back, the menu shows", "modal", (id) =>
+    `<nav class="nav" id="${id}" aria-label="Main"><div class="navhead">Studio<button class="iconbtn close" aria-label="Close menu">${ic("close")}</button></div>${list()}</nav>${page(toggle(id))}`],
+  ["rail", "Icon rail", "always there, takes little space", "rail", (id) =>
+    `<nav class="nav" id="${id}" aria-label="Main"><span class="brand" aria-hidden="true">S</span>${list()}</nav>${page()}`],
+  ["expand", "Expanding rail", "labels only when you need them", "rail", (id) =>
+    `<nav class="nav" id="${id}" aria-label="Main"><div class="navhead"><button class="iconbtn toggle" aria-expanded="false" aria-controls="${id}" aria-label="Show labels">${ic("panel")}</button></div>${list()}</nav>${page()}`],
+  ["accordion", "Accordion", "groups that open in place", "", (id) => {
+    const g = (name, items, open, gid) => `<button class="grp" aria-expanded="${open}" aria-controls="${gid}">${name}<svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button>
+      <div class="grpbody" id="${gid}"><ul class="list">${items.map((x) => item(x, x[1] === "Home")).join("")}</ul></div>`;
+    return `<nav class="nav" id="${id}" aria-label="Main">
+      ${g("Workspace", [["home","Home"],["inbox","Inbox"]], true, id + "a")}
+      ${g("Projects", [["folder","Website"],["folder","App"],["folder","Brand"]], false, id + "b")}
+      ${g("Settings", [["users","Team"],["gear","Billing"]], false, id + "c")}</nav>${page()}`; }],
+  ["twolevel", "Two-level", "sections on the left, pages beside", "", (id) =>
+    `<nav class="nav" id="${id}" aria-label="Main"><div class="col1">${[["home","Workspace"],["folder","Projects"],["chart","Reports"],["gear","Settings"]]
+      .map(([i, n], k) => `<button class="sec" aria-pressed="${k === 0}" aria-label="${n}" data-sec="${n}">${ic(i)}</button>`).join("")}</div>
+      <div class="col2"><h2>Workspace</h2><ul class="list"></ul></div></nav>${page()}`],
+  ["float", "Floating panel", "a sidebar that feels light", "popover", (id) =>
+    `${page(toggle(id))}<nav class="nav" id="${id}" aria-label="Main"><div class="navhead">Studio<button class="iconbtn close" aria-label="Close menu">${ic("close")}</button></div>${list()}</nav>`],
+];
+const SECTIONS = { Workspace: ["Home","Inbox","Calendar"], Projects: ["All projects","Website","App","Brand"], Reports: ["Overview","Revenue","Retention"], Settings: ["Profile","Team","Billing"] };
+
+const grid = document.getElementById("grid");
+DEMOS.forEach(([kind, name, rule, mode, html], n) => {
+  const fig = document.createElement("figure");
+  const id = "nav-" + kind;
+  fig.innerHTML = `<div class="frame ${mode === "modal" ? "modal" : ""} ${mode === "rail" ? "rail" : ""}" data-kind="${kind}">${html(id)}</div>
+    <figcaption><b>${n + 1} ${name}:</b> ${rule}</figcaption>`;
+  grid.append(fig);
+  setup(fig.querySelector(".frame"), mode);
+});
+
+function setup(frame, mode) {
+  const nav = frame.querySelector(".nav");
+  const btn = frame.querySelector(".toggle");
+  const content = frame.querySelector(".content");
+  const isOpen = () => frame.classList.contains("open");
+
+  // clicking a link moves aria-current inside this nav (demo only)
+  nav.addEventListener("click", (e) => {
+    const a = e.target.closest("a.item"); if (!a) return;
+    e.preventDefault();
+    nav.querySelectorAll('[aria-current="page"]').forEach((x) => x.removeAttribute("aria-current"));
+    a.setAttribute("aria-current", "page");
+    frame.querySelector(".title").textContent = a.textContent.trim();
+    if (mode === "modal" || mode === "popover") close();
+  });
+
+  function open() {
+    frame.classList.add("open"); btn.setAttribute("aria-expanded", "true");
+    if (mode === "modal") content.inert = true;   // the page cannot be reached while the drawer is open
+    if (mode !== "rail") (nav.querySelector('[aria-current="page"]') || nav.querySelector("a,button")).focus();
+  }
+  function close(returnFocus = true) {
+    if (!isOpen()) return;
+    frame.classList.remove("open"); btn.setAttribute("aria-expanded", "false");
+    content.inert = false;
+    if (returnFocus) btn.focus();
+  }
+  if (btn) btn.addEventListener("click", () => (isOpen() ? close() : open()));
+  frame.querySelector(".close")?.addEventListener("click", () => close());
+  frame.querySelector(".shade")?.addEventListener("click", () => close());
+  frame.addEventListener("keydown", (e) => { if (e.key === "Escape" && isOpen()) { e.stopPropagation(); close(); } });
+  if (mode === "popover") document.addEventListener("pointerdown", (e) => {
+    if (isOpen() && !nav.contains(e.target) && !btn.contains(e.target)) close(false); });
+  if (mode === "popover") {                                                // tabbing out closes a non-modal panel
+    let pressing = false;
+    nav.addEventListener("pointerdown", () => { pressing = true; });
+    document.addEventListener("pointerup", () => { pressing = false; });
+    nav.addEventListener("focusout", (e) => {
+      const to = e.relatedTarget;
+      if (isOpen() && !pressing && !(to && (nav.contains(to) || to === btn))) close(false); });
+  }
+  if (mode === "modal") nav.addEventListener("keydown", (e) => {          // keep Tab inside the open drawer
+    if (e.key !== "Tab") return;
+    const f = [...nav.querySelectorAll("a,button")]; const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  // accordion groups
+  frame.querySelectorAll(".grp").forEach((g) => g.addEventListener("click", () =>
+    g.setAttribute("aria-expanded", g.getAttribute("aria-expanded") === "true" ? "false" : "true")));
+
+  // two-level: a section button fills the second column
+  const col2 = frame.querySelector(".col2");
+  if (col2) {
+    const show = (sec) => {
+      frame.querySelectorAll(".sec").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.sec === sec)));
+      col2.querySelector("h2").textContent = sec;
+      col2.querySelector("ul").innerHTML = SECTIONS[sec].map((p, k) => item([null, p], sec === "Workspace" && k === 0)).join("");
+    };
+    frame.querySelectorAll(".sec").forEach((b) => b.addEventListener("click", () => show(b.dataset.sec)));
+    show("Workspace");
+  }
+}
+</script>
+</body>
+</html>

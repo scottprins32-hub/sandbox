@@ -199,6 +199,8 @@ inherits it.
 
 **Pill buttons are not hand-tuned.** Rounded buttons follow the Ariakit method in `spacing-and-layout/references/pill-buttons.md`, which gives a concentric icon and a label that gets back the space the curve takes. It is a ground rule for every build in this library.
 
+**Side navigation is chosen, not defaulted.** A sidebar or menu is one of eight styles picked from the table in `references/side-navigation.md`: overlay, push, reveal, icon rail, expanding rail, accordion, two-level or floating. It is built to that reference's shared rules: a real toggle button, focus and Escape handled, closed means `visibility: hidden`, and the current page shown by more than colour. On a phone with 5 or fewer frequent destinations, a bottom tab bar comes first.
+
 **A small closed set of values beats a good eye.** The reason to use a scale is not that 8px is magic — it is
 that a constrained set removes a decision from every layout choice and makes inconsistency visible in code
 review. Any value outside the scale should require a reason.
@@ -253,6 +255,8 @@ Run it against the token file plus one representative screen per surface.
       counts exist to approximate, and it is the one that actually decides.
 
 ## Further reading in this skill
+
+`references/side-navigation.md` covers the eight sidebar and menu styles: when each fits, the rules they share, and `side-navigation.html`, a working demo of all eight at phone size.
 
 `references/source-mapping.md` takes the craft rules that circulate most widely — the 8pt grid, semantic
 colour, "one typeface is enough", ghost buttons, button padding — maps each onto the skill that owns it, and

@@ -29,6 +29,7 @@ Thirty-one design skills merged into one. This file routes; the `references/` fi
 | Muddy, garish, washed out, dark mode wrong, picking colours | `10-color.md` |
 | Flat, shadows look cheap, text over a photo hard to read | `13-depth-and-overlays.md` |
 | Feels dead, buttons don't look clickable, states missing | `09-ui-craft-and-states.md` |
+| Sidebar, menu or side navigation: which of eight styles | `09-ui-craft-and-states.md` (reference `side-navigation.md`) |
 | Nobody sees or clicks the important thing | `02-attention-and-hierarchy.md` |
 | People drop off in a form, signup or checkout | `03-friction-and-flow.md` |
 | Table, list or work queue | `04-lists-and-queues.md` |

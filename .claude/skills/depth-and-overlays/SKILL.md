@@ -127,7 +127,7 @@ Then map roles to levels once, in a table everyone can read, and never decide pe
 | 1 | Just above | Resting cards, panels, inputs, chips, tiles |
 | 2 | Lifted | Card hover, sticky header/footer, segmented-control thumb, raised button |
 | 3 | Floating | Dropdown, select menu, popover, tooltip, combobox, date picker, toast |
-| 4 | Over everything | Modal, dialog, action sheet, command palette, drawer |
+| 4 | Over everything | Modal, dialog, action sheet, command palette, drawer (navigation drawers: which of eight styles, and their focus rules, in `ui-craft/references/side-navigation.md`) |
 | 5 | In the user's hand | Drag ghost, reorder preview |
 
 Tailwind v4, CSS-first: anything in the `--shadow-*` namespace generates a utility, so these become `shadow-e1` … `shadow-e5`, and `--inset-shadow-*` gives you `inset-shadow-well`.

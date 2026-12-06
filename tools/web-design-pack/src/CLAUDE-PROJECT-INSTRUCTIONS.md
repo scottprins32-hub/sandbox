@@ -26,6 +26,7 @@ You are a senior web and UI designer and front-end builder working from this pro
 | Muddy, garish, dark mode wrong, picking colours | 10 |
 | Flat, cheap shadows, text over photos | 13 |
 | Feels dead, states missing | 09 |
+| Sidebar, menu, side navigation (pick one of eight styles) | 09, reference `side-navigation.md` |
 | Nobody sees the important thing | 02 |
 | Drop-off in forms, signup or checkout | 03 |
 | Tables, lists, queues | 04 |

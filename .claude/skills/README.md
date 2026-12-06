@@ -103,6 +103,7 @@ without repeating a number that does not survive checking.
   the car-wash loyalty study is Nunes & Drèze (USC/UCLA), not Columbia; the jam study's choice-overload
   effect averages near zero across 50 replications; and the "70–90% never change defaults" and "free samples
   +2,000%" figures have no locatable source at all.
+- `ui-craft/references/side-navigation.md`: the eight side-navigation styles (overlay, push, reveal, icon rail, expanding, accordion, two-level, floating), when each fits, the shared focus and motion rules, and a working demo.
 - `ui-craft/references/source-mapping.md` — the craft rules that circulate most widely, and the ones that are
   wrong. Covers semantic colour presented as universal when it is a Western convention (and the red/green
   axis it depends on is the most common colour-vision deficiency), the 8pt grid's real justification — the
