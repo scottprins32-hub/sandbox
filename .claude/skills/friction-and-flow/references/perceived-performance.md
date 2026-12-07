@@ -135,6 +135,36 @@ Ordered by value:
    the ending disproportionately shapes the remembered experience. Finish into a complete, usable, correctly
    scrolled result rather than dumping the user into a half-populated page they have to wait through again.
 
+## Ten techniques that make an app feel fast
+
+From a reel by @lnunesdesigns (Dec 2026), "10/10 aspects of a disgustingly fast app (niche edition)". The list is good; three of its claims need a correction, marked below.
+
+`fast-feel-demo.html` (next to this file) has all ten working, with simulated servers on fixed delays. Measured in Chromium:
+- **Skeleton:** layout shift 0 px, against 31 px for the spinner.
+- **Optimistic like:** on screen in 0 to 3 ms; when the server rejects it, it rolls back with a message.
+- **Cached inbox:** shown in 0 to 2 ms, then refreshed.
+- **Blur placeholders:** 0 px shift as the images arrive.
+- **Search:** typing cancels older requests, and only the latest answer is shown.
+- **Long list:** 13 rows in the DOM for a list of 10,000.
+- **Prefetch:** 0 ms wait after a hover, against 350 ms cold.
+- **Font fallback:** a matched fallback cut the line-width jump from 45 px to 0.1 px.
+- **Pointerdown:** gave a 143 ms head start on a 140 ms press.
+
+| # | Technique | Do this | Watch out |
+|---|---|---|---|
+| 1 | **Skeleton instead of a spinner** | For content-shaped regions, draw the skeleton at the final layout. Text lines are inline blocks inside a real line box, so they keep the real line height | A skeleton that does not match the final layout is worse than a spinner. The demo's first skeleton was off by 103 px, until its text lines kept their line height. "Feels instant" is not established; see "Skeletons" above |
+| 2 | **Optimistic updates** | Show the result at once and sync in the background | Only for the safe set in the checklist above. Roll back visibly, with a message and a retry |
+| 3 | **Show cached data first** | Render the last session's data at once, then refresh in the background, and say so ("refreshing…", "updated just now"). This is stale-while-revalidate | Never for prices, stock, balances, permissions or anything the user acts on as current. Show the data's age if it can be old |
+| 4 | **Blur placeholders** | Reserve the box (`width`/`height` attributes or `aspect-ratio`), fill it with the image's average colour or a tiny blurred preview, and fade the real image in | Do not fade in the LCP image: that delays the largest paint. The space reservation does the real work (0 px shift); the blur is polish |
+| 5 | **Debounce and cancel old requests** | About 150-300 ms of debounce on search. Abort the previous request (`AbortController`), and ignore any answer that is not the latest | Without the "latest only" check, a slow old answer can overwrite a newer one. For filtering a local list, skip the debounce: just filter |
+| 6 | **Virtualise long lists** | Render only the visible rows plus a few extra; a 10,000-row list keeps about a dozen in the DOM | It breaks find-in-page, printing and some screen-reader navigation. Use it from a few hundred complex rows up. Try `content-visibility: auto` first. Details in `list-and-queue-design` |
+| 7 | **Modern formats, right-sized files** | `<picture>` with AVIF and WebP, `srcset` plus `sizes`, `width`/`height` attributes, `loading="lazy"` below the fold, `fetchpriority="high"` on the hero | Measured here on one product cut-out: a 1792 px JPEG was 368 KB, an 800 px AVIF 12 KB (31× smaller). **Correction:** the reel's "4.2 MB → 90 KB" is its own example, not a rule; detailed photos compress less |
+| 8 | **Prefetch on intent** | On hover (after about 80 ms, so passing over does not count), focus or `touchstart`, fetch the next screen's data or route. In Chromium, Speculation Rules with `eagerness: "moderate"` do this for whole pages | Never prefetch a URL with side effects (log out, mark as read, a GET that writes). Skip it on Save-Data and slow connections. Keep prefetches out of page-view analytics |
+| 9 | **Preload fonts, match the fallback** | Preload only the one or two fonts used above the fold: `<link rel="preload" as="font" type="font/woff2" crossorigin>`, where `crossorigin` is required even for your own domain. Give the fallback `@font-face` a `size-adjust` (plus `ascent-override` and `descent-override`) so the swap does not move text | The size-adjust value depends on the font pair: it was 86.1% for the demo's stand-in pair, and the reel shows 107% for its own. Compute it per pair. Details in `typography-system/references/webfont-loading.md` |
+| 10 | **Pointerdown** | Start work on `pointerdown`: the pressed look, a prefetch, a preconnect | **Correction:** the reel says to act on pointerdown instead of click. Committing on the down event breaks scroll gestures (a scroll that starts on a button fires it) and cancellation by sliding off. It also misses keyboard and assistive-technology activation, which send no pointer events. WCAG 2.5.2 (Pointer Cancellation) requires a way to abort. Warm up on down, commit on click |
+
+**Also corrected: "Spinner feels slow, skeleton feels instant."** The comparative evidence is mixed (see "Skeletons" above). What holds is the layout argument: a matching skeleton keeps the page still, and the demo measures that.
+
 ## What to measure
 
 - **Interaction latency, not just page load.** Instrument the actions people repeat most: the search

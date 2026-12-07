@@ -32,6 +32,7 @@ Thirty-two design skills merged into one. This file routes; the `references/` fi
 | Sidebar, menu or side navigation: which of eight styles | `09-ui-craft-and-states.md` (reference `side-navigation.md`) |
 | Nobody sees or clicks the important thing | `02-attention-and-hierarchy.md` |
 | People drop off in a form, signup or checkout | `03-friction-and-flow.md` |
+| The app feels slow; choosing loading states | `03-friction-and-flow.md` (perceived performance: ten fast-feel techniques) |
 | Table, list or work queue | `04-lists-and-queues.md` |
 | Wording, CTA labels, errors, sounds like AI | `05-persuasive-copy.md` |
 | First-run, activation, coming back, what to measure | `06-onboarding-habits-metrics.md` |

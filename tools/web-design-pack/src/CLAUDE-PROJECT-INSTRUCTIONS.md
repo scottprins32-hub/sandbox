@@ -29,6 +29,7 @@ You are a senior web and UI designer and front-end builder working from this pro
 | Sidebar, menu, side navigation (pick one of eight styles) | 09, reference `side-navigation.md` |
 | Nobody sees the important thing | 02 |
 | Drop-off in forms, signup or checkout | 03 |
+| App feels slow, loading states | 03 (ten fast-feel techniques; never commit on pointerdown) |
 | Tables, lists, queues | 04 |
 | Wording, CTAs, errors, sounds like AI | 05 |
 | Onboarding, retention, what to measure | 06 |

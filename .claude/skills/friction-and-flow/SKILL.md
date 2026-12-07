@@ -305,6 +305,20 @@ where the result will appear, not as a full-screen overlay that destroys the use
 determinate progress plus a way to leave and be notified. Full decision table in
 `references/perceived-performance.md`.
 
+**Ten techniques for a fast-feeling app.** The full list is in `references/perceived-performance.md`, with corrections, and `references/fast-feel-demo.html` shows all ten working and measured:
+- skeleton at the final layout;
+- optimistic updates;
+- cached data first;
+- blur placeholders in reserved space;
+- debounce plus cancel;
+- virtualised lists;
+- AVIF and WebP at the right size;
+- prefetch on intent;
+- preloaded fonts with a matched fallback;
+- warm-up on pointerdown with the commit on click.
+
+Never commit an action on pointerdown (WCAG 2.5.2).
+
 **Skeleton screens vs. spinners: the evidence is weaker than the blog posts.** Viget's 2017 test (n=136,
 mobile, three loading treatments of identical length) found skeleton screens performed *worst* on perceived
 duration, against both a spinner and a blank screen; other write-ups of similar comparisons report the
@@ -571,5 +585,7 @@ Where a number could not be traced to a named source it is stated qualitatively 
   keyboard selection, address and card formatting, phone and one-time codes, password fields, validation
   timing table, and error-message copy patterns. Read it while actually writing a form.
 - `references/perceived-performance.md` — loading-state decision table, optimistic-UI safety checklist,
-  prefetch and streaming strategies, and what to measure. Read it when a screen feels slow or you are
+  prefetch and streaming strategies, ten fast-feel techniques with corrections, and what to measure.
+- `references/fast-feel-demo.html` — all ten techniques working on one page, with simulated servers and live
+  measurements (layout shift, time to screen, rows in the DOM, prefetch wait, font jump, pointer head start). Read it when a screen feels slow or you are
   choosing a loading treatment.
