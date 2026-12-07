@@ -20,7 +20,7 @@ GROUPS = [
     ("13-depth-and-overlays.md", "Depth, elevation and overlays", ["depth-and-overlays"]),
     ("14-print-and-physical.md", "Print and physical artefacts", ["print-and-physical-artefacts"]),
     ("15-review-and-audit.md", "Launch check, design review loop and frontend audit", ["site-launch-check", "web-design-review-loop", "impeccable-frontend-audit"]),
-    ("16-site-templates.md", "Site templates: point-cloud editorial site and portfolio hero patterns", ["point-cloud-editorial-site", "portfolio-hero-patterns"]),
+    ("16-site-templates.md", "Site templates: point-cloud editorial site, scroll-told product story and portfolio hero patterns", ["point-cloud-editorial-site", "scroll-product-story", "portfolio-hero-patterns"]),
     ("17-components-systems-tools.md", "Component sources, design systems and design tools", ["ui-component-sources", "astryx-design-system", "power-design-skill", "diagram-design-skill", "gltf-web-asset-pipeline"]),
 ]
 NOTE = ("> Part of the `web-design-system` pack. A skill mentioned by name in backticks (for example `typography-system`) "
@@ -68,9 +68,10 @@ for fname, title, skills in GROUPS:
 # scripts and templates
 SCRIPTS = {"check_site.cjs": "point-cloud-editorial-site/scripts/check_site.cjs", "check_hero.cjs": "portfolio-hero-patterns/scripts/check_hero.cjs",
            "shoot.mjs": "web-design-review-loop/scripts/shoot.mjs", "measure_proportions.py": "color-proportion-60-30-10/scripts/measure_proportions.py",
-           "glb_inspect.py": "gltf-web-asset-pipeline/scripts/glb_inspect.py", "palette_check.py": "golden-palettes/scripts/palette_check.py", "launch_check.cjs": "site-launch-check/scripts/launch_check.cjs"}
+           "glb_inspect.py": "gltf-web-asset-pipeline/scripts/glb_inspect.py", "palette_check.py": "golden-palettes/scripts/palette_check.py", "launch_check.cjs": "site-launch-check/scripts/launch_check.cjs", "check_story.cjs": "scroll-product-story/scripts/check_story.cjs"}
 for dst, src in SCRIPTS.items(): shutil.copy(os.path.join(SK, src), os.path.join(pack, "scripts", dst))
 shutil.copytree(os.path.join(SK, "point-cloud-editorial-site/template"), os.path.join(pack, "templates/point-cloud"))
+shutil.copytree(os.path.join(SK, "scroll-product-story/template"), os.path.join(pack, "templates/scroll-story"))
 shutil.copytree(os.path.join(SK, "portfolio-hero-patterns/templates"), os.path.join(pack, "templates/hero-patterns"))
 os.makedirs(os.path.join(pack, "templates/golden-palettes"))
 for f in ["palettes.json", "preview.html", "report.md"]: shutil.copy(os.path.join(SK, "golden-palettes", f), os.path.join(pack, "templates/golden-palettes", f))

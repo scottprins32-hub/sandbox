@@ -5,7 +5,7 @@ description: One combined web and UI design skill - behavioural UX (attention, f
 
 # Web design system
 
-Thirty-one design skills merged into one. This file routes; the `references/` files hold the detail and the actual values. When a reference mentions another skill by its old name (for example `typography-system`), look it up in the map at the bottom and open that file.
+Thirty-two design skills merged into one. This file routes; the `references/` files hold the detail and the actual values. When a reference mentions another skill by its old name (for example `typography-system`), look it up in the map at the bottom and open that file.
 
 ## How to work
 
@@ -80,8 +80,9 @@ These come from the craft files. The reference files are authoritative; if a num
 ## Templates and checks
 
 - `templates/point-cloud/index.html`: a dark, editorial one-pager whose hero is a flickering point cloud that turns from one object into another on scroll. Edit one `CONFIG` block. Shapes: sphere, ball, ring, block, text, image, skeleton, GLB.
+- `templates/scroll-story/index.html`: a scroll-told product story. The product is the main character and each chapter is one verb of using it (grind, pour, sip): sticky stage, a scene driven by one scroll-progress variable `--p`, ghost word, chapter colours, curved wipes. Swap the drawn placeholder objects for real cut-outs. Check with `check_story.cjs`.
 - `templates/hero-patterns/`: five portfolio first screens (proof-first dashboard, cinematic identity, outcome-led authority, statement-led authority, minimal proof strip) plus a gallery. Every hero must answer *who, what, proof, why scroll* on the first screen.
-- `scripts/`: Node and Python checks (`check_site.cjs`, `check_hero.cjs`, `shoot.mjs`, `measure_proportions.py`, `glb_inspect.py`, `palette_check.py`, `launch_check.cjs`). They need Node with Playwright, or Python with Pillow. If you cannot run them, give the user the command and read their output.
+- `scripts/`: Node and Python checks (`check_site.cjs`, `check_hero.cjs`, `shoot.mjs`, `measure_proportions.py`, `glb_inspect.py`, `palette_check.py`, `launch_check.cjs`, `check_story.cjs`). They need Node with Playwright, or Python with Pillow. If you cannot run them, give the user the command and read their output.
 
 ## Working rules
 
@@ -109,7 +110,7 @@ These come from the craft files. The reference files are authoritative; if a num
 | depth-and-overlays | 13-depth-and-overlays.md |
 | print-and-physical-artefacts | 14-print-and-physical.md |
 | site-launch-check, web-design-review-loop, impeccable-frontend-audit | 15-review-and-audit.md |
-| point-cloud-editorial-site, portfolio-hero-patterns | 16-site-templates.md |
+| point-cloud-editorial-site, scroll-product-story, portfolio-hero-patterns | 16-site-templates.md |
 | ui-component-sources, astryx-design-system, power-design-skill, diagram-design-skill, gltf-web-asset-pipeline | 17-components-systems-tools.md |
 
 Names not in this map (for example `design-motion-principles`, `taste-frontend-design`, `artifact-diagramming`, `dataviz`) were separate tools in the original environment and are not part of this pack; use general knowledge for them.
