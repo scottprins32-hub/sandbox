@@ -1,299 +1,323 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-tone="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Brand: coffee in three steps</title>
 <meta name="description" content="Placeholder scroll-told product story: grind, pour, sip.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/grinder.webp">
 <style>
-  /* ---------- tokens: one scene colour per chapter, darkening with the story ---------- */
+  /* ===== tokens ===== */
   :root{
-    --cream:#F3EBDD; --ink:#1F1612; --roast:#17100D; --brown:#5A3725; --caramel:#C8874F;
-    --muted-light:#6B5A4E; --muted-dark:#C9B7A4;
-    --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --cream:#F1E8DC; --cream-2:#E9DCCB; --ink:#1C1310; --ink-2:#5E4C40;
+    --roast:#120C0A; --brown:#5B3422; --terra:#C4653F; --peach:#E8BE9A; --amber:#D99A5B;
+    --sans:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --serif:"Instrument Serif","Iowan Old Style",Georgia,serif;
+    --e-out:cubic-bezier(.16,1,.3,1);
   }
   *{box-sizing:border-box}
-  html{background:var(--roast)}
-  body{margin:0;font:17px/1.55 var(--sans);color:var(--ink);background:var(--cream)}
-  img,svg{display:block}
+  html{background:var(--roast);-webkit-text-size-adjust:100%}
+  body{margin:0;font:400 17px/1.55 var(--sans);color:var(--ink);background:var(--cream);overflow-x:clip}
+  img{display:block;max-width:none}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .skip{position:fixed;z-index:100;left:16px;top:-60px;padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--cream);text-decoration:none}
+  .skip:focus{top:16px}
 
-  /* ---------- header: one floating bar that reads on every chapter colour ---------- */
-  .top{position:fixed;z-index:50;top:12px;left:50%;translate:-50% 0;width:min(1120px,calc(100% - 24px));
-       display:flex;align-items:center;gap:16px;padding:6px 6px 6px 20px;border-radius:999px;
-       background:rgb(23 16 13/.72);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);color:var(--cream)}
-  .logo{font-weight:800;letter-spacing:.02em;text-decoration:none;color:inherit;margin-right:auto}
-  .top nav{display:flex;gap:4px}
-  .top nav a{color:var(--muted-dark);text-decoration:none;font-size:14px;padding:10px 12px;border-radius:999px}
-  .top nav a:hover{color:var(--cream);background:rgb(255 255 255/.08)}
-  @media (max-width:720px){.top nav{display:none}}
+  /* film grain over everything: what makes flat colour read as photographed light */
+  body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.09;mix-blend-mode:overlay;
+    background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 
-  /* ---------- pill buttons: Ariakit method (spacing-and-layout/references/pill-buttons.md) ---------- */
-  .btn{display:inline-flex;align-items:center;width:max-content;text-decoration:none;font-weight:600;font-size:15px;line-height:1.5;
-       --py:max(.5em,calc((44px - 1lh) / 2));--px:18px;--pill:calc(var(--py) + .5lh);--r:var(--pill);
+  /* ===== header: colour follows the chapter under it ===== */
+  .top{position:fixed;z-index:50;inset:0 0 auto;display:flex;align-items:center;gap:28px;height:76px;padding:0 max(24px,4vw);
+       --fg:var(--ink);--fg2:var(--ink-2);--pill:var(--ink);--pill-fg:var(--cream);color:var(--fg);transition:color .4s}
+  html[data-tone="dark"] .top{--fg:var(--cream);--fg2:#CDB9A6;--pill:var(--cream);--pill-fg:var(--ink)}
+  .logo{font:700 15px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:inherit;text-decoration:none;margin-right:auto}
+  .logo span{font:italic 400 18px/1 var(--serif);letter-spacing:0;text-transform:none;opacity:.7;margin:0 .35em}
+  .top nav{display:flex;gap:28px}
+  .top nav a,.login{color:var(--fg2);text-decoration:none;font-size:14px;transition:color .4s}
+  .top nav a:hover,.login:hover{color:var(--fg)}
+  @media (max-width:820px){.top nav,.login{display:none}.top{height:64px}}
+
+  /* ===== pill buttons: Ariakit method (spacing-and-layout/references/pill-buttons.md) ===== */
+  .btn{display:inline-flex;align-items:center;width:max-content;text-decoration:none;font:600 15px/1.5 var(--sans);letter-spacing:.01em;
+       --py:max(.5em,calc((46px - 1lh) / 2));--px:20px;--pill-r:calc(var(--py) + .5lh);--r:var(--pill-r);
        padding:var(--py) var(--px);gap:max(var(--py),var(--px) - (1lh - 1cap) / 2);border-radius:var(--r);
-       background:var(--ink);color:var(--cream)}
+       background:var(--ink);color:var(--cream);transition:transform .3s var(--e-out),background .3s}
   .btn>:first-child{margin-inline-start:var(--edge)}.btn>:last-child{margin-inline-end:var(--edge)}
-  .btn .icon{width:1lh;height:1lh;display:inline-grid;place-items:center;--edge:calc(var(--py) - var(--px))}
-  .btn .label{--edge:calc(var(--r) * (1 - pi / 4) * var(--r) / var(--pill))}
-  .btn.light{background:var(--cream);color:var(--ink)}
-  :is(.btn,.top a):focus-visible{outline:2px solid var(--caramel);outline-offset:3px}
+  .btn .icon{width:1lh;height:1lh;display:inline-grid;place-items:center;border-radius:50%;background:rgb(255 255 255/.14);--edge:calc(var(--py) - var(--px))}
+  .btn .label{--edge:calc(var(--r) * (1 - pi / 4) * var(--r) / var(--pill-r))}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.light{background:var(--cream);color:var(--ink)} .btn.light .icon{background:rgb(0 0 0/.08)}
+  .top .btn{background:var(--pill);color:var(--pill-fg);font-size:14px;--py:max(.5em,calc((40px - 1lh) / 2));--px:18px}
+  :is(.btn,.top a,.skip):focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 
-  /* ---------- chapters: a tall section with a sticky stage; JS writes --p (0..1) per chapter ---------- */
-  .chapter{--p:1;position:relative;height:300vh}                 /* --p:1 without JS: every scene shows its end state */
-  .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;
-         grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:24px;padding:96px max(24px,calc((100vw - 1120px) / 2)) 48px}
-  .c1{background:var(--cream);color:var(--ink)}
-  .c2{background:var(--roast);color:var(--cream)}
-  .c3{background:var(--brown);color:var(--cream)}
-  .c2 .stage{background:var(--roast)} .c1 .stage{background:var(--cream)} .c3 .stage{background:var(--brown)}
+  /* ===== chapters: tall section + sticky stage; JS writes --p (0..1) per chapter ===== */
+  .chapter{--p:1;position:relative;height:320vh}
+  .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate}
+  .copy{position:absolute;z-index:5;left:max(24px,6vw);bottom:max(48px,11svh);width:min(30rem,40vw)}
+  .num{font:italic 400 clamp(28px,2.6vw,40px)/1 var(--serif);margin:0 0 18px;opacity:.55}
+  .eyebrow{margin:0 0 10px;font:600 12px/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+  .copy h2{margin:0 0 18px;font:800 clamp(64px,8.4vw,138px)/.86 var(--sans);font-stretch:112%;letter-spacing:-.035em;text-transform:uppercase}
+  .copy p.body{margin:0 0 28px;max-width:34ch;font-size:16px;color:var(--ink-2)}
+  .reveal{--k:0;--t:clamp(0, calc((var(--p) - var(--k) * .025) / .09), 1);opacity:var(--t);translate:0 calc((1 - var(--t)) * 28px)}
+  .c1 .reveal{opacity:1;translate:none}                       /* the first screen is never empty */
+  .ghost{position:absolute;z-index:0;left:0;bottom:-.08em;margin:0;white-space:nowrap;pointer-events:none;
+         font:900 clamp(160px,30vw,520px)/.8 var(--sans);font-stretch:118%;letter-spacing:-.06em;text-transform:lowercase}
+  .shadow{position:absolute;z-index:1;left:50%;translate:-50% 0;border-radius:50%;
+          background:radial-gradient(closest-side,rgb(20 10 5/.42),rgb(20 10 5/.18) 55%,transparent);filter:blur(2px)}
+  .scene{position:absolute;z-index:2}
+  .scene img{position:absolute;user-select:none;-webkit-user-drag:none}
+  .kettle,.bean,.splash{height:auto}
+  .wave{position:absolute;left:0;right:0;top:-119px;height:120px;width:100%;z-index:6;pointer-events:none}
 
-  /* curved top edge: the next chapter wipes over the last one */
-  .wave{position:absolute;left:0;right:0;top:-79px;height:80px;width:100%;z-index:3;pointer-events:none}
-  .c2 .wave path{fill:var(--roast)} .c3 .wave path{fill:var(--brown)} .end .wave path{fill:var(--cream)}
+  /* ===== 1 GRIND: cream, warm sun disc, beans fall in, the grinder opens into an exploded view ===== */
+  .c1 .stage{background:radial-gradient(70% 80% at 72% 40%,#F7F0E6 0%,var(--cream) 45%,var(--cream-2) 100%)}
+  .c1 .ghost{color:#E2D2BF;translate:calc(14vw - var(--p) * 30vw) 0}
+  .c1 .scene{--u:min(78svh,52vw);--w:calc(var(--u) * .471);right:max(6vw,calc(50vw - var(--w) * 1.3));bottom:6svh;width:var(--w);height:var(--u)}
+  .sun{position:absolute;z-index:1;border-radius:50%;pointer-events:none}
+  .sun.a{width:calc(var(--u) * .62);aspect-ratio:1;left:calc(var(--w) * .55);top:calc(var(--u) * -.06);background:radial-gradient(circle at 35% 35%,#D9825A,var(--terra) 60%,#A9502F);
+         translate:0 calc(var(--p) * var(--u) * -.12)}
+  .sun.b{width:calc(var(--u) * .72);aspect-ratio:1;left:calc(var(--w) * -.55);top:calc(var(--u) * .34);background:radial-gradient(circle at 40% 35%,#F3D4B8,var(--peach) 65%);
+         translate:0 calc(var(--p) * var(--u) * .08)}
+  .c1 .shadow{bottom:calc(6svh - var(--u) * .03);width:calc(var(--w) * 1.25);height:calc(var(--u) * .07)}
+  .grinder,.exploded{top:0;height:var(--u);z-index:3;transform-origin:50% 62%;
+       --x:clamp(0, calc((var(--p) - .5) / .3), 1);--xe:calc(1 - (1 - var(--x)) * (1 - var(--x)) * (1 - var(--x)));--f:clamp(0, calc((var(--p) - .5) / .08), 1)}
+  .grinder{left:0;width:var(--w);opacity:calc(1 - var(--f));scale:calc(1 - var(--f) * .12);filter:blur(calc(var(--f) * 8px))}
+  .exploded{left:50%;width:calc(var(--u) * .249);translate:-50% 0;opacity:var(--f);scale:1 calc(.62 + var(--xe) * .38);transform-origin:50% 66%;filter:blur(calc((1 - var(--f)) * 6px))}
+  .bean{z-index:4;left:calc(var(--w) * .53 + var(--x) * var(--u));top:calc(var(--u) * .04);width:calc(var(--s) * var(--u));
+        --t:clamp(0, calc((var(--p) - var(--d)) / .26), 1);--e:calc(var(--t) * (.5 + .5 * var(--t)));
+        translate:-50% calc((1 - var(--e)) * var(--u) * -.34);rotate:calc((1 - var(--t)) * var(--r));
+        opacity:calc(1 - clamp(0, (var(--t) - .82) * 6, 1));filter:drop-shadow(0 10px 14px rgb(40 20 10/.28))}
 
-  /* giant ghost word behind the product, drifting with scroll */
-  .ghost{position:absolute;left:0;bottom:4vh;z-index:0;margin:0;white-space:nowrap;pointer-events:none;
-         font:italic 400 clamp(120px,26vw,400px)/.8 var(--serif);letter-spacing:-.04em;opacity:.09;
-         translate:calc(8vw - var(--p) * 22vw) 0}
+  /* ===== 2 POUR: dark room, warm spotlight; the kettle tilts in around its own spout tip ===== */
+  .c2{color:var(--cream)}
+  .c2 .stage{background:radial-gradient(55% 70% at 66% 52%,#4B2C1C 0%,#24160F 48%,var(--roast) 100%)}
+  .c2 .copy p.body{color:#CDB9A6}
+  .c2 .ghost{color:#22160F;translate:calc(10vw - var(--p) * 26vw) 0}
+  .c2 .scene{--u:min(56svh,36vw);--w:calc(var(--u) * .7145);right:max(10vw,calc(46vw - var(--w) * 1.25));bottom:7svh;width:var(--w);height:var(--u)}
+  .c2 .shadow{bottom:calc(7svh - var(--u) * .035);width:calc(var(--w) * 1.15);height:calc(var(--u) * .08);background:radial-gradient(closest-side,rgb(0 0 0/.7),transparent)}
+  .pourover{inset:0;width:100%;height:100%;z-index:2;scale:calc(1 + var(--p) * .04);transform-origin:50% 100%}
+  .glow{position:absolute;z-index:1;left:50%;top:40%;width:calc(var(--u) * 1.3);aspect-ratio:1;translate:-50% -50%;border-radius:50%;
+        background:radial-gradient(closest-side,rgb(217 154 91/.28),transparent);opacity:calc(.4 + var(--p) * .6)}
+  /* spout tip sits at 0% 51.16% of kettle.webp; it is pinned above the filter centre (44% of the pour-over's width) */
+  .kettle{z-index:3;width:calc(var(--u) * .74);left:calc(var(--w) * .44);top:calc(var(--u) * (-.2 - .74 * .62 * .5116));
+          transform-origin:0 51.16%;
+          --in:clamp(0, calc(var(--p) / .16), 1);--ie:calc(1 - (1 - var(--in)) * (1 - var(--in)) * (1 - var(--in)));
+          --tilt:clamp(0, calc((var(--p) - .1) / .18), 1);
+          translate:calc((1 - var(--ie)) * var(--u) * .35) calc((1 - var(--ie)) * var(--u) * -.25);
+          rotate:calc(var(--tilt) * -27deg);opacity:var(--ie);filter:drop-shadow(0 24px 30px rgb(0 0 0/.5))}
+  .stream{z-index:2;position:absolute;left:calc(var(--w) * .44 - 1.5px);top:calc(var(--u) * -.2);width:3px;height:calc(var(--u) * .26);border-radius:2px;
+          background:linear-gradient(#F4F1EA,rgb(238 220 196/.85) 70%,rgb(210 170 120/.4));filter:blur(.3px);transform-origin:top;
+          scale:1 clamp(0, calc((var(--p) - .27) / .06), 1);opacity:clamp(0, calc((.94 - var(--p)) * 25), 1)}
+  .steam{position:absolute;z-index:3;left:calc(var(--w) * .44);top:calc(var(--u) * -.02);width:calc(var(--u) * .3);height:calc(var(--u) * .4);translate:-50% -100%;
+         opacity:clamp(0, calc((var(--p) - .34) / .12), 1);pointer-events:none}
+  .steam i{position:absolute;bottom:0;left:50%;width:34%;height:100%;border-radius:50%;
+           background:radial-gradient(closest-side,rgb(255 248 238/.22),transparent);filter:blur(10px);animation:rise 4.5s ease-in-out infinite}
+  .steam i:nth-child(2){left:30%;animation-delay:-1.5s}.steam i:nth-child(3){left:62%;animation-delay:-3s}
+  @keyframes rise{0%{translate:-50% 20%;scale:.6 .5;opacity:0}35%{opacity:1}100%{translate:-50% -45%;scale:1.2 1;opacity:0}}
 
-  /* copy column */
-  .copy{position:relative;z-index:2;max-width:30rem;
-        --in:clamp(0, calc(var(--p) * 8), 1);opacity:var(--in);translate:0 calc((1 - var(--in)) * 24px)}
-  .num{font:400 clamp(44px,6vw,72px)/1 var(--serif);opacity:.35;margin:0 0 8px}
-  .eyebrow{margin:0 0 6px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
-  .copy h2{margin:0 0 16px;font-size:clamp(48px,7.2vw,104px);line-height:.92;font-weight:850;letter-spacing:-.035em;text-transform:uppercase}
-  .copy p.body{margin:0 0 24px;color:var(--muted-light)}
-  .c2 .copy p.body,.c3 .copy p.body{color:var(--muted-dark)}
-  .c3 .copy p.body{color:#E6D6C4}
+  /* ===== 3 SIP: coffee brown, a splash sweeps in, the cup arrives, detail cards fly in ===== */
+  .c3{color:var(--cream)}
+  .c3 .stage{background:radial-gradient(60% 55% at 50% 62%,#8A5534 0%,var(--brown) 50%,#32190F 100%)}
+  .c3 .ghost{color:#653A24;translate:calc(16vw - var(--p) * 26vw) 0}
+  .c3 .copy{left:50%;bottom:auto;top:max(84px,13svh);translate:-50% 0;width:min(36rem,90vw);text-align:center}
+  .c3 .copy h2{font:400 clamp(96px,12vw,210px)/.8 var(--serif);letter-spacing:-.02em;text-transform:none;margin:0}
+  .c3 .eyebrow{margin-bottom:4px}
+  .c3 .foot{position:absolute;z-index:5;left:50%;bottom:max(28px,5svh);translate:-50% 0;display:flex;align-items:center;gap:24px;width:max-content;max-width:90vw}
+  .c3 .foot p{margin:0;max-width:30ch;font-size:15px;color:#E4D3C2;text-align:right}
+  .splash{position:absolute;z-index:1;left:-10vw;top:6svh;width:min(980px,62vw);
+          --t:clamp(0, calc(var(--p) / .38), 1);--e:calc(1 - (1 - var(--t)) * (1 - var(--t)) * (1 - var(--t)));
+          translate:calc((1 - var(--e)) * -55vw) calc((1 - var(--e)) * -6svh);rotate:calc((1 - var(--e)) * -14deg);opacity:calc(var(--e) * .95);
+          filter:drop-shadow(0 20px 30px rgb(0 0 0/.35))}
+  .c3 .scene{--u:min(42svh,34vw);--w:calc(var(--u) * .794);left:50%;bottom:max(96px,15svh);width:var(--w);height:var(--u);translate:-50% 0}
+  .c3 .shadow{bottom:calc(max(96px,15svh) - var(--u) * .03);width:calc(var(--w) * 1.05);height:calc(var(--u) * .1);background:radial-gradient(closest-side,rgb(10 4 2/.6),transparent)}
+  .cup{inset:0;width:100%;height:100%;z-index:3;transform-origin:50% 90%;
+       --t:clamp(0, calc((var(--p) - .08) / .32), 1);--e:calc(1 - (1 - var(--t)) * (1 - var(--t)) * (1 - var(--t)));
+       translate:0 calc((1 - var(--e)) * var(--u) * .35);scale:calc(.82 + var(--e) * .18);opacity:var(--e)}
+  .card{position:absolute;z-index:4;width:calc(var(--u) * .46);aspect-ratio:3/4;border-radius:calc(var(--u) * .04);padding:calc(var(--u) * .035);
+        display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 30px 60px rgb(20 8 2/.45),0 2px 0 rgb(255 255 255/.25) inset;
+        --t:clamp(0, calc((var(--p) - var(--d)) / .28), 1);--e:calc(1 - (1 - var(--t)) * (1 - var(--t)) * (1 - var(--t)));opacity:var(--e)}
+  .card b{font:400 calc(var(--u) * .075)/1 var(--serif);letter-spacing:.01em;text-transform:uppercase}
+  .card small{font:500 calc(var(--u) * .03)/1.4 var(--sans);letter-spacing:.02em}
+  .card img{position:static;width:46%;margin:auto;filter:drop-shadow(0 8px 10px rgb(40 20 10/.3))}
+  .card.origin{left:calc(var(--w) * -.86);top:calc(var(--u) * -.02);background:#F4ECE0;color:var(--ink);--d:.32;
+               translate:calc((1 - var(--e)) * -40vw) calc((1 - var(--e)) * 10svh);rotate:calc(-10deg + (1 - var(--e)) * -24deg)}
+  .card.flavour{right:calc(var(--w) * -.86);top:calc(var(--u) * -.14);color:var(--ink);--d:.42;
+               background:linear-gradient(155deg,#F6D7B9 0%,#E2A274 45%,#B5603A 100%);
+               translate:calc((1 - var(--e)) * 40vw) calc((1 - var(--e)) * 10svh);rotate:calc(9deg + (1 - var(--e)) * 24deg)}
+  .notes{display:flex;flex-wrap:wrap;gap:calc(var(--u) * .012)}
+  .notes span{font:600 calc(var(--u) * .026)/1 var(--sans);padding:calc(var(--u) * .012) calc(var(--u) * .022);border-radius:999px;background:rgb(255 255 255/.45)}
 
-  /* product scene */
-  .object{position:relative;z-index:1;justify-self:center;width:min(100%,520px);aspect-ratio:400/520}
-  .object svg{width:100%;height:100%;overflow:visible}
-  .object svg *{transform-box:fill-box;transform-origin:center}
+  /* ===== closing ===== */
+  .end{position:relative;z-index:2;background:var(--cream);color:var(--ink);padding:96px max(24px,6vw) 120px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:48px}
+  .end .wave path{fill:var(--cream)}
+  .end h2{font:400 clamp(56px,7vw,112px)/.9 var(--serif);letter-spacing:-.02em;margin:0 0 20px}
+  .end p{color:var(--ink-2);margin:0 0 32px;max-width:36ch}
+  .end .bagwrap{position:relative;justify-self:center}
+  .end .bagwrap img{width:min(360px,70vw);height:auto;filter:drop-shadow(0 40px 40px rgb(60 30 10/.25))}
+  .end .bagwrap::before{content:"";position:absolute;z-index:-1;inset:8% -12% 12%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#D9825A,var(--terra))}
+  footer{background:var(--roast);color:#A8937F;font-size:13px;padding:28px max(24px,6vw);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
-  /* -- 1 grind: beans fall into the hopper, the burr turns, grounds pile up -- */
-  .bean{--t:clamp(0, calc((var(--p) - var(--d)) / .3), 1);--e:calc(1 - (1 - var(--t)) * (1 - var(--t)));
-        translate:0 calc((1 - var(--e)) * -560px);rotate:calc((1 - var(--e)) * var(--r))}
-  .dial{rotate:calc(var(--p) * 900deg)}
-  .grounds{transform-origin:bottom center;scale:1 clamp(0, calc((var(--p) - .55) / .4), 1)}
-  .fall{transform-origin:top center;scale:1 clamp(0, calc((var(--p) - .5) * 12), 1);opacity:calc(clamp(0, (.97 - var(--p)) * 20, 1))}
-
-  /* -- 2 pour: kettle tilts in, stream, bloom, the carafe fills -- */
-  .object svg .kettle{transform-box:view-box;transform-origin:199px 52px;
-          translate:calc((1 - clamp(0, var(--p) / .2, 1)) * 160px) calc((1 - clamp(0, var(--p) / .2, 1)) * -40px);
-          rotate:calc(clamp(0, (var(--p) - .1) / .15, 1) * -24deg)}
-  .stream{transform-origin:top center;scale:1 clamp(0, calc((var(--p) - .24) / .06), 1);opacity:clamp(0, calc((.94 - var(--p)) * 20), 1)}
-  .bloom{opacity:clamp(0, calc((var(--p) - .28) / .1), 1)}
-  .drip{opacity:clamp(0, calc((var(--p) - .32) * 30), 1)}
-  .coffee{translate:0 calc((1 - clamp(0, (var(--p) - .32) / .6, 1)) * 150px)}
-
-  /* -- 3 sip: the cup arrives, two detail cards fly in -- */
-  .cup{--t:clamp(0, calc(var(--p) / .35), 1);translate:0 calc((1 - var(--t)) * 60px);scale:calc(.86 + var(--t) * .14);opacity:var(--t)}
-  .card{position:absolute;z-index:2;width:clamp(120px,32%,168px);aspect-ratio:3/4;border-radius:14px;padding:14px;
-        display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 18px 40px rgb(0 0 0/.35);
-        --t:clamp(0, calc((var(--p) - var(--d)) / .3), 1);--e:calc(1 - (1 - var(--t)) * (1 - var(--t)));opacity:var(--e)}
-  .card b{font:400 clamp(20px,2.4vw,28px)/1 var(--serif);letter-spacing:.02em;text-transform:uppercase}
-  .card small{font-size:12px;line-height:1.4}
-  .card.origin{left:-4%;top:14%;background:var(--cream);color:var(--ink);--d:.3;
-        translate:calc((1 - var(--e)) * -60vw) 0;rotate:calc(-9deg + (1 - var(--e)) * -20deg)}
-  .card.flavour{right:-4%;top:4%;background:linear-gradient(160deg,#F0C9A6,#B8653C);color:var(--ink);--d:.42;
-        translate:calc((1 - var(--e)) * 60vw) 0;rotate:calc(8deg + (1 - var(--e)) * 20deg)}
-
-  /* steam drifts on a timer, not on scroll */
-  .steam path{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round;opacity:.35;animation:steam 3.2s ease-in-out infinite}
-  .steam path:nth-child(2){animation-delay:-1.1s}.steam path:nth-child(3){animation-delay:-2.2s}
-  @keyframes steam{0%{translate:0 10px;opacity:0}40%{opacity:.4}100%{translate:0 -30px;opacity:0}}
-
-  /* closing section */
-  .end{position:relative;background:var(--cream);color:var(--ink);padding:120px max(24px,calc((100vw - 1120px) / 2)) 96px;text-align:center}
-  .end h2{font:400 clamp(40px,6vw,80px)/1 var(--serif);margin:0 0 16px;letter-spacing:-.02em}
-  .end p{color:var(--muted-light);margin:0 auto 28px;max-width:34rem}
-  .end .btn{margin-inline:auto}
-  footer{background:var(--roast);color:var(--muted-dark);font-size:14px;padding:28px 24px;text-align:center}
-
-  /* phone: copy above, product below, shorter chapters */
-  @media (max-width:760px){
-    .chapter{height:240vh}
-    .stage{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);align-items:start;padding:84px 20px 16px;gap:8px}
-    .copy h2{font-size:clamp(44px,14vw,64px);margin-bottom:10px}
-    .copy p.body{margin-bottom:16px;font-size:16px}
-    .num{font-size:40px;margin-bottom:4px}
-    .object{height:100%;width:auto;max-width:100%;align-self:stretch;justify-self:center}
-    .ghost{bottom:2vh}
-    .card{width:30%;padding:10px}.card b{font-size:16px}.card.origin{left:4%}.card.flavour{right:7%}
+  /* ===== phone: product above, copy below ===== */
+  @media (max-width:820px){
+    .chapter{height:260vh}
+    .copy{left:20px;right:20px;width:auto;bottom:28px}
+    .copy h2{font-size:clamp(52px,16vw,72px);margin-bottom:12px}
+    .copy p.body{font-size:15px;margin-bottom:18px}
+    .num{margin-bottom:10px;font-size:26px}
+    .ghost{font-size:44vw}
+    .c1 .scene{--u:min(50svh,92vw);right:auto;left:50%;translate:-50% 0;bottom:auto;top:84px}
+    .c1 .shadow{display:none}
+    .c2 .scene{--u:min(34svh,66vw);right:auto;left:14%;bottom:auto;top:calc(64px + 20svh)}
+    .c2 .shadow{display:none}
+    .c3 .copy{top:76px}
+    .c3 .scene{--u:min(32svh,60vw);bottom:150px}
+    .c3 .shadow{display:none}
+    .c3 .foot{flex-direction:column;gap:14px;bottom:24px}
+    .c3 .foot p{text-align:center;font-size:14px}
+    .splash{width:140vw;left:-30vw;top:10svh}
+    .card.origin{left:calc(var(--w) * -.42)}.card.flavour{right:calc(var(--w) * -.42)}
+    .end{grid-template-columns:1fr;text-align:center;padding-top:72px}.end p{margin-inline:auto}.end .btn{margin-inline:auto}
   }
-  @media (max-height:640px) and (max-width:760px){.copy p.body{display:none}}
+  @media (max-width:820px) and (max-height:700px){.copy p.body{display:none}}
 
-  /* reduced motion: no scrubbing, no steam; every scene shows its finished state */
+  /* ===== reduced motion: no scrubbing, every scene in its finished state ===== */
   @media (prefers-reduced-motion:reduce){
-    .chapter{height:auto}.stage{position:relative;height:auto;min-height:100svh}
-    .steam path{animation:none;opacity:.3}
+    .chapter{height:auto}.stage{position:relative}
+    .steam i{animation:none;opacity:.6}
+    .btn{transition:none}
   }
 </style>
 </head>
 <body>
+<a class="skip" href="#order">Skip to the shop</a>
 <header class="top">
-  <a class="logo" href="#top">Brand</a>
+  <a class="logo" href="#top">Brand<span>/</span>Brew</a>
   <nav aria-label="Main"><a href="#grind">Grind</a><a href="#pour">Pour</a><a href="#sip">Sip</a><a href="#order">Shop</a></nav>
-  <a class="btn light" href="#order"><span class="label">Order</span></a>
+  <a class="login" href="#">Log in</a>
+  <a class="btn" href="#order"><span class="label">Order</span></a>
 </header>
 
 <main id="top">
   <!-- 1 GRIND -->
   <section class="chapter c1" id="grind" aria-labelledby="h-grind">
     <div class="stage">
-      <p class="ghost" aria-hidden="true">grind</p>
-      <div class="copy">
-        <h1 class="eyebrow">Coffee in three steps</h1>
-        <p class="num" aria-hidden="true">01</p>
-        <h2 id="h-grind">Grind</h2>
-        <p class="body">Whole beans, burr-ground seconds before they meet water. Coarse for pour-over, fine for espresso.</p>
-        <a class="btn" href="#order"><span class="label">Shop grinders</span><span class="icon" aria-hidden="true">→</span></a>
+      <p class="ghost" aria-hidden="true">espresso</p>
+      <div class="scene" aria-hidden="true">
+        <span class="sun a"></span><span class="sun b"></span>
+        <img class="grinder" src="assets/grinder.webp" alt="" width="518" height="1100" fetchpriority="high">
+        <img class="exploded" src="assets/grinder-exploded.webp" alt="" width="274" height="1100">
+        <img class="bean" src="assets/bean-front.webp" alt="" style="--x:-.05;--s:.075;--d:-0.22;--r:220deg">
+        <img class="bean" src="assets/bean-back.webp"  alt="" style="--x:.06;--s:.065;--d:-0.14;--r:-180deg">
+        <img class="bean" src="assets/bean-front.webp" alt="" style="--x:.01;--s:.085;--d:-0.06;--r:260deg">
+        <img class="bean" src="assets/bean-back.webp"  alt="" style="--x:-.08;--s:.06;--d:0.02;--r:-240deg">
+        <img class="bean" src="assets/bean-front.webp" alt="" style="--x:.09;--s:.07;--d:0.1;--r:200deg">
+        <img class="bean" src="assets/bean-back.webp"  alt="" style="--x:-.02;--s:.08;--d:0.18;--r:-300deg">
+        <img class="bean" src="assets/bean-front.webp" alt="" style="--x:.04;--s:.06;--d:0.26;--r:280deg">
       </div>
-      <div class="object" aria-hidden="true">
-        <svg viewBox="0 0 400 520">
-          <defs>
-            <linearGradient id="g-body" x1="0" x2="1"><stop offset="0" stop-color="#2B1F1A"/><stop offset=".5" stop-color="#3A2B24"/><stop offset="1" stop-color="#1C1411"/></linearGradient>
-            <linearGradient id="g-glass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".6" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient>
-            <symbol id="bean" viewBox="-12 -16 24 32"><ellipse rx="11" ry="15" fill="#4A2A1A"/><ellipse rx="11" ry="15" fill="url(#g-bean)"/><path d="M0 -13 C-5 -4 5 4 0 13" stroke="#2A160C" stroke-width="2.2" fill="none" stroke-linecap="round"/></symbol>
-            <radialGradient id="g-bean" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8A5638" stop-opacity=".9"/><stop offset="1" stop-color="#3A1F12" stop-opacity="0"/></radialGradient>
-          </defs>
-          <ellipse cx="200" cy="492" rx="130" ry="14" fill="#000" opacity=".12"/>
-          <!-- beans: --d stagger, --r spin while falling -->
-          <use href="#bean" class="bean" x="156" y="168" width="24" height="32" style="--d:.02;--r:220deg"/>
-          <use href="#bean" class="bean" x="188" y="176" width="24" height="32" style="--d:.06;--r:-160deg"/>
-          <use href="#bean" class="bean" x="220" y="166" width="24" height="32" style="--d:.1;--r:260deg"/>
-          <use href="#bean" class="bean" x="170" y="140" width="24" height="32" style="--d:.14;--r:-240deg"/>
-          <use href="#bean" class="bean" x="204" y="136" width="24" height="32" style="--d:.18;--r:180deg"/>
-          <use href="#bean" class="bean" x="236" y="140" width="24" height="32" style="--d:.22;--r:-200deg"/>
-          <use href="#bean" class="bean" x="150" y="112" width="24" height="32" style="--d:.26;--r:300deg"/>
-          <use href="#bean" class="bean" x="186" y="106" width="24" height="32" style="--d:.3;--r:-280deg"/>
-          <use href="#bean" class="bean" x="222" y="110" width="24" height="32" style="--d:.34;--r:240deg"/>
-          <!-- hopper -->
-          <path d="M126 96 H274 L252 214 H148 Z" fill="url(#g-glass)" stroke="#2B1F1A" stroke-width="3" stroke-linejoin="round"/>
-          <rect x="120" y="86" width="160" height="14" rx="7" fill="#2B1F1A"/>
-          <!-- body -->
-          <rect x="146" y="212" width="108" height="168" rx="22" fill="url(#g-body)"/>
-          <g class="dial"><circle cx="200" cy="270" r="26" fill="#4A372E"/><circle cx="200" cy="270" r="26" fill="none" stroke="#B08C70" stroke-width="2" stroke-dasharray="3 6"/><rect x="197" y="248" width="6" height="16" rx="3" fill="#E8D6C2"/></g>
-          <rect x="184" y="378" width="32" height="20" rx="4" fill="#2B1F1A"/>
-          <rect class="fall" x="196" y="398" width="8" height="46" rx="4" fill="#6B3F27"/>
-          <!-- dosing cup and grounds -->
-          <path d="M156 418 H244 L236 482 Q234 490 226 490 H174 Q166 490 164 482 Z" fill="#F8F2E8" stroke="#2B1F1A" stroke-width="3" stroke-linejoin="round"/>
-          <path class="grounds" d="M164 446 Q200 404 236 446 Z" fill="#6B3F27"/>
-          <rect x="110" y="488" width="180" height="12" rx="6" fill="#2B1F1A"/>
-        </svg>
+      <span class="shadow" aria-hidden="true"></span>
+      <div class="copy">
+        <p class="num reveal" aria-hidden="true">01</p>
+        <h1 class="eyebrow reveal">Specialty coffee, in three steps</h1>
+        <h2 id="h-grind" class="reveal">Grind</h2>
+        <p class="body reveal">Whole beans, burr-ground seconds before they meet water. Coarse for pour-over, fine for espresso.</p>
+        <a class="btn reveal" href="#order"><span class="label">Shop grinders</span><span class="icon" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
 
   <!-- 2 POUR -->
-  <section class="chapter c2" id="pour" aria-labelledby="h-pour">
-    <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80 C360 0 1080 0 1440 80 Z"/></svg>
+  <section class="chapter c2" id="pour" aria-labelledby="h-pour" data-tone="dark">
+    <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 C320 10 1120 10 1440 120 Z" fill="#120C0A"/></svg>
     <div class="stage">
-      <p class="ghost" aria-hidden="true">pour</p>
-      <div class="copy">
-        <p class="num" aria-hidden="true">02</p>
-        <p class="eyebrow">Step two</p>
-        <h2 id="h-pour">Pour</h2>
-        <p class="body">Bloom for thirty seconds, then pour in slow circles. Hot, not boiling; patient, not rushed.</p>
-        <a class="btn light" href="#order"><span class="label">Read the brew guide</span><span class="icon" aria-hidden="true">→</span></a>
+      <p class="ghost" aria-hidden="true">bloom</p>
+      <div class="scene" aria-hidden="true">
+        <span class="glow"></span>
+        <img class="pourover" src="assets/pour-over.webp" alt="" width="786" height="1100" loading="lazy">
+        <span class="stream"></span>
+        <img class="kettle" src="assets/kettle.webp" alt="" width="1000" height="620" loading="lazy">
+        <span class="steam"><i></i><i></i><i></i></span>
       </div>
-      <div class="object" aria-hidden="true">
-        <svg viewBox="0 0 400 520">
-          <defs>
-            <clipPath id="clip-carafe"><path d="M146 322 Q128 352 128 398 Q128 478 200 478 Q272 478 272 398 Q272 352 254 322 Z"/></clipPath>
-            <linearGradient id="g-coffee" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A4529"/><stop offset=".12" stop-color="#4B2817"/><stop offset="1" stop-color="#2A150B"/></linearGradient>
-          </defs>
-          <ellipse cx="200" cy="496" rx="120" ry="12" fill="#000" opacity=".4"/>
-          <!-- kettle: rotates around its spout tip, so the stream never jumps -->
-          <g class="kettle">
-            <path d="M262 92 Q262 50 312 50 H330 Q380 50 380 92 V140 Q380 152 368 152 H274 Q262 152 262 140 Z" fill="#4A403B"/>
-            <rect x="300" y="38" width="42" height="14" rx="7" fill="#4A403B"/><rect x="314" y="28" width="14" height="12" rx="4" fill="#6A5F59"/>
-            <path d="M380 72 Q414 72 414 104 Q414 134 380 134" stroke="#4A403B" stroke-width="11" fill="none" stroke-linecap="round"/>
-            <path d="M262 126 Q226 126 214 86 Q208 60 199 52" stroke="#4A403B" stroke-width="8" fill="none" stroke-linecap="round"/>
-            <path d="M270 96 Q270 70 296 64" stroke="#fff" stroke-opacity=".14" stroke-width="5" fill="none" stroke-linecap="round"/>
-          </g>
-          <rect class="stream" x="197.5" y="54" width="3" height="166" rx="1.5" fill="#D9EAF2" opacity=".85"/>
-          <!-- dripper -->
-          <path d="M114 206 H286 L230 304 H170 Z" fill="#EDE2D3"/>
-          <path d="M138 214 L176 300 M262 214 L224 300 M200 214 V300" stroke="#CDBBA6" stroke-width="2"/>
-          <ellipse class="bloom" cx="200" cy="216" rx="76" ry="9" fill="#5A321E"/>
-          <rect x="108" y="200" width="184" height="10" rx="5" fill="#D8C8B4"/>
-          <!-- carafe: drip behind the coffee, coffee clipped to the glass -->
-          <rect class="drip" x="198.5" y="304" width="3" height="170" fill="#6B3F27"/>
-          <g clip-path="url(#clip-carafe)"><rect class="coffee" x="120" y="330" width="160" height="160" fill="url(#g-coffee)"/></g>
-          <path d="M146 322 Q128 352 128 398 Q128 478 200 478 Q272 478 272 398 Q272 352 254 322 Z" fill="#fff" fill-opacity=".06" stroke="#fff" stroke-opacity=".55" stroke-width="3"/>
-          <rect x="170" y="300" width="60" height="24" rx="6" fill="#fff" fill-opacity=".08" stroke="#fff" stroke-opacity=".45" stroke-width="2"/>
-          <path d="M150 360 Q144 400 156 440" stroke="#fff" stroke-opacity=".25" stroke-width="5" fill="none" stroke-linecap="round"/>
-          <g class="steam bloom" style="color:#fff"><path d="M180 196 q-10 -18 0 -34"/><path d="M200 192 q10 -18 0 -36"/><path d="M220 196 q-10 -18 0 -34"/></g>
-        </svg>
+      <span class="shadow" aria-hidden="true"></span>
+      <div class="copy">
+        <p class="num reveal" style="--k:0" aria-hidden="true">02</p>
+        <p class="eyebrow reveal" style="--k:1">Step two</p>
+        <h2 id="h-pour" class="reveal" style="--k:2">Pour</h2>
+        <p class="body reveal" style="--k:3">Bloom for thirty seconds, then pour in slow circles. Hot, not boiling; patient, not rushed.</p>
+        <a class="btn light reveal" style="--k:4" href="#order"><span class="label">Read the brew guide</span><span class="icon" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
 
   <!-- 3 SIP -->
-  <section class="chapter c3" id="sip" aria-labelledby="h-sip">
-    <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80 C480 10 960 10 1440 80 Z"/></svg>
+  <section class="chapter c3" id="sip" aria-labelledby="h-sip" data-tone="dark">
+    <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 C420 0 1020 40 1440 120 Z" fill="#5B3422"/></svg>
     <div class="stage">
-      <p class="ghost" aria-hidden="true">sip</p>
+      <p class="ghost" aria-hidden="true">ritual</p>
+      <img class="splash" src="assets/splash.webp" alt="" width="1600" height="910" loading="lazy" aria-hidden="true">
       <div class="copy">
-        <p class="num" aria-hidden="true">03</p>
-        <p class="eyebrow">Step three</p>
-        <h2 id="h-sip">Sip</h2>
-        <p class="body">Single origin, roasted to order and at your door within two days of roasting.</p>
-        <a class="btn light" href="#order"><span class="label">Order a bag</span><span class="icon" aria-hidden="true">→</span></a>
+        <p class="eyebrow reveal" style="--k:0">Step three · single origin</p>
+        <h2 id="h-sip" class="reveal" style="--k:1">Sip</h2>
       </div>
-      <div class="object">
-        <div class="card origin" aria-label="Origin: Huila, Colombia. 1,700 metres, washed."><b>Origin</b><small>Huila, Colombia<br>1,700 m · washed</small></div>
-        <div class="card flavour" aria-label="Flavour: cacao, red cherry, panela."><b>Flavour</b><small>Cacao, red cherry,<br>panela</small></div>
-        <svg viewBox="0 0 400 520" aria-hidden="true">
-          <defs><radialGradient id="g-crema" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#C99366"/><stop offset=".55" stop-color="#8A532F"/><stop offset="1" stop-color="#4A2614"/></radialGradient>
-            <linearGradient id="g-cup" x1="0" x2="1"><stop offset="0" stop-color="#FFFBF4"/><stop offset=".7" stop-color="#F1E6D6"/><stop offset="1" stop-color="#D9C8B2"/></linearGradient></defs>
-          <g class="cup">
-            <ellipse cx="200" cy="452" rx="150" ry="30" fill="#000" opacity=".22"/>
-            <ellipse cx="200" cy="440" rx="138" ry="28" fill="#EFE5D6"/><ellipse cx="200" cy="436" rx="96" ry="16" fill="#E2D4C1"/>
-            <path d="M292 352 Q342 352 338 388 Q334 420 286 410" stroke="#EDE2D2" stroke-width="15" fill="none" stroke-linecap="round"/>
-            <path d="M106 336 H294 Q290 430 200 436 Q110 430 106 336 Z" fill="url(#g-cup)"/>
-            <ellipse cx="200" cy="337" rx="94" ry="17" fill="#FFFBF4"/>
-            <ellipse cx="200" cy="339" rx="84" ry="13" fill="url(#g-crema)"/>
-            <g class="steam" style="color:#FFF4E6"><path d="M176 316 q-12 -24 0 -48"/><path d="M200 310 q12 -24 0 -50"/><path d="M224 316 q-12 -24 0 -48"/></g>
-          </g>
-        </svg>
+      <div class="scene">
+        <img class="cup" src="assets/cup.webp" alt="" width="794" height="1000" loading="lazy" aria-hidden="true">
+        <div class="card origin" role="group" aria-label="Origin: Huila, Colombia, 1,700 metres, washed">
+          <b>Origin</b><img src="assets/bean-front.webp" alt="" loading="lazy"><small>Huila, Colombia<br>1,700 m · washed</small>
+        </div>
+        <div class="card flavour" role="group" aria-label="Flavour: cacao, red cherry, panela">
+          <b>Flavour</b><span class="notes"><span>Cacao</span><span>Red cherry</span><span>Panela</span></span><small>Medium roast<br>best 7–30 days</small>
+        </div>
+      </div>
+      <span class="shadow" aria-hidden="true"></span>
+      <div class="foot reveal" style="--k:3">
+        <p>Roasted to order and at your door within two days of roasting.</p>
+        <a class="btn light" href="#order"><span class="label">Order a bag</span><span class="icon" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
 
   <section class="end" id="order" aria-labelledby="h-order">
-    <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80 C360 0 1080 0 1440 80 Z"/></svg>
-    <h2 id="h-order">Brew it at home.</h2>
-    <p>Placeholder closing line: one sentence on what to buy first and when it arrives.</p>
-    <a class="btn" href="#top"><span class="label">Start with a bag</span><span class="icon" aria-hidden="true">→</span></a>
+    <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 C320 10 1120 10 1440 120 Z"/></svg>
+    <div>
+      <p class="eyebrow">This month's roast</p>
+      <h2 id="h-order">Brew it<br>at home.</h2>
+      <p>Placeholder closing line: one sentence on what to buy first, what it costs and when it arrives.</p>
+      <a class="btn" href="#top"><span class="label">Start with a bag</span><span class="icon" aria-hidden="true">→</span></a>
+    </div>
+    <div class="bagwrap"><img src="assets/bag.webp" alt="A kraft coffee bag with a window showing roasted beans" width="614" height="1000" loading="lazy"></div>
   </section>
 </main>
-<footer>Brand · placeholder content</footer>
+<footer><span>Brand / Brew · placeholder content</span><span>Product images are AI-generated placeholders</span></footer>
 
 <script>
-/* Scroll progress per chapter as --p (0..1). CSS does all the motion; this only measures. */
+/* Scroll progress per chapter as --p (0..1), and the header tone of the chapter under it.
+   CSS does all the motion; this only measures, once per frame. */
 (() => {
   const chapters = [...document.querySelectorAll('.chapter')];
   const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const root = document.documentElement;
   let queued = false;
   function measure() {
     queued = false;
+    let tone = 'light';
     for (const el of chapters) {
+      const r = el.getBoundingClientRect();
+      if (r.top <= 40 && r.bottom > 40) tone = el.dataset.tone || 'light';
       if (still.matches) { el.style.setProperty('--p', 1); continue; }
       const total = el.offsetHeight - innerHeight;
-      const p = total > 0 ? Math.min(1, Math.max(0, -el.getBoundingClientRect().top / total)) : 1;
+      const p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 1;
       el.style.setProperty('--p', p.toFixed(4));
     }
+    root.dataset.tone = tone;
   }
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(measure); } };
   addEventListener('scroll', ask, { passive: true });
   addEventListener('resize', ask);
   still.addEventListener('change', ask);
-  window.setProgress = measure;           // for the check script
+  window.setProgress = measure;           // used by the check script
   measure();
 })();
 </script>

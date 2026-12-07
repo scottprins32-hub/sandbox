@@ -177,7 +177,7 @@ A ranked list from skillleaderboard.com ("Top 10 Fastest Growing Claude Skills",
 
 `point-cloud-editorial-site` is a reusable website look: a dark, editorial one-pager whose hero is a flickering point cloud that turns from one object into another on scroll, with a tested template (one CONFIG block, eight shape types) and a headless check script.
 
-`scroll-product-story` is a second reusable website look: a landing page where the product is the main character and each scroll chapter is one verb of using it (grind, pour, sip), with a sticky stage, a product scene driven by one scroll-progress variable, a ghost word, chapter colours and curved wipes. It has a tested template and a check that shoots every chapter on desktop and phone.
+`scroll-product-story` is a second reusable website look: a landing page where the product is the main character and each scroll chapter is one verb of using it (grind, pour, sip), with a sticky stage, photoreal product cut-outs (AI placeholders) driven by one scroll-progress variable, a ghost word, chapter colours, curved wipes and film grain. It has a tested template and a check that shoots every chapter on desktop and phone.
 
 `portfolio-hero-patterns` holds five first-screen layouts for portfolios and personal sites (proof-first dashboard, cinematic identity, outcome-led authority, statement-led authority, minimal proof strip) as templates with a gallery, plus a check that the first screen answers who, what, proof and why-scroll on desktop and phone. Pattern 2 in 3D is `point-cloud-editorial-site`, which now carries the same markers.
 

@@ -80,7 +80,7 @@ These come from the craft files. The reference files are authoritative; if a num
 ## Templates and checks
 
 - `templates/point-cloud/index.html`: a dark, editorial one-pager whose hero is a flickering point cloud that turns from one object into another on scroll. Edit one `CONFIG` block. Shapes: sphere, ball, ring, block, text, image, skeleton, GLB.
-- `templates/scroll-story/index.html`: a scroll-told product story. The product is the main character and each chapter is one verb of using it (grind, pour, sip): sticky stage, a scene driven by one scroll-progress variable `--p`, ghost word, chapter colours, curved wipes. Swap the drawn placeholder objects for real cut-outs. Check with `check_story.cjs`.
+- `templates/scroll-story/index.html`: a scroll-told product story. The product is the main character and each chapter is one verb of using it (grind, pour, sip): sticky stage, a scene driven by one scroll-progress variable `--p`, ghost word, chapter colours, curved wipes. Built from layered photoreal cut-outs in `assets/` (AI-generated placeholders: replace with the real product). Grain, contact shadows and spotlights do the rest. Check with `check_story.cjs`.
 - `templates/hero-patterns/`: five portfolio first screens (proof-first dashboard, cinematic identity, outcome-led authority, statement-led authority, minimal proof strip) plus a gallery. Every hero must answer *who, what, proof, why scroll* on the first screen.
 - `scripts/`: Node and Python checks (`check_site.cjs`, `check_hero.cjs`, `shoot.mjs`, `measure_proportions.py`, `glb_inspect.py`, `palette_check.py`, `launch_check.cjs`, `check_story.cjs`). They need Node with Playwright, or Python with Pillow. If you cannot run them, give the user the command and read their output.
 

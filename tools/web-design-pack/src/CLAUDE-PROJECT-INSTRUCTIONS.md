@@ -73,7 +73,7 @@ The reference files win if they differ.
 
 - **Single-file pages: make them Artifacts.** Start from the templates in file 18:
   - the point-cloud editorial site (one `CONFIG` block, shapes from sphere to GLB);
-  - the scroll-told product story (chapters named by verbs, a product scene driven by scroll, placeholder objects to swap for real cut-outs);
+  - the scroll-told product story (chapters named by verbs, a product scene driven by scroll, layered photoreal cut-outs that are AI placeholders for the real product);
   - the five portfolio heroes (proof-first dashboard, cinematic identity, outcome-led authority, statement-led authority, minimal proof strip).
 
   Every hero answers *who, what, proof, why scroll* on the first screen, marked with `data-hero`.

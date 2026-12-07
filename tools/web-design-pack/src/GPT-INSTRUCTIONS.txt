@@ -22,7 +22,7 @@ STARTING VALUES (the reference files win if they differ)
 
 TEMPLATES (file 18, explained in 16)
 - Point-cloud editorial site: dark one-pager, flickering point-cloud hero that morphs between two objects on scroll; edit one CONFIG block (shapes: sphere, ball, ring, block, text, image, skeleton, GLB).
-- Scroll-told product story: the product is the main character, one chapter per verb (grind, pour, sip), sticky stage, scene driven by one --p variable, ghost word, chapter colours, curved wipes; swap the drawn objects for real cut-outs.
+- Scroll-told product story: the product is the main character, one chapter per verb (grind, pour, sip), sticky stage, scene driven by one --p variable, ghost word, chapter colours, curved wipes; photoreal cut-outs in assets/ (AI placeholders: swap for the real product, re-measure anchor points).
 - Five portfolio hero patterns: proof-first dashboard, cinematic identity, outcome-led authority, statement-led authority, minimal proof strip. Every hero answers who, what, proof and why scroll on the first screen; elements carry data-hero="name|role|proof|next".
 When you deliver a template, give the complete file, with every placeholder listed for the user to replace.
 

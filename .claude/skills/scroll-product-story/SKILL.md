@@ -1,6 +1,6 @@
 ---
 name: scroll-product-story
-description: Builds a scroll-told product story - a landing page where the product is the main character and each scroll chapter is one verb of using it (grind, pour, sip), with a sticky stage per chapter, a product scene that moves with the scroll, a giant ghost word behind it, a scene colour that changes as the story goes, curved edges where one chapter wipes over the last, and detail cards that fly in at the end. Ships a tested template (pure CSS driven by one scroll-progress variable, no library) and a headless check that shoots every chapter on desktop and phone and checks progress, overflow, headings and reduced motion. Use this whenever the user wants a premium product, food, drink, gadget or brand landing page, a "how it works" told by scrolling, scrollytelling, a scroll-driven or Apple-style product page, or says a site should "feel like the brand" - even if they never say scroll. Main caveat - it is only as good as the product imagery; the template's drawn SVG objects are placeholders for real cut-outs or renders.
+description: Builds a scroll-told product story - a landing page where the product is the main character and each scroll chapter is one verb of using it (grind, pour, sip), with a sticky stage per chapter, a product scene that moves with the scroll, a giant ghost word behind it, a scene colour that changes as the story goes, curved edges where one chapter wipes over the last, and detail cards that fly in at the end. Ships a tested template built from photoreal product cut-outs (a grinder that opens into an exploded view, a kettle that tilts in and pours, a splash, a cup with flying detail cards; pure CSS driven by one scroll-progress variable, no library) and a headless check that shoots every chapter on desktop and phone and checks progress, overflow, headings and reduced motion. Use this whenever the user wants a premium product, food, drink, gadget or brand landing page, a "how it works" told by scrolling, scrollytelling, a scroll-driven or Apple-style product page, or says a site should "feel like the brand" - even if they never say scroll. Main caveat - it is only as good as the product imagery; the template's images are AI-generated placeholders, to be replaced with the real product before launch.
 ---
 
 # Scroll-told product story
@@ -10,7 +10,14 @@ From a reel by @cyriaczeh (Dec 2026), a designer's ad for premium websites: "Cle
 - **2 POUR:** a gooseneck kettle pours over a dripper.
 - **3 SIP:** a splash carries the story into a cup with floating "Origin" and "Flavour" cards.
 
-The structure is the useful part. The template here is an original build with drawn placeholder objects and placeholder copy; the reel's brand, images and text are not copied.
+The template here is an original build: its own layout, copy and images. The reel's brand, images and text are not copied.
+
+**Quality comes from the imagery, not the code.** A first version with drawn SVG objects had the same structure and motion and still looked cheap next to the reel. What closed the gap:
+- photoreal product cut-outs on transparent backgrounds, layered so parts can move separately;
+- a contact shadow under every object, so cut-outs sit on something instead of floating;
+- light: a warm radial spotlight behind each product, and a soft sun disc on the light chapter;
+- film grain over the whole page (an SVG noise layer at about 9% opacity);
+- type with character: a wide, heavy grotesk for the verbs (Archivo, stretched) and a serif italic for numbers and the last chapter (Instrument Serif).
 
 ## The pattern
 
@@ -38,11 +45,11 @@ The structure is the useful part. The template here is an original build with dr
 2. Write the chapters first:
    - one verb, one sentence and one button each;
    - the h1 says what the product is.
-3. Replace each `.object` SVG with the real product:
-   - **Best: layered cut-outs.** Transparent WebP or AVIF of the product and its parts, moved by the same CSS as the placeholders (for example the beans, then the grinder body).
+3. Replace the images in `template/assets/` with the real product, same names and roughly the same framing:
+   - **Best: layered cut-outs.** Transparent WebP or AVIF of the product and its parts, trimmed to the object, moved by the template's CSS (the beans, the grinder and its exploded view, the kettle).
    - **A short clip scrubbed by scroll** (`video.currentTime = p * duration`). Encode it with a keyframe on every frame, or seeking stutters. It is heavy: keep it under about 2 MB per chapter, and give it a poster.
    - **An image sequence** (frames drawn on a canvas): the smoothest exploded views, but the heaviest download. Use it only for the one chapter that needs it.
-   - **AI cut-outs** (Higgsfield, see `motion-and-3d-toolkit`) work for concept sites. Label them as generated if they stand in for a real product.
+   - **AI cut-outs** work for concept sites and pitches. The template's eight images came from Higgsfield (GPT Image 2.6, high quality, 2k, `background: transparent`, 2 credits each). The exploded view was generated with the grinder as its reference image, so the two match. Label them as generated if they stand in for a real product, and never ship them as photos of a product that looks different.
 4. Choose one scene colour per chapter from the brand palette (`golden-palettes`; Ember Dusk and Earthy Minimal suit this look). Check the text contrast on each.
 5. Tune each animation's timing with its start delay (`--d`) and the divisor in its `clamp()`. Keep every chapter's motion finished by `--p` = 0.95, so the end state is held for a moment before the next chapter wipes in.
 6. Run the check (below). Then look at the screenshots, not just the pass lines.
@@ -61,8 +68,10 @@ The structure is the useful part. The template here is an original build with dr
   - `--p` is fixed at 1;
   - the stages stop being sticky, and chapters shrink to one screen each;
   - the steam stops.
-- **The stream never jumps:** the kettle rotates around its own spout tip (`transform-box: view-box; transform-origin` at the tip).
-  - Watch the specificity: a general `svg * { transform-box: fill-box }` rule beat the kettle's own rule until the selector was made stronger. The stream came out of thin air.
+- **Anchor points are measured, not guessed.** After trimming each cut-out to its opaque box, the spout tip of `kettle.webp` sits at 0% × 51.16% of the image, the filter centre at 44% of `pour-over.webp`'s width and the hopper centre at 53% of `grinder.webp`'s width. The kettle rotates around its spout tip (`transform-origin: 0 51.16%`), so the stream never jumps. Re-measure when you swap an image.
+- **Image size with `width` and `height` attributes:** an image sized by CSS width only must also get `height: auto`, or it keeps the attribute's pixel height. That bug put the kettle's pivot in the wrong place and the stream came out of thin air.
+- **Grinder to exploded view:** a fast crossfade with blur (8% of the chapter), then the exploded parts keep opening vertically. A slow crossfade reads as a double exposure.
+- **The header follows the chapter:** the script sets `data-tone` from the chapter under the header, so its text and button switch between dark and light.
 - **Native scroll.** No scroll-jacking, no smooth-scroll library, no snapping. The reader's scroll speed is the animation speed.
 - **Buttons** use the Ariakit pill method (`spacing-and-layout/references/pill-buttons.md`).
 
@@ -77,9 +86,12 @@ It does the following, then exits 1 on any failure:
 - **Checks:** that `--p` follows the scroll, that every chapter has a heading, that nothing scrolls sideways, and that there are no console errors.
 - **Reduced motion:** loads the page again with reduced motion, checks that every `--p` is 1 and no stage is sticky, and shoots the full page.
 
-Tested here: all checks pass. Two layout bugs were found by looking at the shots, not by the pass lines:
+Tested here: all checks pass. The checks cannot judge looks; every one of these was found by reading the screenshots:
 - the kettle pivot (see above);
-- the phone detail cards cut off at the screen edge.
+- beans that spent their whole fall above the viewport;
+- the double-exposure crossfade;
+- a splash and a ghost word that fought the title;
+- detail cards cut off at the phone's edge.
 
 ## Before it goes live
 
@@ -93,7 +105,8 @@ Tested here: all checks pass. Two layout bugs were found by looking at the shots
 
 ## Files
 
-- `template/index.html`: the three-chapter coffee story with drawn placeholder objects. It needs no images, fonts or libraries.
+- `template/index.html`: the three-chapter coffee story, plus a closing section. No libraries. It loads Archivo and Instrument Serif from Google Fonts and falls back to system fonts.
+- `template/assets/`: nine trimmed WebP cut-outs with transparency, about 0.9 MB in all: `grinder`, `grinder-exploded`, `bean-front`, `bean-back`, `kettle`, `pour-over`, `splash`, `cup`, `bag`. All AI-generated placeholders.
 - `scripts/check_story.cjs`: the headless check and screenshots (needs Playwright with Chromium).
 
 Related:
