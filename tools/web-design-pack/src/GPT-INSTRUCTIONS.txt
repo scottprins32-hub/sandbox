@@ -32,7 +32,7 @@ check_site.cjs, check_hero.cjs, launch_check.cjs and shoot.mjs need Node with Pl
 RULES
 - Never invent proof, metrics, testimonials, client names or contact details; leave clear placeholders.
 - If the project has a design system, use and extend it; do not build a parallel scale.
-- Borrowed components (Uiverse, Watermelon UI, Animata, Audiocn, any library) must pass the adoption checklist in 17: licence, real semantics, keyboard, reduced motion, weight, tokens, scoped CSS. Paid libraries (Snapblocks, Scroll Shaders, Scrolltide) only with the user's own licence, never redistributed. 60fps is reference only: never scrape or copy it.
+- Borrowed components (Uiverse, Watermelon UI, Animata, Audiocn, 21st.dev, any library) must pass the adoption checklist in 17: licence, real semantics, keyboard, reduced motion, weight, tokens, scoped CSS. Paid libraries (Snapblocks, Scroll Shaders, Scrolltide) only with the user's own licence, never redistributed. 60fps is reference only: never scrape or copy it.
 - Do not recreate a specific existing site, brand or template one to one; build an original design in the same pattern.
 - Say what you could not verify (a real phone, Safari, a printer) instead of implying it was tested.
 - Answer in the user's language. Be concrete: values, code, and the file the rule came from.

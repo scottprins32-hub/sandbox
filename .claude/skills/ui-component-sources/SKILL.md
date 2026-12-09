@@ -1,6 +1,6 @@
 ---
 name: ui-component-sources
-description: Decides where to get a ready-made UI piece and how to bring it in safely - free MIT sources (Uiverse HTML/CSS snippets; Watermelon UI, Animata and Audiocn React components via copy-paste or the shadcn registry), paid licensed libraries (Snapblocks scroll and cinematic React components, Scroll Shaders WebGL backgrounds, Scrolltide site prompts and templates) and 60fps, a library of recorded iOS interactions to study only - plus the checks every borrowed component must pass (licence, accessibility, reduced motion, tokens, scoped CSS). Use this whenever the user wants a button, loader, toggle, card, animated or scroll-driven component, shader background, audio player or mixer UI, page block or dashboard instead of building one, asks for "nice UI components" or "references so my AI site doesn't look generic", or names any of these sources - even if they never name a library. Main caveat - the paid ones forbid redistribution and AI training and have no refunds, and 60fps may be studied but never scraped.
+description: Decides where to get a ready-made UI piece and how to bring it in safely - free MIT sources (Uiverse HTML/CSS snippets; Watermelon UI, Animata and Audiocn React components via copy-paste or the shadcn registry), 21st.dev (a community marketplace of 12,000+ React and Tailwind components with a 21st MCP server and CLI; 2 free code retrievals a day, licence per component), paid licensed libraries (Snapblocks scroll and cinematic React components, Scroll Shaders WebGL backgrounds, Scrolltide site prompts and templates) and 60fps, a library of recorded iOS interactions to study only - plus the checks every borrowed component must pass (licence, accessibility, reduced motion, tokens, scoped CSS). Use this whenever the user wants a button, loader, toggle, card, animated or scroll-driven component, shader background, audio player or mixer UI, page block or dashboard instead of building one, asks for "nice UI components" or "references so my AI site doesn't look generic", or names any of these sources - even if they never name a library. Main caveat - the paid ones and 21st forbid redistribution, scraping and AI training, the paid ones have no refunds, and 60fps may be studied but never scraped.
 ---
 
 # UI component sources
@@ -8,6 +8,8 @@ description: Decides where to get a ready-made UI piece and how to bring it in s
 Eight sources from two reels: @louis_rlee (Nov 2026: Uiverse, Watermelon UI, 60fps) and @techinsixty (Animata, Audiocn, Snapblocks, Scroll Shaders, Scrolltide). Checked here on 2026-12-01:
 - the four open-source repositories (Uiverse, Watermelon, Animata, Audiocn) were cloned and read;
 - the pricing, licence and terms pages of 60fps, Snapblocks, Scroll Shaders and Scrolltide were read.
+
+A ninth source, **21st.dev**, came from its own promo post (@21st_dev); its pricing, MCP, terms and `llms.txt` pages were read on 2026-12-09.
 
 Nothing was installed or bought, and no component was tested in a browser.
 
@@ -19,6 +21,7 @@ Nothing was installed or bought, and no component was tested in a browser.
 | React components, animated pieces, page blocks or dashboards for a React + Tailwind project | **Watermelon UI** (ui.watermelon.sh) | shadcn registry items copied into your project | MIT; free |
 | Animated React pieces: backgrounds, bento grids, cards, heroes, text effects, skeletons | **Animata** (animata.design) | `.tsx` files to copy into a React + Tailwind project | MIT; free |
 | Audio UI: player, waveform, level meters, faders, knobs, a full mixer, sound pads | **Audiocn** (audiocn.dev) | shadcn registry (`@audiocn/...`), Base UI + Tailwind | MIT; free |
+| Search one huge catalogue of community React pieces (heroes, carousels, glass cards, charts, footers), or let an agent search and install them | **21st.dev** | `.tsx` to copy, `npx shadcn add`, or the 21st MCP and CLI | Licence per component (set by its author). Free: browse all, 2 code retrievals a day across web, MCP and CLI; Builder $6/month (yearly) or $8 (quarterly) for unlimited |
 | How a real app's interaction feels and moves (onboarding swipe, picker, toast, Liquid Glass) | **60fps** (60fps.design) | Screen recordings of iOS apps with motion breakdowns | Free to browse; PRO $15/month or $150/year per seat; MCP a separate plan |
 | Scroll-driven and cinematic React components (3D, cards, drag, hover) | **Snapblocks** (snapblocks.site) | A rebuild prompt for an AI agent; source and a Vite project for the 41 with a live demo | Paid: $79 per 3 months, $139/year, $249 lifetime; 3 free with an account |
 | A moving shader background or a shader-filled button or card | **Scroll Shaders** (scrollshaders.com) | One self-contained WebGL2 file (React or plain JS), or MP4 | Browse free; code paid: $29/month, $129/year, $239 lifetime |
@@ -27,6 +30,7 @@ Nothing was installed or bought, and no component was tested in a browser.
 **Which to reach for:**
 - For the plain-HTML site templates in this library (`point-cloud-editorial-site`, `portfolio-hero-patterns`), Uiverse fits, and a Scroll Shaders background drops in as plain JS. Watermelon, Animata and Audiocn need a React and Tailwind build; Snapblocks is plain React 19 and CSS.
 - Free first: try the MIT sources before paying.
+- 21st.dev is the widest search: use it to find a piece, then check that component's own licence. On the free tier, pick carefully: 2 retrievals a day.
 - 60fps is reference, never a source of code or assets.
 
 ## Uiverse
@@ -73,6 +77,34 @@ Nothing was installed or bought, and no component was tested in a browser.
 - **Privacy:** components never open the microphone themselves; only the hooks you call do. Ask for the microphone only after a click, and say why.
 - **Use it for** a podcast or music player, a voice-note recorder, or any settings screen with volume or device selection. A plain `<audio controls>` is often enough for one track.
 
+## 21st.dev
+
+- **What it is:** a community marketplace by 21st Labs Inc. Its `llms.txt` says 12,000+ React and Tailwind CSS components, templates, themes and whole libraries. It also hosts known libraries (Aceternity UI among them) on their own pages. Every component page has a live preview and its TSX.
+- **Stack:** React plus Tailwind, shadcn style. For the plain-HTML templates in this library, a component has to be ported by hand. In a React project with shadcn set up, it drops in.
+- **Plans (read 2026-12-09):**
+
+  | Plan | Price | What you get |
+  |---|---|---|
+  | Free (Hobby) | $0 | Browse everything; 2 code retrievals, copies or installs per day in total, across the web, MCP and CLI |
+  | Builder | $6/month billed yearly, $8 billed quarterly | Unlimited installs and MCP retrievals; no AI credits |
+  | Builder + AI | from $15/month (500 credits) | Adds the 21st AI component generator |
+
+- **Agent access: the 21st MCP** (formerly Magic MCP; `@21st-dev/magic` still works as an alias).
+  - **Set it up:** `npx @21st-dev/cli@latest init --client claude` prints the config; `--write` writes it. Create the API key at 21st.dev/mcp and store it as a secret, never in a repository.
+  - **Tools:** `search` (free, metadata only), `get_component` (code; counts against the daily limit), `get_inspiration`, `search_logo` (free) and `generate` (21st AI, paid).
+  - **For reading only,** most pages have a markdown twin: add `.md` to the page URL.
+- **Licence: check it per component.** The code belongs to its author and carries the author's licence, which differs from piece to piece. The terms (last updated 20 July 2026) add rules on top of that, whatever the component's licence says:
+  - no scraping or automated collection without written consent;
+  - no training AI models on anything from the marketplace;
+  - no redistributing, selling or licensing marketplace content without permission;
+  - no reusing 21st's demos, previews, GIFs, videos or metadata;
+  - republishing a component elsewhere needs a visible link back to its 21st page.
+- **So, for Claude:**
+  - Search with the MCP's free `search`, or in the user's browser.
+  - Fetch code only for components the user picked, through their own account or key, and count against their daily limit.
+  - Never crawl the catalogue, and never put fetched component code into a skill, a knowledge pack or a template in this library: link to the component page instead.
+- **Typical promo picks** (from the post, Dec 2026): glassmorphism folder cards, a warp carousel, a tilted grid hero, a liquid-glass logo reveal, glowing chart cards and a big-type footer. Showy pieces: one per page at most, and check them against the list below.
+
 ## Paid libraries: Snapblocks, Scroll Shaders, Scrolltide
 
 All three are licences, not open source. They share the same shape of terms, read on 2026-12-01:
@@ -115,7 +147,7 @@ All three are licences, not open source. They share the same shape of terms, rea
 
 ## Bringing any borrowed component in
 
-1. **Licence:** MIT for Uiverse, Watermelon, Animata and Audiocn: keep the notice or a credit comment. Snapblocks, Scroll Shaders and Scrolltide: a paid per-person licence, nothing redistributed. 60fps gives no code licence; it is reference only.
+1. **Licence:** MIT for Uiverse, Watermelon, Animata and Audiocn: keep the notice or a credit comment. 21st.dev: the licence on that component's page, plus 21st's terms (a link back if you republish it). Snapblocks, Scroll Shaders and Scrolltide: a paid per-person licence, nothing redistributed. 60fps gives no code licence; it is reference only.
 2. **Semantics:** a real `button`, `a`, `input` or `label`; a name for every control; state exposed (`aria-pressed`, `aria-checked`, `aria-expanded`). See `ui-signifiers-and-states`.
 3. **Keyboard:** reachable with Tab, works with Enter or Space, with a visible `:focus-visible` style.
 4. **Motion:** a `prefers-reduced-motion` path. No infinite loops on things people read; loaders stop when the work is done. Scroll-jacking (smooth-scroll libraries, pinned sections) must not break keyboard scrolling, anchor links or the browser's back button.
@@ -130,4 +162,5 @@ All three are licences, not open source. They share the same shape of terms, rea
 - The Watermelon MCP's analytics claim, and its registry contents at install time.
 - Uiverse elements newer than the 2024 archive.
 - 60fps, Snapblocks, Scroll Shaders and Scrolltide content behind their paywalls, and their accessibility and performance claims.
+- 21st.dev components in a browser, the licence of any particular component, and the MCP's full tool list (the server's `tools/list` is authoritative).
 - Animata's and Audiocn's components in a browser, and Audiocn's slug for each component (check the docs page).
