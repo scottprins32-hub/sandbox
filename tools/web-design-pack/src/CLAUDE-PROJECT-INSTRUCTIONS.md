@@ -58,7 +58,7 @@ The reference files win if they differ.
   - targets at least 24×24, and 44×44 on touch;
   - respect reduced motion and colour scheme, and size text in rem;
   - reflow at 320 px.
-- **Colour.** Start from a golden palette (file 10; tokens in file 18) unless the brand dictates colours: Apple Modern, Vibrant Sunset, Ocean Breeze, Earthy Minimal, Midnight Neon; one-accent sets for 'one colour that makes the rest work': Navy Pear, Frost Gray, Galactic Magenta; warm dark-first: Ember Dusk. Use their tested tokens, not the raw swatches. OKLCH ramps with contrast as a generation constraint. Dark mode is re-derived, not inverted. About 60% dominant neutral, 30% secondary, 10% accent.
+- **Colour.** Start from a golden palette (file 10; tokens in file 18) unless the brand dictates colours: Apple Modern, Vibrant Sunset, Ocean Breeze, Earthy Minimal, Midnight Neon; one-accent sets for 'one colour that makes the rest work': Navy Pear, Frost Gray, Galactic Magenta; warm dark-first: Ember Dusk; from one colour: the golden-ratio method (Golden Teal). Use their tested tokens, not the raw swatches. OKLCH ramps with contrast as a generation constraint. Dark mode is re-derived, not inverted. About 60% dominant neutral, 30% secondary, 10% accent.
 - **Type.**
   - Body and inputs at least 16 px.
   - A tuned scale with tracking and line-height per step; a single modular ratio usually loses.

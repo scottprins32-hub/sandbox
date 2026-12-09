@@ -88,7 +88,9 @@ def build(p):
         if contrast(src, bg) >= 3 and contrast(on, src) >= 4.5:
             t['action'], t['on-action'] = src, on
         else:
-            if not dark: a = shift_to(src, '#FFFFFF', 4.5, darker=True); on = '#FFFFFF'
+            if not dark:
+                # dark enough for a white label AND to stand out from the background (3:1), whichever needs darker
+                a = min(shift_to(src, '#FFFFFF', 4.5, darker=True), shift_to(src, bg, 3, darker=True), key=lum); on = '#FFFFFF'
             else: a = shift_to(src, bg, 4.5, darker=False); on = bg
             t['action'], t['on-action'] = a, on; derived.append(('action' + (' (dark)' if dark else ''), f'{a} from {src}'))
         # accent for text and links: a colourful palette colour with 4.5:1 on bg, else the action source shifted until it passes

@@ -1,6 +1,6 @@
 # Golden palettes: contrast report
 
-Source: Carousel 'Most Expensive Colour Pallet in Figma (2026)' by @figma.tutors (figma.expert), read 2026-12-01. Hex values and role names as printed on the slides; tags and descriptions paraphrased. | One-accent trio: Reel by @lnunesdesigns, 'You don't need to keep adding colors, you just need one that makes the other work', read 2026-12-05. Names as on the reel's cards; three of its printed hex labels are wrong (copy-paste), so those values were measured from the video frames instead (+-2 per channel from compression). | Ember Dusk: reel by @marcelodesignxh, 'POV: You mastered color theory', read 2026-12-06; values measured from the cover image.
+Source: Carousel 'Most Expensive Colour Pallet in Figma (2026)' by @figma.tutors (figma.expert), read 2026-12-01. Hex values and role names as printed on the slides; tags and descriptions paraphrased. | One-accent trio: Reel by @lnunesdesigns, 'You don't need to keep adding colors, you just need one that makes the other work', read 2026-12-05. Names as on the reel's cards; three of its printed hex labels are wrong (copy-paste), so those values were measured from the video frames instead (+-2 per channel from compression). | Ember Dusk: reel by @marcelodesignxh, 'POV: You mastered color theory', read 2026-12-06; values measured from the cover image. | Golden Teal: reel by @niki.aroca, 'Golden color ratio', read from a screen recording on 2026-12-09; hex computed from the HSB values shown.
 
 
 ## Apple Modern
@@ -368,3 +368,43 @@ Dark tokens:
 - border-strong `#69596F` on bg `#16061C`: 3.03 (needs 3) pass
 
 Derived (not in the original palette): text-muted `#726676`, text-muted (dark) `#7C7A7B`
+
+## Golden Teal
+
+| Colour | Role | OKLCH | on white | on black |
+|---|---|---|---|---|
+| `#8FCFC9` | background | oklch(0.810 0.066 188.6) | 1.76 | 11.94 |
+| `#24B2A7` | primary | oklch(0.691 0.114 186.7) | 2.62 | 8.00 |
+| `#0E4540` | secondary | oklch(0.355 0.056 186.0) | 10.80 | 1.94 |
+| `#F2AA30` | accent | oklch(0.788 0.152 75.1) | 1.99 | 10.57 |
+
+Pairs inside the palette (ratio; T = text 4.5, U = UI and large text 3):
+
+| | `#8FCFC9` | `#24B2A7` | `#0E4540` | `#F2AA30` |
+|---|---|---|---|---|
+| `#8FCFC9` | – | 1.49 | 6.14 T | 1.13 |
+| `#24B2A7` | 1.49 | – | 4.12 U | 1.32 |
+| `#0E4540` | 6.14 T | 4.12 U | – | 5.44 T |
+| `#F2AA30` | 1.13 | 1.32 | 5.44 T | – |
+
+Light tokens:
+
+- text `#0E4540` on bg `#8FCFC9`: 6.14 (needs 4.5) pass
+- text `#0E4540` on surface `#B3D2CE`: 6.70 (needs 4.5) pass
+- text-muted `#3D5551` on bg `#8FCFC9`: 4.56 (needs 4.5) pass
+- on-action `#FFFFFF` on action `#946100`: 5.29 (needs 4.5) pass
+- action `#946100` on bg `#8FCFC9`: 3.01 (needs 3) pass
+- accent-text `#0E4540` on bg `#8FCFC9`: 6.14 (needs 4.5) pass
+- border-strong `#43736F` on bg `#8FCFC9`: 3.04 (needs 3) pass
+
+Dark tokens:
+
+- text `#8FCFC9` on bg `#041A18`: 10.24 (needs 4.5) pass
+- text `#8FCFC9` on surface `#0F2624`: 9.02 (needs 4.5) pass
+- text-muted `#668683` on bg `#041A18`: 4.55 (needs 4.5) pass
+- on-action `#041A18` on action `#F2AA30`: 9.06 (needs 4.5) pass
+- action `#F2AA30` on bg `#041A18`: 9.06 (needs 3) pass
+- accent-text `#F2AA30` on bg `#041A18`: 9.06 (needs 4.5) pass
+- border-strong `#546765` on bg `#041A18`: 3.01 (needs 3) pass
+
+Derived (not in the original palette): text-muted `#3D5551`, action `#946100 from #F2AA30`, bg (dark) `#041A18`, text-muted (dark) `#668683`

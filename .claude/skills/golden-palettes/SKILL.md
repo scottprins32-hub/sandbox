@@ -1,6 +1,6 @@
 ---
 name: golden-palettes
-description: The golden-standard colour palettes for every new site or app - five full palettes (Apple Modern, Vibrant Sunset, Ocean Breeze, Earthy Minimal, Midnight Neon), three one-accent palettes (Navy Pear, Frost Gray, Galactic Magenta: two quiet colours plus one accent that makes them work) and one warm dark-first palette (Ember Dusk: plum, raspberry, crimson, ochre and vermilion over a near-black plum page) - each turned into tested semantic tokens (background, surface, text, muted text, action with its label colour, accent text, decoration, borders) for light and dark, where every text and UI pair is computed against WCAG, plus a script that does the same for any new palette and a preview page. Use this whenever a project needs colours and the brand does not dictate them, the user asks for "a nice palette", "premium colours", "which colours should I use", "one accent colour", a mood, or wants to check a palette's contrast - even if they never name a palette. Main caveat - several palette colours fail as text or as button colours as printed; use the generated tokens, not the raw swatches.
+description: The golden-standard colour palettes for every new site or app - five full palettes (Apple Modern, Vibrant Sunset, Ocean Breeze, Earthy Minimal, Midnight Neon), three one-accent palettes (Navy Pear, Frost Gray, Galactic Magenta: two quiet colours plus one accent that makes them work) one warm dark-first palette (Ember Dusk: plum, raspberry, crimson, ochre and vermilion over a near-black plum page) and a golden-ratio method that builds main, accent, light and dark from any one colour (with Golden Teal as its example) - each turned into tested semantic tokens (background, surface, text, muted text, action with its label colour, accent text, decoration, borders) for light and dark, where every text and UI pair is computed against WCAG, plus a script that does the same for any new palette and a preview page. Use this whenever a project needs colours and the brand does not dictate them, the user asks for "a nice palette", "premium colours", "which colours should I use", "one accent colour", a mood, or wants to check a palette's contrast - even if they never name a palette. Main caveat - several palette colours fail as text or as button colours as printed; use the generated tokens, not the raw swatches.
 ---
 
 # Golden palettes
@@ -70,6 +70,28 @@ From a reel by @marcelodesignxh, "POV: You mastered color theory" (read 2026-12-
   - 10%: vermilion on the one call to action.
   The headline stays off-white, not coloured.
 
+## Golden-ratio palette from one colour
+
+From a reel by @niki.aroca, "Golden color ratio" (read from a screen recording on 2026-12-09). You pick one main colour, and the other three follow from the golden ratio, in HSB (the colour picker in Figma and most tools):
+
+| Role | Hue | Saturation | Brightness | Example (main teal) |
+|---|---|---|---|---|
+| **Main** | H | S | B | 175° 80% 70% = **#24B2A7** |
+| **Accent** | H − 137.5° (the golden angle) | S | raised, 95% | 37.5° 80% 95% = **#F2AA30** |
+| **Light** | H | S × 0.382 | raised, 81% | 175° 31% 81% = **#8FCFC9** |
+| **Dark** | H | S | B × 0.382 | 175° 80% 27% = **#0E4540** |
+
+- **Generate it for any colour:** `python3 scripts/golden_ratio_palette.py "#24B2A7"` (or `--hsb 175 80 70`). It prints the four hex values and a `palettes.json` entry; then run `palette_check.py` for the tokens.
+- **Why it works:** 137.5° is the golden angle, 360° × 0.382. It lands the accent far from the main hue, but not on the exact complement, so the pair contrasts without looking like a textbook opposite. The light and dark keep the main hue, so the four read as one family.
+- **Two corrections to the reel:**
+  - It writes the light's saturation as "80% − 61.8% = 31%". The 31% is right, but the sum is S × 0.382; 80 − 61.8 would be 18%.
+  - The accent's 95% and the light's 81% brightness are the reel's own choices, not golden-ratio results. The script lets you change them (`--accent-b`, `--light-b`).
+- **What the check did with Golden Teal:**
+  - On dark (#041A18) everything works as made. The orange is the action, with a dark label (9.1:1), and the light teal is the text (10.2:1).
+  - On the light teal page, the orange is nearly invisible (1.1:1). The action becomes bronze #946100 with a white label (5.3:1, and 3.0:1 against the page).
+  - The main teal is never text on light (1.5:1). Use it for shapes, illustration and large areas.
+  - Conclusion: this palette works best dark-first, or on white with the dark teal as text.
+
 ## Use the tokens, not the swatches
 
 `tokens/<palette>.css` gives each palette semantic tokens for light, plus a dark set under `prefers-color-scheme` and `[data-theme="dark"]`:
@@ -93,7 +115,7 @@ Every pair is checked by `scripts/palette_check.py`:
 - text, muted text, label and accent text at 4.5:1;
 - action and strong border against the background at 3:1.
 
-All checked pairs pass for all nine palettes; `report.md` has the full matrix.
+All checked pairs pass for all ten palettes; `report.md` has the full matrix.
 
 **One accent, one place:** the script never uses the palette's loudest colour, or any colour with OKLCH chroma above 0.08, for muted text. If no calm palette colour reads at 4.5:1, it derives a neutral between text and background. Before this rule, the accent leaked into secondary text in several dark sets (lime in Navy Pear, magenta in Galactic Magenta, cyan in Midnight Neon).
 
@@ -122,7 +144,7 @@ What the check changed, because the printed swatches fail as-is:
    - 60% background and surface;
    - 30% text and the secondary colour in large areas;
    - 10% action and accent.
-5. Decide light, dark or both before building (`color-and-theming`). Midnight Neon, Navy Pear, Galactic Magenta and Ember Dusk are dark-first; Apple Modern, Ocean Breeze and Frost Gray light-first.
+5. Decide light, dark or both before building (`color-and-theming`). Midnight Neon, Navy Pear, Galactic Magenta, Ember Dusk and Golden Teal are dark-first; Apple Modern, Ocean Breeze and Frost Gray light-first.
 6. Open `preview.html` to see the palette on real UI, and keep the contrast numbers in the design review.
 
 ## Any other palette
@@ -133,11 +155,12 @@ Add it to `palettes.json` (hex and role per colour), then run:
 python3 scripts/palette_check.py palettes.json .
 ```
 
-It writes the tokens, report and preview. It exits with code 1 if any pair fails. Every colour it had to invent or shift is listed as "derived", with the source colour.
+It writes the tokens, report and preview. It exits with code 1 if any pair fails. Every colour it had to invent or shift is listed as "derived", with the source colour. A light-mode action that has to be shifted is darkened until it carries a white label (4.5:1) and also stands out from the page (3:1). Before 2026-12-09 it only checked the label, and Golden Teal's first run caught that.
 
 ## Files
 
-- `palettes.json`: the nine palettes, with source notes; the one-accent trio's corrected values are explained per palette.
+- `palettes.json`: the ten palettes, with source notes; the one-accent trio's corrected values are explained per palette.
+- `scripts/golden_ratio_palette.py`: four colours from one main colour by the golden ratio (standard library only).
 - `scripts/palette_check.py`: contrast matrix, OKLCH, token derivation, preview; standard library only.
 - `tokens/*.css`: tokens per palette, light and dark.
 - `report.md`: all contrast numbers.

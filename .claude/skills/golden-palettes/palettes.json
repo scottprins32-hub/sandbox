@@ -1,5 +1,5 @@
 {
-  "source": "Carousel 'Most Expensive Colour Pallet in Figma (2026)' by @figma.tutors (figma.expert), read 2026-12-01. Hex values and role names as printed on the slides; tags and descriptions paraphrased. | One-accent trio: Reel by @lnunesdesigns, 'You don't need to keep adding colors, you just need one that makes the other work', read 2026-12-05. Names as on the reel's cards; three of its printed hex labels are wrong (copy-paste), so those values were measured from the video frames instead (+-2 per channel from compression). | Ember Dusk: reel by @marcelodesignxh, 'POV: You mastered color theory', read 2026-12-06; values measured from the cover image.",
+  "source": "Carousel 'Most Expensive Colour Pallet in Figma (2026)' by @figma.tutors (figma.expert), read 2026-12-01. Hex values and role names as printed on the slides; tags and descriptions paraphrased. | One-accent trio: Reel by @lnunesdesigns, 'You don't need to keep adding colors, you just need one that makes the other work', read 2026-12-05. Names as on the reel's cards; three of its printed hex labels are wrong (copy-paste), so those values were measured from the video frames instead (+-2 per channel from compression). | Ember Dusk: reel by @marcelodesignxh, 'POV: You mastered color theory', read 2026-12-06; values measured from the cover image. | Golden Teal: reel by @niki.aroca, 'Golden color ratio', read from a screen recording on 2026-12-09; hex computed from the HSB values shown.",
   "palettes": [
     {
       "key": "apple-modern",
@@ -261,6 +261,34 @@
         },
         {
           "hex": "#ED481E",
+          "role": "accent"
+        }
+      ]
+    },
+    {
+      "key": "golden-teal",
+      "name": "Golden Teal",
+      "mood": [
+        "fresh",
+        "energetic",
+        "balanced"
+      ],
+      "note": "Golden-ratio palette from one colour (reel by @niki.aroca, 'Golden color ratio', read from a screen recording 2026-12-09). Main teal HSB 175/80/70; accent at the golden angle, 175 - 137.5 = 37.5 deg, B 95%; light S x 0.382 (the reel writes '80% - 61.8% = 31%', which is 80 x 0.382), B 81%; dark B 70 x 0.382 = 27%. Hex values computed from those HSB values; the reel's main hex starts '24B', matching #24B2A7. Generate the same for any colour with scripts/golden_ratio_palette.py.",
+      "colors": [
+        {
+          "hex": "#8FCFC9",
+          "role": "background"
+        },
+        {
+          "hex": "#24B2A7",
+          "role": "primary"
+        },
+        {
+          "hex": "#0E4540",
+          "role": "secondary"
+        },
+        {
+          "hex": "#F2AA30",
           "role": "accent"
         }
       ]

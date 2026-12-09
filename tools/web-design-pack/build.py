@@ -68,7 +68,7 @@ for fname, title, skills in GROUPS:
 # scripts and templates
 SCRIPTS = {"check_site.cjs": "point-cloud-editorial-site/scripts/check_site.cjs", "check_hero.cjs": "portfolio-hero-patterns/scripts/check_hero.cjs",
            "shoot.mjs": "web-design-review-loop/scripts/shoot.mjs", "measure_proportions.py": "color-proportion-60-30-10/scripts/measure_proportions.py",
-           "glb_inspect.py": "gltf-web-asset-pipeline/scripts/glb_inspect.py", "palette_check.py": "golden-palettes/scripts/palette_check.py", "launch_check.cjs": "site-launch-check/scripts/launch_check.cjs", "check_story.cjs": "scroll-product-story/scripts/check_story.cjs"}
+           "glb_inspect.py": "gltf-web-asset-pipeline/scripts/glb_inspect.py", "palette_check.py": "golden-palettes/scripts/palette_check.py", "golden_ratio_palette.py": "golden-palettes/scripts/golden_ratio_palette.py", "launch_check.cjs": "site-launch-check/scripts/launch_check.cjs", "check_story.cjs": "scroll-product-story/scripts/check_story.cjs"}
 for dst, src in SCRIPTS.items(): shutil.copy(os.path.join(SK, src), os.path.join(pack, "scripts", dst))
 shutil.copytree(os.path.join(SK, "point-cloud-editorial-site/template"), os.path.join(pack, "templates/point-cloud"))
 shutil.copytree(os.path.join(SK, "scroll-product-story/template"), os.path.join(pack, "templates/scroll-story"))
