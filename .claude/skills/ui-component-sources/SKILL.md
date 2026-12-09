@@ -93,6 +93,10 @@ Nothing was installed or bought, and no component was tested in a browser.
   - **Set it up:** `npx @21st-dev/cli@latest init --client claude` prints the config; `--write` writes it. Create the API key at 21st.dev/mcp and store it as a secret, never in a repository.
   - **Tools:** `search` (free, metadata only), `get_component` (code; counts against the daily limit), `get_inspiration`, `search_logo` (free) and `generate` (21st AI, paid).
   - **For reading only,** most pages have a markdown twin: add `.md` to the page URL.
+  - **Tested 2026-12-09 in a cloud session:**
+    - **Connection:** the server ("21st" 0.1.1, streamable HTTP) answered `initialize` once the key was saved as a network secret for `21st.dev` (Bearer), and listed 57 tools. Beyond the ones above, they include `get_usage` (the daily quota, free), `get_theme`, bookmarks, team libraries, 21st AI takes, video projects and tools for managing your own published components.
+    - **Project config:** `.mcp.json` holds `Authorization: Bearer ${TWENTYFIRST_API_KEY:-proxy-injected}`. In the cloud the proxy replaces the placeholder; locally, set the variable. Claude Code then asks for approval before using the project server.
+    - **Write tools:** `delete_template` is a hard delete. Run the write tools (edit, delete, submit, profile) only when the user asks.
 - **Licence: check it per component.** The code belongs to its author and carries the author's licence, which differs from piece to piece. The terms (last updated 20 July 2026) add rules on top of that, whatever the component's licence says:
   - no scraping or automated collection without written consent;
   - no training AI models on anything from the marketplace;
