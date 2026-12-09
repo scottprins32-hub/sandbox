@@ -177,7 +177,7 @@ h2{font-size:24px;line-height:1.15;margin:14px 0 8px}h2 em{color:var(--accent)}p
 button.ghost{background:transparent;color:var(--text);border:1px solid var(--bstrong)}.chip{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--bs)}
 .card{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--bs);border-radius:12px;padding:12px}.card i{width:40px;height:40px;border-radius:10px;background:var(--decor);flex:none}.card b{display:block}.card span{color:var(--muted);font-size:13px}
 ul{margin:12px 0 0;padding:0;list-style:none;font:12px ui-monospace,Menlo,monospace;color:var(--muted);display:grid;grid-template-columns:1fr 1fr;gap:2px 10px}ul b{color:var(--text)}</style></head><body>
-<h1>Golden palettes</h1><p class="lead">Five palettes turned into semantic tokens; every text pair is computed against WCAG (text 4.5:1, UI 3:1). Light and dark per palette.</p>
+<h1>Golden palettes</h1><p class="lead">''' + str(len(cards) // 2) + ''' palettes turned into semantic tokens; every text pair is computed against WCAG (text 4.5:1, UI 3:1). Light and dark per palette.</p>
 <div class="grid">''' + '\n'.join(cards) + '</div></body></html>'
 
 if __name__ == '__main__':
