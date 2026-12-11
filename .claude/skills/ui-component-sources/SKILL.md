@@ -1,6 +1,6 @@
 ---
 name: ui-component-sources
-description: Decides where to get a ready-made UI piece and how to bring it in safely - free MIT sources (Uiverse HTML/CSS snippets; Watermelon UI, Animata and Audiocn React components via copy-paste or the shadcn registry), 21st.dev (a community marketplace of 12,000+ React and Tailwind components with a 21st MCP server and CLI; 2 free code retrievals a day, licence per component), paid licensed libraries (Snapblocks scroll and cinematic React components, Scroll Shaders WebGL backgrounds, Scrolltide site prompts and templates) and 60fps, a library of recorded iOS interactions to study only - plus the checks every borrowed component must pass (licence, accessibility, reduced motion, tokens, scoped CSS). Use this whenever the user wants a button, loader, toggle, card, animated or scroll-driven component, shader background, audio player or mixer UI, page block or dashboard instead of building one, asks for "nice UI components" or "references so my AI site doesn't look generic", or names any of these sources - even if they never name a library. Main caveat - the paid ones and 21st forbid redistribution, scraping and AI training, the paid ones have no refunds, and 60fps may be studied but never scraped.
+description: Decides where to get a ready-made UI piece and how to bring it in safely - free MIT sources (Uiverse HTML/CSS snippets; Watermelon UI, Animata and Audiocn React components via copy-paste or the shadcn registry), 21st.dev (a community marketplace of 12,000+ React and Tailwind components with a 21st MCP server and CLI; 2 free code retrievals a day, licence per component), Fancy Components (MIT animated and physics React components), ThreeUI (Three.js components, sections and whole landing pages; MIT Community, paid Pro), FeralUI (playful physics React elements, only five MIT npm packages; the other demos may not be copied), paid licensed libraries (Snapblocks scroll and cinematic React components, Scroll Shaders WebGL backgrounds, Scrolltide site prompts and templates) and 60fps, a library of recorded iOS interactions to study only - plus the checks every borrowed component must pass (licence, accessibility, reduced motion, tokens, scoped CSS). Use this whenever the user wants a button, loader, toggle, card, animated or scroll-driven component, shader background, audio player or mixer UI, page block or dashboard instead of building one, asks for "nice UI components" or "references so my AI site doesn't look generic", or names any of these sources - even if they never name a library. Main caveat - the paid ones and 21st forbid redistribution, scraping and AI training, the paid ones have no refunds, and 60fps may be studied but never scraped.
 ---
 
 # UI component sources
@@ -10,6 +10,8 @@ Eight sources from two reels: @louis_rlee (Nov 2026: Uiverse, Watermelon UI, 60f
 - the pricing, licence and terms pages of 60fps, Snapblocks, Scroll Shaders and Scrolltide were read.
 
 A ninth source, **21st.dev**, came from its own promo post (@21st_dev); its pricing, MCP, terms and `llms.txt` pages were read on 2026-12-09.
+
+Three more came from a reel by @anaav.y (Dec 2026, "three sites with ready-made animated stuff"), read from its cover image: **Fancy Components**, **ThreeUI** and **FeralUI**. Their sites, terms and pricing were read on 2026-12-11, the Fancy repository was cloned and read, and the FeralUI npm packages were checked.
 
 Nothing was installed or bought, and no component was tested in a browser.
 
@@ -22,6 +24,9 @@ Nothing was installed or bought, and no component was tested in a browser.
 | Animated React pieces: backgrounds, bento grids, cards, heroes, text effects, skeletons | **Animata** (animata.design) | `.tsx` files to copy into a React + Tailwind project | MIT; free |
 | Audio UI: player, waveform, level meters, faders, knobs, a full mixer, sound pads | **Audiocn** (audiocn.dev) | shadcn registry (`@audiocn/...`), Base UI + Tailwind | MIT; free |
 | Search one huge catalogue of community React pieces (heroes, carousels, glass cards, charts, footers), or let an agent search and install them | **21st.dev** | `.tsx` to copy, `npx shadcn add`, or the 21st MCP and CLI | Licence per component (set by its author). Free: browse all, 2 code retrievals a day across web, MCP and CLI; Builder $6/month (yearly) or $8 (quarterly) for unlimited |
+| Playful animated React pieces: text effects, physics (drag, gravity), image and carousel effects, backgrounds | **Fancy Components** (fancycomponents.dev) | `.tsx` to copy, shadcn-style registry | MIT (Daniel Petho); free |
+| Three.js and WebGL: shader buttons, 3D backgrounds, product heroes, whole 3D landing pages | **ThreeUI** (threeui.com) | Copy-ready source, React or plain Three.js; an MCP server | Community: MIT, free. Pro: $199/year or $299 lifetime (launch prices); commercial and client use allowed |
+| One-off physics toys: a pull-cord light switch, a claw-machine captcha, a jelly blob, pettable fur, animated route maps | **FeralUI** (feralui.dev) | Five npm packages | Those five: MIT. Every other demo on the site is shown, not licensed: do not copy it |
 | How a real app's interaction feels and moves (onboarding swipe, picker, toast, Liquid Glass) | **60fps** (60fps.design) | Screen recordings of iOS apps with motion breakdowns | Free to browse; PRO $15/month or $150/year per seat; MCP a separate plan |
 | Scroll-driven and cinematic React components (3D, cards, drag, hover) | **Snapblocks** (snapblocks.site) | A rebuild prompt for an AI agent; source and a Vite project for the 41 with a live demo | Paid: $79 per 3 months, $139/year, $249 lifetime; 3 free with an account |
 | A moving shader background or a shader-filled button or card | **Scroll Shaders** (scrollshaders.com) | One self-contained WebGL2 file (React or plain JS), or MP4 | Browse free; code paid: $29/month, $129/year, $239 lifetime |
@@ -109,6 +114,39 @@ Nothing was installed or bought, and no component was tested in a browser.
   - Never crawl the catalogue, and never put fetched component code into a skill, a knowledge pack or a template in this library: link to the component page instead.
 - **Typical promo picks** (from the post, Dec 2026): glassmorphism folder cards, a warp carousel, a tilted grid hero, a liquid-glass logo reveal, glowing chart cards and a big-type footer. Showy pieces: one per page at most, and check them against the list below.
 
+## Fancy Components
+
+- **What it is:** `danielpetho/fancy` (MIT, "Copyright (c) 2024 Daniel Petho"; last commit 2026-11-22). About 88 component files in seven folders: background, blocks, carousel, filter, image, physics and text.
+- **Stack:** React 19, Motion, and matter-js for the physics pieces (gravity, drag, collisions). Built on shadcn's registry and docs structure, so pieces copy into a shadcn project the same way as Watermelon or Animata.
+- **Use it for:** a hero headline that types, scrambles or breaks apart, a physics "drop the tags" section, an image trail, a marquee. Showy: one per page, with a `prefers-reduced-motion` path (the checklist below).
+
+## ThreeUI
+
+- **What it is:** a catalogue of Three.js and WebGL work: shader and glass buttons, 3D backgrounds, text animations, product 3D assets, landing-page sections, and over a hundred complete 3D landing pages (product launches, studios, showrooms). It has an MCP server.
+- **Two tiers (read 2026-12-11):**
+  - **Community:** free, MIT; keep any attribution noted on an item.
+  - **Pro:** $199 a year or $299 lifetime, shown as launch prices against $399 and $599. Commercial use, client projects and the finished site for a client are allowed.
+- **Pro terms forbid:**
+  - reselling or redistributing Pro source as an asset, template, library, generator or competing product;
+  - making Pro source extractable by others;
+  - scraping protected Pro source.
+
+  A client who wants to reuse the pieces elsewhere needs their own licence. Refunds only where checkout says so or the law requires.
+- **Fit:** the closest match in this library for `scroll-product-story` and `point-cloud-editorial-site` when the product should be real 3D instead of photos. Three.js is heavy: test on a mid-range phone, lazy-load below the fold, and give a still image under reduced motion (the checklist below; `gltf-web-asset-pipeline` for models).
+
+## FeralUI
+
+- **What it is:** "playful, physics-driven React elements" by Sarthak Navalekar (v0.1.1): pull cords, a claw-machine captcha, fur, crumple, blobs, a gradient builder and more, including the Imgrain iPod demo the reel shows.
+- **What you may actually use:** only five pieces are published on npm under MIT:
+  - `pullcord`: pull-cord light switch;
+  - `playcaptcha`: claw-machine captcha;
+  - `feral-blob`: jelly blob mascot;
+  - `feral-fur`: pettable fur;
+  - `animaps-react`: animated route maps.
+
+  None has install scripts; they need React and, mostly, Motion. The site's own terms (reviewed 27 November 2026) say every other demo is "shown as work", is not licensed, and may not be copied or redistributed. Rebuild an idea in your own code if you like it; never lift a demo's source.
+- **Use it for:** a single delightful moment (an easter egg, a 404 page, an empty state). A claw-machine captcha is a joke, not a security or accessibility control: never use it as a real captcha.
+
 ## Paid libraries: Snapblocks, Scroll Shaders, Scrolltide
 
 All three are licences, not open source. They share the same shape of terms, read on 2026-12-01:
@@ -151,7 +189,7 @@ All three are licences, not open source. They share the same shape of terms, rea
 
 ## Bringing any borrowed component in
 
-1. **Licence:** MIT for Uiverse, Watermelon, Animata and Audiocn: keep the notice or a credit comment. 21st.dev: the licence on that component's page, plus 21st's terms (a link back if you republish it). Snapblocks, Scroll Shaders and Scrolltide: a paid per-person licence, nothing redistributed. 60fps gives no code licence; it is reference only.
+1. **Licence:** MIT for Uiverse, Watermelon, Animata and Audiocn: keep the notice or a credit comment. 21st.dev: the licence on that component's page, plus 21st's terms (a link back if you republish it). Fancy Components and ThreeUI Community: MIT. ThreeUI Pro: a paid licence, nothing redistributed. FeralUI: only its five npm packages; the rest is not licensed. Snapblocks, Scroll Shaders and Scrolltide: a paid per-person licence, nothing redistributed. 60fps gives no code licence; it is reference only.
 2. **Semantics:** a real `button`, `a`, `input` or `label`; a name for every control; state exposed (`aria-pressed`, `aria-checked`, `aria-expanded`). See `ui-signifiers-and-states`.
 3. **Keyboard:** reachable with Tab, works with Enter or Space, with a visible `:focus-visible` style.
 4. **Motion:** a `prefers-reduced-motion` path. No infinite loops on things people read; loaders stop when the work is done. Scroll-jacking (smooth-scroll libraries, pinned sections) must not break keyboard scrolling, anchor links or the browser's back button.
@@ -166,5 +204,6 @@ All three are licences, not open source. They share the same shape of terms, rea
 - The Watermelon MCP's analytics claim, and its registry contents at install time.
 - Uiverse elements newer than the 2024 archive.
 - 60fps, Snapblocks, Scroll Shaders and Scrolltide content behind their paywalls, and their accessibility and performance claims.
+- Fancy, ThreeUI and FeralUI components in a browser; ThreeUI Pro content and what FeralUI's "Premium" offers.
 - 21st.dev components in a browser, the licence of any particular component, and the MCP's full tool list (the server's `tools/list` is authoritative).
 - Animata's and Audiocn's components in a browser, and Audiocn's slug for each component (check the docs page).

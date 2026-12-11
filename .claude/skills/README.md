@@ -184,6 +184,7 @@ A ranked list from skillleaderboard.com ("Top 10 Fastest Growing Claude Skills",
 `ui-component-sources` says where to get a ready-made UI piece and the checks a borrowed component must pass before it ships:
 - free MIT sources: Uiverse for HTML/CSS; Watermelon UI, Animata and Audiocn (audio players, meters, mixers) for React and Tailwind;
 - 21st.dev, a marketplace of 12,000+ community React components with an MCP server (2 free retrievals a day, licence per component);
+- Fancy Components (MIT animated and physics React pieces), ThreeUI (Three.js components and 3D landing pages; MIT Community, paid Pro) and FeralUI (only five MIT npm packages; its other demos may not be copied);
 - paid licences: Snapblocks (scroll and cinematic React components), Scroll Shaders (WebGL backgrounds) and Scrolltide (site prompts), whose terms forbid redistribution and AI training and give no refunds;
 - 60fps for studying real app interactions, never scraping them.
 
