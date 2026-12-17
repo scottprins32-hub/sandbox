@@ -190,6 +190,7 @@ All three are licences, not open source. They share the same shape of terms, rea
 ## Bringing any borrowed component in
 
 1. **Licence:** MIT for Uiverse, Watermelon, Animata and Audiocn: keep the notice or a credit comment. 21st.dev: the licence on that component's page, plus 21st's terms (a link back if you republish it). Fancy Components and ThreeUI Community: MIT. ThreeUI Pro: a paid licence, nothing redistributed. FeralUI: only its five npm packages; the rest is not licensed. Snapblocks, Scroll Shaders and Scrolltide: a paid per-person licence, nothing redistributed. 60fps gives no code licence; it is reference only.
+   Code offered through a "comment CODE to get the source" reel (for example a dashboard showcase by @code.xr, reviewed 17 December 2026) comes with no repository and no licence up front: treat it as unlicensed until a source with a licence file is in hand, and prefer the sources above. The snippet such a reel shows is often decoration and need not match the interface in the video.
 2. **Semantics:** a real `button`, `a`, `input` or `label`; a name for every control; state exposed (`aria-pressed`, `aria-checked`, `aria-expanded`). See `ui-signifiers-and-states`.
 3. **Keyboard:** reachable with Tab, works with Enter or Space, with a visible `:focus-visible` style.
 4. **Motion:** a `prefers-reduced-motion` path. No infinite loops on things people read; loaders stop when the work is done. Scroll-jacking (smooth-scroll libraries, pinned sections) must not break keyboard scrolling, anchor links or the browser's back button.
