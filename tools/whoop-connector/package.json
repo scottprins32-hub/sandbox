@@ -1,0 +1,9 @@
+{
+  "name": "whoop-connector",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Read-only WHOOP MCP connector for claude.ai, with its own OAuth. No dependencies.",
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node test/test.js" }
+}
