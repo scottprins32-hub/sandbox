@@ -484,6 +484,10 @@ promise. If you can't restore fully, say what undo will and won't bring back.
 - **Splitting one form across five screens to look shorter.** Page transitions cost more than scrolling, and
   each page boundary is an abandonment opportunity. Split when steps are genuinely sequential or dependent;
   don't split for cosmetics.
+- **Email first, password on the next screen, with the email gone.** The password form then has no username, so
+  a password manager may not know which login to fill. Split only when the email decides what comes next (single
+  sign-on, passkey, new account); the recipe is in `references/forms.md`.
+- **A fingerprint or face icon as decoration.** It promises a biometric login. Show it only where one starts.
 - **Optimistic UI on money.** Rendering "Payment successful" before the authorisation returns. When it fails
   you have created a user who believes they bought something.
 - **Fake progress.** Progress bars that don't track anything, "analysing…" delays over an instant lookup,

@@ -227,6 +227,14 @@ The **raised (physical) button** is three cues at once — a lit top edge, a sha
 
 This is a deliberate stylistic commitment, not a neutral default: legible and satisfying, and it dates a UI fast if applied everywhere. Use it on one control — usually the primary action — and let everything else stay flat. `taste-frontend-design` owns that judgment; `ui-signifiers-and-states` owns the rest of the state matrix these values plug into.
 
+**Soft UI (neumorphism)** builds everything from a light and a dark shadow on one background colour. Treat it as decoration, not as a way to draw controls:
+
+- **Fine on** a card, a dial or a toggle track that holds something already recognisable by its own contrast.
+- **Not enough for an input.** The field's edge is what says "type here", so it needs 3:1 against its surroundings (WCAG 1.4.11), by border, underline or fill. W3C's explanation folds a drop shadow into the nearest colour, so the shadow does not count as an edge. Keep the soft look and add a 1px border that passes.
+- **A button passes on its label or icon alone** if that is legible; the criterion asks for no visible boundary. Give the primary button a solid fill anyway, or it looks the same as every other raised shape.
+- The style also pulls helper text towards the background. Measure it: 4.5:1.
+- The whole look disappears in forced-colors (move 8), so every soft surface needs the border fallback there.
+
 **Keep inset tokens separate from elevation tokens.** `box-shadow` is a single property, so a component needing both a cast shadow and an inset highlight must compose them in one declaration — store `--elevation-2` and `--edge-highlight` separately and concatenate at the use site.
 
 ### 8. Border, shadow, or surface step — three signals, three costs — *craft, with one law*
@@ -462,6 +470,7 @@ Verify it, do not trust it: screenshot over a **pure white** test image and samp
 - **A global black shadow token used over coloured sections.** Muddy. Override `--shadow-hsl` per section.
 - **A shadow that only ever got looked at on white**, and **elevation that contradicts z-index**.
 - **Shadow as the sole boundary.** Deleted in forced-colors; invisible in dark mode. Pair with a border.
+- **Soft-UI inputs whose only edge is a pair of shadows.** Pretty in a reel, invisible as a field. Add a 3:1 border.
 - **White or coloured glow to fake dark-mode elevation.** Reads as emission. Use a lighter surface.
 - **A flat full-bleed scrim.** Pays contrast cost across the whole image to buy it in one corner.
 - **A scrim opacity chosen by looking at one photograph.** The next photo is a snowfield.
@@ -491,6 +500,7 @@ Run against the screen or the PR diff.
 - [ ] `backdrop-filter` panels carry contrast in the tint, ship `-webkit-`, have an `@supports` fallback that raises the tint, honour `prefers-reduced-transparency` without depending on it, and are not full-viewport behind a scroll region. Profiled on a low-end device.
 - [ ] Focus rings on elevated surfaces clear 3:1 against the surface they land on (WCAG 1.4.11) — including over a scrim on a photo.
 - [ ] Elevation changes on hover/press respect `prefers-reduced-motion` for the transform component (`design-motion-principles`).
+- [ ] Every input is recognisable with `box-shadow: none`: its border, underline or fill reaches 3:1 (WCAG 1.4.11).
 - [ ] Nothing in the depth system carries meaning by shadow alone (WCAG 1.4.1) — "selected" is not "has a shadow".
 
 ## Sources

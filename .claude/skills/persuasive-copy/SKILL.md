@@ -25,6 +25,9 @@ diagnosis right and most of the technique picks itself.
 - Someone says the product "doesn't explain itself", "sounds corporate", "sounds salesy", or "nobody clicks".
 - You are localising an interface, or the product serves two audiences in two languages.
 
+Writing the **homepage of a service business** from scratch? Start from the seven-part order in
+`references/story-homepage.md` (customer as hero, business as guide), then use the moves below on each line.
+
 Go elsewhere when: the screen is a **pricing page, paywall, plan comparison or checkout summary** and the
 question is what goes on it and in what order → `decision-screen-design`; this skill owns how each line is
 worded, that one owns the composition of the commitment moment. The question is **where the eye lands** →
@@ -580,6 +583,8 @@ jurisdiction- and date-specific and are the fastest way for a document like this
   and compromise effects, charm pricing, social proof and the boomerang, credibility, reciprocity, scarcity,
   peak-end, plain language, and the first-person CTA. Read it when someone quotes a number at you, or when you
   need to decide whether a technique is worth building.
+- `references/story-homepage.md` — a seven-part homepage order for service businesses (after StoryBrand), with a
+  Dutch example, the rules that keep its promises true, and when not to use it.
 - `references/localisation-and-register.md` — formality and the T–V distinction, choosing a register per
   surface, what breaks when persuasive copy is translated, ICU plurals and interpolation, text expansion,
   and a review process for bilingual products. Read it before localising anything, or when one product

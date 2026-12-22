@@ -113,6 +113,22 @@ different levers and both matter on mobile.
 - Ship a show/hide toggle instead of a confirm-password field. Give the toggle an accessible label that
   changes with state (`aria-pressed`), and when a page has more than one password field, make each toggle's
   accessible name unique so it's clear which field it controls.
+- **Sign-in in two steps** (email, then password): keep it one `<form>` and only reveal the password field, as
+  web.dev advises. If it has to be two pages, repeat the email in the password form so password managers can
+  match the login; Chromium's guidance allows hiding that field with CSS:
+
+  ```html
+  <form method="post" action="/login">
+    <p>Inloggen als <strong>sam@example.com</strong> <a href="/login">Ander adres</a></p>
+    <input type="email" name="email" autocomplete="username" value="sam@example.com" hidden>
+    <label for="current-password">Wachtwoord</label>
+    <input id="current-password" name="password" type="password" autocomplete="current-password" required>
+    <button>Inloggen</button>
+  </form>
+  ```
+
+  Show which address is being used and a way back, keep the email when they go back, and test it with a real
+  password manager. Blocking password managers or paste can fail WCAG 3.3.8.
 - Never block paste. It breaks password managers and pushes users to weaker, memorable passwords.
 - Don't truncate silently. If you cap length, say so.
 
