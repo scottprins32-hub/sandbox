@@ -33,7 +33,7 @@ SITE = Path(__file__).resolve().parent.parent
 SRC = SITE / "src"
 DOMAIN = "https://dilek-chicken.nl/"
 PREVIEW = False  # set by --preview: noindex everywhere, absolute URLs point at the preview host
-VERSION = "3"  # bump when site.css / site.js change, to bust caches
+VERSION = "9"  # bump when site.css / site.js change, to bust caches
 
 EMAIL = "info@dilek-chicken.nl"
 SOCIAL = [
@@ -57,20 +57,20 @@ LOCATIONS = [
 GRILLWORST = "Smaken: naturel, kaas of madame jeanette."
 HOTDOG = "Smaken: naturel, pittig of mix."
 MENU = [
-    dict(id="kip", title="Hele kip & kippenbouten", intro="Gegrild aan het spit, met onze eigen kruidenmix.",
+    dict(id="kip", title="Hele kip & kippenbouten",
          imgs=[("cut-hele-kip", "Twee goudbruin gegrilde hele kippen op een zwarte schaal"),
                ("cut-kippenbouten", "Gegrilde kippenbouten op een zwarte schaal")],
-         groups=[dict(note="Vers van het spit.", items=[
+         groups=[dict(items=[
              dict(n="Hele kip", p="11,99"),
              dict(n="Kippenbouten", q="1 kg", p="14,99"),
          ])]),
-    dict(id="borrel", title="Borrelhapjes & vleugels", intro="Krokant, kleverig en perfect om te delen.",
+    dict(id="borrel", title="Borrelhapjes & vleugels",
          imgs=[("cut-borrelhapjes", "Een schaal krokante kippenvleugels en borrelhapjes")],
-         groups=[dict(note="Krokante kippenvleugels en hapjes.", items=[
+         groups=[dict(items=[
              dict(n="Borrelhapjes", q="500 g", p="7,99"),
              dict(n="Borrelhapjes", q="1 kg", p="14,99"),
          ])]),
-    dict(id="worst", title="Grillworst & hotdogs", intro="Per stuk, per zak of in een vers broodje.",
+    dict(id="worst", title="Grillworst & hotdogs",
          imgs=[("cut-grillworst", "Een stapel grillworsten, een paar in plakken gesneden"),
                ("cut-hotdog-pittig", "Een broodje hotdog op een zwarte schaal")],
          groups=[
@@ -83,21 +83,21 @@ MENU = [
              dict(label="Hotdogs", note=HOTDOG, items=[
                  dict(n="Hotdog", q="1 stuk", p="3,49"),
                  dict(n="Hotdog", q="5 stuks", p="15,49"),
-                 dict(n="Broodje hotdog", p="6,99", badge="#1 bestseller"),
+                 dict(n="Broodje hotdog", p="6,99"),
              ]),
          ]),
-    dict(id="kipvingers", title="Kipvingers", intro="Goudbruin, krokant en altijd vers uit de pan.",
+    dict(id="kipvingers", title="Kipvingers",
          imgs=[("cut-kipvingers", "Een schaal kipvingers met drie sausjes")],
-         groups=[dict(note="Krokante kipvingers.", items=[
+         groups=[dict(items=[
              dict(n="Broodje of bakje kipvingers", p="6,99"),
              dict(n="Kipvingers", q="500 g", p="12,99"),
              dict(n="Kipvingers", q="1 kg", p="24,99"),
          ])]),
-    dict(id="salon", title="Kipsalon & krieltjes", intro="Voor als je honger serieus is.",
+    dict(id="salon", title="Kipsalon & krieltjes",
          imgs=[("cut-krieltjes", "Een bakje geroosterde krieltjes met mayonaise")],
          groups=[
              dict(items=[dict(n="Kipsalon", p="10,99", d="Met toppings als sla, tomaat, komkommer en kaas.")]),
-             dict(label="Krieltjes", note="Geroosterde krieltjes.", items=[
+             dict(label="Krieltjes", items=[
                  dict(n="Krieltjes", q="bakje", p="4,49"),
                  dict(n="Krieltjes", q="500 g", p="7,99"),
                  dict(n="Krieltjes", q="1 kg", p="13,99"),
@@ -107,48 +107,49 @@ MENU = [
 
 PACKAGES = [
     dict(id="klein", name="Klein pakket", people="10–15 personen", price="199,99",
-         items=["10 kippenbouten", "3 kg borrelhapjes en vleugels", "3 kg kipvingers", "3 kg krieltjes", "Diverse sauzen"]),
+         items=["10 kippenbouten", "3 kg borrelhapjes en vleugels", "3 kg kipvingers", "3 kg krieltjes", "diverse sauzen"]),
     dict(id="medium", name="Medium pakket", people="20–30 personen", price="399,99",
          items=["5 hele kippen", "20 kippenbouten", "5 kg borrelhapjes en vleugels", "5 kg kipvingers", "5 kg krieltjes",
-                "Diverse sauzen"]),
+                "diverse sauzen"]),
     dict(id="groot", name="Groot pakket", people="40–50 personen", price="699,99",
          items=["10 hele kippen", "40 kippenbouten", "8 kg borrelhapjes en vleugels", "8 kg kipvingers", "8 kg krieltjes",
-                "Diverse sauzen"]),
+                "diverse sauzen"]),
     dict(id="maat", name="Op maat", people="Jij kiest", price=None,
-         items=["Gevulde broodjes naar keuze", "Kies je eigen gerechten", "Bepaal de hoeveelheden",
-                "Speciale wensen mogelijk", "Persoonlijk advies"]),
+         items=["Gevulde broodjes", "je eigen gerechten en hoeveelheden",
+                "persoonlijk advies"]),
 ]
 
 NAV = [("menu", "Menu", "menu/"), ("catering", "Catering", "catering/"),
-       ("vacatures", "Vacatures", "vacatures/"), ("contact", "Contact", "contact/")]
+       ("contact", "Locaties", "contact/")]
+FOOTER_NAV = NAV + [("vacatures", "Vacatures", "vacatures/"), ("privacy", "Privacy", "privacy/")]
 
 PAGES = [
     dict(src="home.html", out="index.html", path="", nav="home",
-         title="Dilek Chicken · Kip eten doe je bij Dilek",
+         title="Dilek Chicken | Halal gegrilde kip in Amsterdam en Haarlem",
          description="Elke dag vers gegrilde kip, kippenbouten, kipvingers en grillworst. 100% halal. "
                      "In Amsterdam Osdorp, Westpoort en Haarlem.",
-         preload=("kip-grillen", "(min-width: 900px) 40vw, 100vw"), ld="org"),
+         preload=("kip-grillen", "(min-width: 900px) 45vw, 100vw"), ld="org"),
     dict(src="menu.html", out="menu/index.html", path="menu/", nav="menu",
-         title="Menu · Dilek Chicken",
+         title="Menu | Dilek Chicken",
          description="Het hele menu van Dilek Chicken met prijzen: hele kip, kippenbouten, borrelhapjes, "
                      "grillworst, hotdogs, kipvingers, kipsalon en krieltjes.",
          preload=("grill-vlam", "(min-width: 900px) 32vw, 92vw"), ld="menu"),
     dict(src="catering.html", out="catering/index.html", path="catering/", nav="catering",
-         title="Catering · Dilek Chicken",
+         title="Catering | Dilek Chicken",
          description="Gegrilde kip voor je feest of evenement. Pakketten voor 10 tot 50 personen vanaf € 199,99, "
                      "gratis bezorgd. Bestel minimaal 24 uur van tevoren.",
          preload=("tafel-hele-kip", "(min-width: 900px) 32vw, 92vw")),
     dict(src="vacatures.html", out="vacatures/index.html", path="vacatures/", nav="vacatures",
-         title="Vacatures · Werken bij Dilek Chicken",
-         description="Werk mee aan de lekkerste gegrilde kip van de stad. We zoeken medewerkers bediening "
+         title="Vacatures | Werken bij Dilek Chicken",
+         description="We zoeken medewerkers bediening "
                      "en een kok / grillmeester.",
          preload=("broodjes-geven", "(min-width: 900px) 32vw, 92vw")),
     dict(src="contact.html", out="contact/index.html", path="contact/", nav="contact",
-         title="Contact & locaties · Dilek Chicken",
+         title="Contact & locaties | Dilek Chicken",
          description="Adressen, openingstijden en telefoonnummers van Dilek Chicken in Osdorp, Westpoort en Haarlem.",
          preload=("kipvingers-saus", "(min-width: 900px) 32vw, 92vw"), ld="org"),
     dict(src="privacy.html", out="privacy/index.html", path="privacy/", nav="privacy",
-         title="Privacy · Dilek Chicken", description="Privacyverklaring van Dilek Chicken.", robots="noindex"),
+         title="Privacy | Dilek Chicken", description="Privacyverklaring van Dilek Chicken.", robots="noindex"),
 ]
 
 IMAGES = json.loads((SRC / "images.json").read_text(encoding="utf-8"))
@@ -228,7 +229,7 @@ def item_html(it):
 
 def menu_html():
     out = []
-    for i, c in enumerate(MENU, 1):
+    for c in MENU:
         imgs = "".join(
             f'<div class="menu-cut">{{{{pic {s} | {a} | sizes="(min-width: 900px) 30vw, 80vw"}}}}</div>' for s, a in c["imgs"])
         groups = []
@@ -239,9 +240,7 @@ def menu_html():
             groups.append(f'<div class="menu-group">{label}{note}<ul class="menu-list">{items}</ul></div>')
         out.append(f'''<section class="menu-cat" id="{c['id']}" aria-labelledby="{c['id']}-t">
   <div class="menu-cat-head">
-    <p class="eyebrow">{i:02d} / {len(MENU):02d}</p>
     <h2 class="h2" id="{c['id']}-t">{c['title']}</h2>
-    <p class="menu-cat-intro">{c['intro']}</p>
     <div class="menu-cuts">{imgs}</div>
   </div>
   <div class="menu-cat-body">{''.join(groups)}</div>
@@ -256,10 +255,10 @@ def packages_html():
                  else '<p class="pkg-price pkg-price-text">Prijs op maat</p>')
         lis = "".join(f"<li>{x}</li>" for x in p["items"])
         out.append(f'''<article class="pkg">
-  <header class="pkg-head"><p class="eyebrow">{'Pakket' if p['price'] else 'Pakket naar wens'}</p><h3 class="pkg-name">{p['name'].replace(' pakket', '')}</h3><p class="pkg-people">{p['people']}</p></header>
+  <header class="pkg-head"><h3 class="pkg-name">{p['name'].replace(' pakket', '')}</h3><p class="pkg-people">{p['people']}</p></header>
   {price}
   <ul class="pkg-list">{lis}</ul>
-  <a class="btn btn-ink pkg-pick" href="#aanvraag" data-pick="{p['id']}">Kies {p['name'].replace(' pakket', '').lower() if p['price'] else 'op maat'}</a>
+  <a class="btn btn-ink pkg-pick" href="#aanvraag" data-pick="{p['id']}">Kies {p['name'].lower()}</a>
 </article>''')
     out.append("</div>")
     return "\n".join(out)
@@ -270,7 +269,7 @@ def package_options_html():
     for p in PACKAGES:
         price = f"€ {p['price']}" if p["price"] else "Prijs op maat"
         out.append(f'''<label class="choice"><input type="radio" name="pakket" value="{p['id']}" data-name="{p['name']}" data-people="{p['people']}" data-price="{p['price'] or ''}" data-items="{esc('|'.join(p['items']))}" required>
-  <span class="choice-body"><span class="choice-name">{p['name']}</span><span class="choice-meta">{p['people']} · {price}</span></span></label>''')
+  <span class="choice-body"><span class="choice-name">{p['name']}</span><span class="choice-meta">{p['people']}, {price}</span></span></label>''')
     return "\n".join(out)
 
 
@@ -346,15 +345,17 @@ def head(page, root):
 <meta property="og:image" content="{DOMAIN}assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Dilek Chicken: elke dag vers van het spit">
+<meta property="og:image:alt" content="Dilek Chicken: halal gegrilde kip">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#17110d">
+<meta name="theme-color" content="#c4271b">
 <link rel="icon" href="{root}assets/icons/favicon.ico" sizes="48x48">
 <link rel="icon" href="{root}assets/icons/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="{root}assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="{root}site.webmanifest">
+<link rel="preload" href="{root}assets/fonts/alfa-slab-subset.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{root}assets/fonts/archivo-subset.woff2" as="font" type="font/woff2" crossorigin>
 {preload}<link rel="stylesheet" href="{root}assets/css/site.css?v={VERSION}">
+<script type="speculationrules">{{"prefetch":[{{"source":"document","where":{{"and":[{{"href_matches":"/*"}},{{"not":{{"selector_matches":"[target=_blank], [download]"}}}}]}},"eagerness":"moderate"}}]}}</script>
 <script>document.documentElement.classList.add('js');setTimeout(function(){{if(!window.__dilek)document.documentElement.classList.remove('js')}},2500)</script>
 <script src="{root}assets/js/site.js?v={VERSION}" defer></script>
 {ld}</head>'''
@@ -374,11 +375,9 @@ def header(page, root):
     <nav class="nav" id="site-nav" aria-label="Hoofdmenu">
       <ul class="nav-list">{''.join(links)}</ul>
       <div class="nav-sheet-extra">
-        <a class="btn btn-gold" href="{root}#locaties">Vind je Dilek</a>
         <p class="nav-socials">{socials}</p>
       </div>
     </nav>
-    <a class="btn btn-red header-cta" href="{root}#locaties">Vind je Dilek</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr-only" data-label>Menu openen</span><span class="burger" aria-hidden="true"></span></button>
   </div>
 </header>'''
@@ -387,14 +386,13 @@ def header(page, root):
 def mobile_bar(page, root):
     mail_jobs = f"mailto:{EMAIL}?subject=" + quote("Sollicitatie")
     bars = {
-        "catering": [("Bel ons", tel(LOCATIONS[0]["phone"]), False), ("Aanvraag doen", "#aanvraag", True)],
-        "vacatures": [("Locaties", f"{root}#locaties", False), ("Solliciteer", mail_jobs, True)],
-        "menu": [("Catering", f"{root}catering/", False), ("Route & tijden", f"{root}#locaties", True)],
-        "contact": [("Menu", f"{root}menu/", False), ("Route & tijden", "#locaties", True)],
+        "catering": ("Vraag catering aan", "#aanvraag"),
+        "vacatures": ("Mail je sollicitatie", mail_jobs),
+        "contact": ("Bekijk route en openingstijden", "#locaties"),
     }
-    items = bars.get(page["nav"], [("Menu", f"{root}menu/", False), ("Route & tijden", f"{root}#locaties", True)])
-    links = "".join(f'<a class="mbar-btn{" mbar-main" if main else ""}" href="{esc(h)}">{t}</a>' for t, h, main in items)
-    return f'<nav class="mbar" aria-label="Snelkoppelingen">{links}</nav>'
+    text, href = bars.get(page["nav"], ("Bekijk route en openingstijden", f"{root}#locaties"))
+    return (f'<nav class="mbar" aria-label="Snelkoppeling">'
+            f'<a class="mbar-btn" href="{esc(href)}">{text}</a></nav>')
 
 
 def footer(page, root):
@@ -403,15 +401,15 @@ def footer(page, root):
         cols.append(f'''<div class="f-col">
         <h2 class="f-h">{loc['name']}</h2>
         <address>{loc['street']}<br>{loc['postcode']} {loc['city']}</address>
-        <p class="f-hours">Ma – zo · {loc['opens']} – {loc['closes']}</p>
-        <p><a href="{tel(loc['phone'])}">{phone_fmt(loc['phone'])}</a> · <a href="{esc(route_url(loc))}" target="_blank" rel="noopener">Route</a></p>
+        <p class="f-hours">Ma t/m zo {loc['opens']} – {loc['closes']}</p>
+        <p><a href="{tel(loc['phone'])}">{phone_fmt(loc['phone'])}</a> <a href="{esc(route_url(loc))}" target="_blank" rel="noopener">Route</a></p>
       </div>''')
     socials = "".join(f'<li><a href="{u}" rel="noopener" target="_blank">{n}</a></li>' for n, u in SOCIAL)
-    nav = "".join(f'<li><a href="{root}{h}">{label}</a></li>' for _, label, h in NAV)
+    nav = "".join(f'<li><a href="{root}{h}">{label}</a></li>' for _, label, h in FOOTER_NAV)
     return f'''<footer class="site-footer">
   <div class="wrap">
     <div class="f-top">
-      <p class="f-slogan">Kip eten doe je bij <em>Dilek&nbsp;Chicken.</em></p>
+      <p class="f-slogan">Kip eten doe je bij Dilek&nbsp;Chicken</p>
       <img class="f-mascot" src="{root}assets/img/mascot-320.webp" width="320" height="320" alt="" loading="lazy" decoding="async">
     </div>
     <div class="f-grid">
@@ -424,8 +422,8 @@ def footer(page, root):
       </div>
     </div>
     <div class="f-bottom">
-      <ul class="f-nav">{nav}<li><a href="{root}privacy/">Privacy</a></li></ul>
-      <p>© <span data-year>2026</span> Dilek Chicken · Het spit staat nooit stil.</p>
+      <ul class="f-nav">{nav}</ul>
+      <p>© <span data-year>2026</span> Dilek Chicken</p>
     </div>
   </div>
 </footer>

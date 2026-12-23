@@ -2,14 +2,11 @@
 
 A redesign of [dilek-chicken.nl](https://dilek-chicken.nl): static HTML, one CSS file and one small script, with no frameworks. The page URLs match the current site (`/menu/`, `/catering/`, `/vacatures/`, `/contact/`), so the switch-over needs no redirects.
 
-**Idea:** *het spit staat nooit stil* (the spit never stops). On the homepage the headline sits on a rotisserie drum that turns. Each phrase is skewered on a steel rod, the drum turns one phrase every few seconds, scrolling spins it, and it settles when you stop. The subpage titles use the same skewer and click into place when the page loads. Everything else is kept quiet and fast. Prices are never hidden behind an animation.
+**Idea:** *het spit staat nooit stil* (the spit never stops). The homepage opens in Dilek red: "Halal gegrilde kip bij **Dilek**", as wide as the column, on a rotisserie drum with a steel rod through it. The drum turns through the three locations, on its own and with scrolling, and drives a heat haze over the grill photo. The rest is type, prices and flat colour.
 
-The spit is one system with three outputs:
-- **The drum.** It turns on its own, on scroll, or by hand: drag it with a mouse and fling it, and it coasts and lands on a phrase.
-- **The heat.** A WebGL heat haze with rising embers sits over the grill photo and flares up when the spit spins fast.
-- **The sound (optional).** The sizzle is synthesized in the browser, its crackle speeds up with the heat, and it clicks as each phrase lands. It is off by default.
+**House rules:** no small labels above headings, no beige, no rows of matching cards, no made-up stats or filler copy. No arrows on links, dots between words, pulsing status dots, pills, soft glows or sections that fade in on scroll. Three links in the menu, one button per screen that says what it does, prices up front, real reviews only (quoted word for word). Headings are in Alfa Slab One, a heavy slab like the logo.
 
-Page changes reuse the idea: the old page tips away and the new one turns in, using the browser's native view transitions.
+Page changes reuse the idea: the old page tips away and the new one turns in, using the browser's native view transitions. Links are prefetched when you hover over them (Speculation Rules), so the page turn is instant.
 
 ## Preview
 
@@ -45,27 +42,20 @@ This rewrites the HTML pages, `sitemap.xml` and the structured data Google reads
 - **Catering "bon":** the form writes a live receipt as you fill it in. Submitting opens the visitor's mail app with the request filled in. No backend is needed, and nothing pretends to have been sent.
 - Full menu with prices, each category with its own section and sticky category chips.
 - Mobile action bar with the main action for each page (route, call, request, apply).
-- Self-hosted fonts (Archivo + DM Mono, OFL). No Google requests, no cookies, no trackers.
-- AVIF images with WebP fallback, in two sizes each, with width and height set so nothing shifts. Photos open up as they scroll in, using CSS scroll-driven animation (no JS).
+- Self-hosted fonts (Alfa Slab One + Archivo, OFL). No Google requests, no cookies, no trackers.
+- AVIF images with WebP fallback, in two sizes each, with width and height set so nothing shifts.
 - **Heat haze policy:** it only runs on desktops with a real GPU. Phones, Save-Data users and software WebGL (VMs, headless browsers) get the plain photo. It renders at about 30 fps while the spit is idle, and it stops when off-screen, paused or in a background tab. Add `?heat=1` to the URL to force it on for a demo.
 - The Archivo font is subset to the glyphs and weight/width ranges the site uses (90 KB → 55 KB).
-- Accessibility: skip link, visible focus, one `h1` per page, real links, alt text, reduced-motion substitutes, and a pause control for the turning spit and the heat. With reduced motion on, the drum, heat, sound, page transitions and photo reveals all switch off. axe reports no violations on any page at 390px and 1440px.
+- Accessibility: skip link, visible focus, one `h1` per page, real links, alt text, reduced-motion substitutes, and a pause control for the turning spit and the heat. With reduced motion on, the drum, heat and page transitions all switch off. axe reports no violations on any page at 390px and 1440px.
 
-**Lighthouse** (production build behind gzip, Lighthouse 12; the online preview's noindex lowers its SEO score):
-
-| | Performance | Accessibility | Best practices | SEO | LCP | CLS |
-|---|---|---|---|---|---|---|
-| Phone (home) | 97 | 100 | 100 | 100 | 2.5 s | 0.015 |
-| Phone (menu, catering, vacatures, contact) | 98–100 | 100 | 100 | 100 | 1.7–2.3 s | 0 |
-| Desktop (all five pages) | 100 | 100 | 100 | 100 | 0.5–0.6 s | 0 |
 
 ## Before launch
 
 - [ ] **Allergen information** (EU 1169/2011): replace the stub on `/menu/`.
 - [ ] **Privacy statement**: replace the stub on `/privacy/` with approved wording (retention period, rights, contact).
-- [ ] **Confirm facts** taken from the current site: all prices, opening hours, "4,8 / 2.500+ reviews" (and link to the source), "#1 bestseller", "gratis bezorging" (and the delivery area), "100% halal", "sinds 2014".
+- [ ] **Confirm facts** taken from the current site: all prices, opening hours, "gratis bezorging" (and the delivery area), "100% halal", "sinds 2014".
 - [ ] **Reviews**: confirm the three reviewers agree to being quoted by name (they appear on the current site).
-- [ ] **"Eerst proeven"** step: based on customer reviews. Confirm with the owners that it is still common.
+- [ ] **"Eerst proeven"** photo: based on customer reviews. Confirm with the owners that it is still common.
 - [ ] **Westpoort postcode**: the site says 1046 BB, OpenStreetMap lists 1043. Confirm.
 - [ ] **Photos and logo**: taken from the current site. Get the originals and usage rights from the client or photographer, plus a vector logo (the icons are upscaled from a 1024px PNG).
 - [ ] **Catering form**: works through `mailto:`. For delivery without a mail app, connect a form service (e.g. Formspree or Basin) [confirm: price].
