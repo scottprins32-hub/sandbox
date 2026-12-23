@@ -60,7 +60,6 @@
   function initSpit(hero) {
     const spit = $('.spit', hero);
     const drum = spit && $('.drum', spit);
-    const title = $('.hero-title', hero);
     const btn = $('.spit-toggle', hero);
     const faces = drum ? $$('.face', drum) : [];
     const N = faces.length;
@@ -98,24 +97,6 @@
       else state.vel = 0;
     };
     const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
-
-    // Size the type so the longest phrase exactly fills the column, at any width.
-    const probe = document.createElement('span');
-    probe.setAttribute('aria-hidden', 'true');
-    probe.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap;padding-right:.2em;pointer-events:none';
-    title.appendChild(probe);
-    const fit = () => {
-      title.style.removeProperty('--spit-size');
-      const avail = spit.clientWidth;
-      const widest = Math.max(...faces.map((f) => { probe.textContent = ($('.face-big', f) || f).textContent; return probe.offsetWidth; }));
-      if (!widest) return;
-      const fs = parseFloat(getComputedStyle(title).fontSize);
-      title.style.setProperty('--spit-size', `${Math.min(168, Math.floor((fs * avail * 0.98) / widest))}px`);
-    };
-    let rz = 0;
-    window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(fit, 120); });
-    (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
-    fit();
 
     paint();
     ready(hero);

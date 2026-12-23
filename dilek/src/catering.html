@@ -3,10 +3,9 @@
 <section class="page-hero" aria-labelledby="page-t">
   <div class="wrap page-hero-grid">
     <div>
-      <p class="eyebrow">Catering · 10 tot 50 personen</p>
       <div class="skewer"><h1 class="page-title" id="page-t"><span>Catering.</span></h1></div>
-      <p class="page-lede">Verjaardag, bedrijfsfeest of gewoon een gezellige bijeenkomst: wij zorgen voor de gegrilde kip en de hapjes. Alles vers bereid en op tijd geleverd.</p>
-      <div class="hero-cta"><a class="btn btn-gold" href="#aanvraag">Aanvraag doen <span class="arr" aria-hidden="true">→</span></a><a class="btn btn-line" href="#pakketten">Bekijk pakketten</a></div>
+      <p class="page-lede">Gegrilde kip voor 10 tot 50 personen, vanaf €&nbsp;199,99. Gratis bezorgd.</p>
+      <div class="hero-cta"><a class="btn btn-gold" href="#aanvraag">Vraag catering aan</a></div>
     </div>
     <div class="page-hero-media">{{pic tafel-hele-kip | Een feesttafel met een hele gegrilde kip, friet, worstjes, vleugels en sauzen | sizes="(min-width: 900px) 32vw, 92vw" loading="eager" fetchpriority="high"}}</div>
   </div>
@@ -14,31 +13,8 @@
 
 <section class="section section-paper page-paper" id="pakketten" aria-labelledby="pkg-t">
   <div class="wrap">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Pakketten</p>
-        <h2 class="h2" id="pkg-t">Kies je <em>formaat.</em></h2>
-      </div>
-      <div class="usp" style="grid-template-columns:1fr">
-        <div><b>Gratis bezorging</b><span>Bestel minimaal 24 uur van tevoren.</span></div>
-      </div>
-    </div>
+    <div class="section-head"><h2 class="h2" id="pkg-t">Pakketten</h2></div>
     {{packages}}
-    <div class="usp" style="margin-top:clamp(32px,4vw,56px)">
-      <div><b>Verse kwaliteit</b><span>Dagelijks vers bereid met de beste ingrediënten.</span></div>
-      <div><b>Op tijd geleverd</b><span>Betrouwbare levering, precies wanneer jij het nodig hebt.</span></div>
-      <div><b>Scherpe prijzen</b><span>Heerlijk eten voor een eerlijke prijs.</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="section section-paper2 page-paper" aria-label="Zo ziet het eruit" style="padding-block:0">
-  <div class="wrap" style="padding-block:clamp(16px,2vw,24px)">
-    <div class="strip">
-      <figure data-reveal>{{pic borrelhapjes-closeup | Een kippenvleugel wordt van een volle schaal borrelhapjes geprikt | sizes="31vw"}}</figure>
-      <figure data-reveal>{{pic kipvingers-closeup | Een bord kleverige kipvingers met een glas jus d'orange | sizes="31vw"}}</figure>
-      <figure data-reveal>{{pic grillworst-dip | Een plakje grillworst wordt in saus gedoopt | sizes="31vw"}}</figure>
-    </div>
   </div>
 </section>
 
@@ -46,10 +22,9 @@
   <div class="wrap">
     <div class="section-head">
       <div>
-        <p class="eyebrow">Aanvraag</p>
-        <h2 class="h2" id="form-t">Jouw <em>bon.</em></h2>
+        <h2 class="h2" id="form-t">Jouw aanvraag</h2>
       </div>
-      <p class="lede muted">Vul in wat je wilt, de bon rekent mee. Versturen opent je mailapp met de aanvraag klaar. We bevestigen zo snel mogelijk.</p>
+      
     </div>
 
     <form class="order" id="catering-form" data-to="{{email}}" action="mailto:{{email}}" method="post" enctype="text/plain">
@@ -115,7 +90,7 @@
       </div>
 
       <div class="order-submit">
-        <button class="btn btn-red" type="submit">Verstuur aanvraag <span class="arr" aria-hidden="true">→</span></button>
+        <button class="btn btn-red" type="submit">Verstuur aanvraag</button>
         <p class="form-note">Je mailapp opent met je aanvraag ingevuld; jij drukt op versturen. Geen mailapp? Mail naar <a href="mailto:{{email}}">{{email}}</a> of bel <a href="tel:+31646465044">06 46 46 50 44</a>.</p>
         <p class="form-note" data-form-note hidden role="status">Je mailapp is geopend met je aanvraag. Niets gebeurd? Bel ons gerust op <a href="tel:+31646465044">06 46 46 50 44</a>.</p>
         <p class="form-note">We gebruiken je gegevens alleen om je aanvraag te beantwoorden. Lees de <a href="{{root}}privacy/">privacyverklaring</a>.</p>
@@ -127,9 +102,7 @@
 <section class="section section-red" aria-labelledby="call-t">
   <div class="wrap call-band">
     <div>
-      <p class="eyebrow">Liever even overleggen?</p>
-      <h2 class="h2" id="call-t">Bel voor <em>advies.</em></h2>
-      <p class="muted" style="margin-top:16px;max-width:46ch">Specifieke wensen? We stellen een pakket op maat samen dat precies bij jouw evenement past.</p>
+      <h2 class="h2" id="call-t">Liever bellen?</h2>
     </div>
     <a class="btn btn-gold" href="tel:+31646465044">06 46 46 50 44</a>
   </div>
