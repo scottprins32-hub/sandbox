@@ -33,21 +33,6 @@
     window.matchMedia('(min-width: 900px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
   }
 
-  /* ---------- reveal on scroll ---------- */
-  const revealEls = $$('[data-reveal]');
-  revealEls.forEach((el) => {
-    const sibs = [...el.parentElement.children].filter((c) => c.hasAttribute('data-reveal'));
-    el.style.setProperty('--d', `${Math.min(sibs.indexOf(el) * 0.08, 0.4)}s`);
-  });
-  if ('IntersectionObserver' in window && !reduce) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-    revealEls.forEach((el) => io.observe(el));
-  } else {
-    revealEls.forEach((el) => el.classList.add('is-in'));
-  }
-
   /* ---------- page heroes click into place ---------- */
   const ready = (el) => requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-ready')));
   $$('.page-hero').forEach(ready);
@@ -268,21 +253,19 @@
       l.isOpen = now >= l.open && now < l.close;
       const st = $('[data-status]', l.el);
       let text;
-      if (l.isOpen) text = l.close - now <= 45 ? `Sluit bijna · tot ${hhmm(l.close)}` : `Nu open · tot ${hhmm(l.close)}`;
-      else if (now < l.open) text = `Gesloten · opent om ${hhmm(l.open)}`;
-      else text = `Gesloten · morgen vanaf ${hhmm(l.open)}`;
-      st.innerHTML = `<span class="dot" aria-hidden="true"></span>${text}`;
+      if (l.isOpen) text = l.close - now <= 45 ? `Sluit bijna, open tot ${hhmm(l.close)}` : `Nu open tot ${hhmm(l.close)}`;
+      else if (now < l.open) text = `Gesloten, opent om ${hhmm(l.open)}`;
+      else text = `Gesloten, morgen open vanaf ${hhmm(l.open)}`;
+      st.textContent = text;
       st.classList.toggle('is-open', l.isOpen);
       st.hidden = false;
     });
     if (summary && LOCS.length) {
       const open = LOCS.filter((l) => l.isOpen).map((l) => l.name);
       const first = Math.min(...LOCS.map((l) => l.open));
-      const dot = $('.dot', summary);
       $('[data-text]', summary).textContent = open.length
         ? `Nu open in ${listNl(open)}`
-        : now < first ? `Nu dicht · vanaf ${hhmm(first)} weer open` : `Nu dicht · morgen vanaf ${hhmm(first)}`;
-      dot.classList.toggle('is-open', open.length > 0);
+        : now < first ? `Nu dicht, vanaf ${hhmm(first)} weer open` : `Nu dicht, morgen open vanaf ${hhmm(first)}`;
       summary.hidden = false;
     }
   };
@@ -383,7 +366,7 @@
     };
 
     const pkg = () => form.querySelector('input[name="pakket"]:checked');
-    const set = (k, v, empty = '—') => {
+    const set = (k, v, empty = 'nog leeg') => {
       const el = out(k);
       if (!el) return;
       el.textContent = v || empty;
@@ -407,7 +390,7 @@
         p.dataset.items.split('|').forEach((t) => { const li = document.createElement('li'); li.textContent = t; items.appendChild(li); });
       }
       items.hidden = !(p && p.dataset.items);
-      set('totaal', p ? (p.dataset.price ? `€ ${p.dataset.price}` : 'Op aanvraag') : '', '€ —');
+      set('totaal', p ? (p.dataset.price ? `€ ${p.dataset.price}` : 'Op aanvraag') : '', 'volgt');
       out('bezorg').textContent = mode === 'ophalen' ? 'Ophalen' : 'Gratis';
     };
     form.addEventListener('input', render);
