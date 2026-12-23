@@ -2,9 +2,9 @@
 
 A redesign of [dilek-chicken.nl](https://dilek-chicken.nl): static HTML, one CSS file and one small script, with no frameworks. The page URLs match the current site (`/menu/`, `/catering/`, `/vacatures/`, `/contact/`), so the switch-over needs no redirects.
 
-**Idea:** *het spit staat nooit stil* (the spit never stops). The homepage opens in Dilek red: "Halal gegrilde kip bij **Dilek.**", as wide as the column, on a rotisserie drum with a steel rod through it. The drum turns through the three locations, on its own and with scrolling, and drives a heat haze over the grill photo. The rest is type, prices and flat colour.
+**Idea:** *het spit staat nooit stil* (the spit never stops). The homepage opens in Dilek red: "Halal gegrilde kip bij **Dilek**", as wide as the column, on a rotisserie drum with a steel rod through it. The drum turns through the three locations, on its own and with scrolling, and drives a heat haze over the grill photo. The rest is type, prices and flat colour.
 
-**House rules:** no small labels above headings, no beige, no rows of matching cards, no made-up stats or filler copy. Three links in the menu, one button per screen that says what it does, prices up front, real reviews only (quoted word for word). Headings are in Alfa Slab One, a heavy slab like the logo.
+**House rules:** no small labels above headings, no beige, no rows of matching cards, no made-up stats or filler copy. No arrows on links, dots between words, pulsing status dots, pills, soft glows or sections that fade in on scroll. Three links in the menu, one button per screen that says what it does, prices up front, real reviews only (quoted word for word). Headings are in Alfa Slab One, a heavy slab like the logo.
 
 Page changes reuse the idea: the old page tips away and the new one turns in, using the browser's native view transitions. Links are prefetched when you hover over them (Speculation Rules), so the page turn is instant.
 

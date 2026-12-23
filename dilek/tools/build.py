@@ -33,7 +33,7 @@ SITE = Path(__file__).resolve().parent.parent
 SRC = SITE / "src"
 DOMAIN = "https://dilek-chicken.nl/"
 PREVIEW = False  # set by --preview: noindex everywhere, absolute URLs point at the preview host
-VERSION = "8"  # bump when site.css / site.js change, to bust caches
+VERSION = "9"  # bump when site.css / site.js change, to bust caches
 
 EMAIL = "info@dilek-chicken.nl"
 SOCIAL = [
@@ -125,31 +125,31 @@ FOOTER_NAV = NAV + [("vacatures", "Vacatures", "vacatures/"), ("privacy", "Priva
 
 PAGES = [
     dict(src="home.html", out="index.html", path="", nav="home",
-         title="Dilek Chicken · Halal gegrilde kip in Amsterdam en Haarlem",
+         title="Dilek Chicken | Halal gegrilde kip in Amsterdam en Haarlem",
          description="Elke dag vers gegrilde kip, kippenbouten, kipvingers en grillworst. 100% halal. "
                      "In Amsterdam Osdorp, Westpoort en Haarlem.",
          preload=("kip-grillen", "(min-width: 900px) 45vw, 100vw"), ld="org"),
     dict(src="menu.html", out="menu/index.html", path="menu/", nav="menu",
-         title="Menu · Dilek Chicken",
+         title="Menu | Dilek Chicken",
          description="Het hele menu van Dilek Chicken met prijzen: hele kip, kippenbouten, borrelhapjes, "
                      "grillworst, hotdogs, kipvingers, kipsalon en krieltjes.",
          preload=("grill-vlam", "(min-width: 900px) 32vw, 92vw"), ld="menu"),
     dict(src="catering.html", out="catering/index.html", path="catering/", nav="catering",
-         title="Catering · Dilek Chicken",
+         title="Catering | Dilek Chicken",
          description="Gegrilde kip voor je feest of evenement. Pakketten voor 10 tot 50 personen vanaf € 199,99, "
                      "gratis bezorgd. Bestel minimaal 24 uur van tevoren.",
          preload=("tafel-hele-kip", "(min-width: 900px) 32vw, 92vw")),
     dict(src="vacatures.html", out="vacatures/index.html", path="vacatures/", nav="vacatures",
-         title="Vacatures · Werken bij Dilek Chicken",
+         title="Vacatures | Werken bij Dilek Chicken",
          description="We zoeken medewerkers bediening "
                      "en een kok / grillmeester.",
          preload=("broodjes-geven", "(min-width: 900px) 32vw, 92vw")),
     dict(src="contact.html", out="contact/index.html", path="contact/", nav="contact",
-         title="Contact & locaties · Dilek Chicken",
+         title="Contact & locaties | Dilek Chicken",
          description="Adressen, openingstijden en telefoonnummers van Dilek Chicken in Osdorp, Westpoort en Haarlem.",
          preload=("kipvingers-saus", "(min-width: 900px) 32vw, 92vw"), ld="org"),
     dict(src="privacy.html", out="privacy/index.html", path="privacy/", nav="privacy",
-         title="Privacy · Dilek Chicken", description="Privacyverklaring van Dilek Chicken.", robots="noindex"),
+         title="Privacy | Dilek Chicken", description="Privacyverklaring van Dilek Chicken.", robots="noindex"),
 ]
 
 IMAGES = json.loads((SRC / "images.json").read_text(encoding="utf-8"))
@@ -269,7 +269,7 @@ def package_options_html():
     for p in PACKAGES:
         price = f"€ {p['price']}" if p["price"] else "Prijs op maat"
         out.append(f'''<label class="choice"><input type="radio" name="pakket" value="{p['id']}" data-name="{p['name']}" data-people="{p['people']}" data-price="{p['price'] or ''}" data-items="{esc('|'.join(p['items']))}" required>
-  <span class="choice-body"><span class="choice-name">{p['name']}</span><span class="choice-meta">{p['people']} · {price}</span></span></label>''')
+  <span class="choice-body"><span class="choice-name">{p['name']}</span><span class="choice-meta">{p['people']}, {price}</span></span></label>''')
     return "\n".join(out)
 
 
@@ -401,8 +401,8 @@ def footer(page, root):
         cols.append(f'''<div class="f-col">
         <h2 class="f-h">{loc['name']}</h2>
         <address>{loc['street']}<br>{loc['postcode']} {loc['city']}</address>
-        <p class="f-hours">Ma – zo · {loc['opens']} – {loc['closes']}</p>
-        <p><a href="{tel(loc['phone'])}">{phone_fmt(loc['phone'])}</a> · <a href="{esc(route_url(loc))}" target="_blank" rel="noopener">Route</a></p>
+        <p class="f-hours">Ma t/m zo {loc['opens']} – {loc['closes']}</p>
+        <p><a href="{tel(loc['phone'])}">{phone_fmt(loc['phone'])}</a> <a href="{esc(route_url(loc))}" target="_blank" rel="noopener">Route</a></p>
       </div>''')
     socials = "".join(f'<li><a href="{u}" rel="noopener" target="_blank">{n}</a></li>' for n, u in SOCIAL)
     nav = "".join(f'<li><a href="{root}{h}">{label}</a></li>' for _, label, h in FOOTER_NAV)
