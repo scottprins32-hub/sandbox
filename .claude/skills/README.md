@@ -190,9 +190,9 @@ A ranked list from skillleaderboard.com ("Top 10 Fastest Growing Claude Skills",
 
 `golden-palettes` holds the default palettes, five full ones (Apple Modern, Vibrant Sunset, Ocean Breeze, Earthy Minimal, Midnight Neon) three one-accent ones (Navy Pear, Frost Gray, Galactic Magenta) the warm dark-first Ember Dusk, and a golden-ratio generator that builds main, accent, light and dark from one colour (Golden Teal), as tested semantic tokens for light and dark, with a contrast script for any palette and a preview page. `color-and-theming` points to it as the starting point.
 
-`no-ai-design-slop` and `audit-ai-design-slop` keep generic, reflex design choices out of a build and review an existing one, removal first. Both are copied unchanged from Meng To's MIT repo with a source note; `mengto-skills-selection` says which few of the other 308 skills there are worth taking, and which to leave.
+`no-ai-design-slop` and `audit-ai-design-slop` keep generic, reflex design choices out of a build and review an existing one, removal first. Both are copied from Meng To's MIT repo with a source note, plus our own `ADDITIONS.md`; `mengto-skills-selection` says which few of the other 308 skills there are worth taking, and which to leave.
 
-`local-business-website-offer` turns website work for local service businesses into a monthly package (site, missed-call sms, review requests, quote alerts, Google profile), with the Dutch and platform rules, build order and a fill-in Dutch offer and cost sheet. Its homepage order is `persuasive-copy/references/story-homepage.md`.
+`local-business-website-offer` turns website work for local service businesses into a monthly package (site, missed-call sms, review requests, quote alerts, Google profile), with the Dutch and platform rules, build order, a fill-in Dutch offer and cost sheet, and a fix list for an existing site. Its homepage order is `persuasive-copy/references/story-homepage.md`.
 
 `site-launch-check` crawls a site folder or live URL before launch and fails on what AI-built sites often lack (404, meta and OG tags, robots and sitemap, favicons, alt text, image weight, mobile overflow, form labels, broken links, tracking before consent), with a manual checklist for form delivery, states, real phones and legal text. Tested on a passing and a planted-faults example site.
 

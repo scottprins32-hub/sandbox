@@ -26,6 +26,8 @@ Do not sell the package when they miss few calls and win work through a handful 
 ### 1. The site
 Homepage in the seven-part order of `persuasive-copy/references/story-homepage.md`. One page per real service. Call button and short request form on every page. For appointments, plan the booking flow and its failure states. Check with `no-ai-design-slop`, then `site-launch-check`.
 
+The client already has a site? Use `references/opknaplijst.md`: a ten-minute check that doubles as a free first contact, and the order in which to fix what it finds.
+
 ### 2. Missed-call text-back
 An unanswered call gets one message within a minute.
 

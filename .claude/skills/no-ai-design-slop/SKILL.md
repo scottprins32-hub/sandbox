@@ -6,6 +6,7 @@ description: Prevent and remove generic AI-generated design defaults, incoherent
 # No Design Slops
 
 > **Source.** Copied from [MengTo/Skills](https://github.com/MengTo/Skills) `agent-skills/ui/no-ai-design-slop` at commit `e822e1e` (21 Dec 2026), MIT, copyright 2026 Meng To; licence text in `LICENSE`. The body below is unchanged. The pattern library in `no-ai-design-slop/ARTICLE.md` says it builds on the Impeccable slop catalogue (Apache-2.0, see `impeccable-frontend-audit`).
+> **Also read [ADDITIONS.md](ADDITIONS.md)**: our own short list of newer signs (arrows, dots between words, sparkles, hidden prices) and how to fix them in an app.
 > **Next to our own skills:** this pair judges whether a choice has a job. Exact values stay with `ui-craft`, contrast and states with `color-and-theming` and `ui-signifiers-and-states`, wording with `persuasive-copy`.
 
 Act as a passive design quality gate. Keep the product's direction, personality, and useful choices. Catch generic defaults and design failures before they compound.
